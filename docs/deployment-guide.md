@@ -11,7 +11,7 @@
 |---|---|
 | 构建命令 | `npm run build` |
 | 输出目录 | `dist` |
-| 环境变量 | `NODE_VERSION=22.12.0` 或更高。域名、邮箱与 IndexNow 密钥已有默认值（`SITE_URL`、`CONTACT_EMAIL`、`INDEXNOW_KEY` 仅在需要覆盖时设置） |
+| 环境变量 | `NODE_VERSION=24.11.0`（Astro 7 要求 Node ≥ 22.23.4，22.12.0 会构建失败；项目根目录的 `.node-version` 已写 24.11.0，但 Pages 里的环境变量优先，设了就要改成同样的值或删除）。域名、邮箱与 IndexNow 密钥已有默认值（`SITE_URL`、`CONTACT_EMAIL`、`INDEXNOW_KEY` 仅在需要覆盖时设置） |
 
 直接上传方式（本地构建）：
 
