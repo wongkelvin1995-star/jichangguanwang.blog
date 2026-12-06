@@ -1,0 +1,67 @@
+// 由资料与构建结果生成数据型文档（需先 npm run build && npm run qa）。
+import { readFileSync, writeFileSync } from 'node:fs';
+import { groups } from './keywords.mjs';
+
+const brands = JSON.parse(readFileSync('src/data/generated/brands.json', 'utf8'));
+const qa = JSON.parse(readFileSync('docs/qa-result.json', 'utf8'));
+const access = JSON.parse(readFileSync('data/access-checks/2026-12-05.json', 'utf8').replace(/^\uFEFF/, ''));
+const w = (name, lines) => writeFileSync(`docs/${name}`, lines.join('\n') + '\n');
+const cell = (s) => String(s ?? '—').replace(/\|/g, '｜');
+const row = (...c) => `| ${c.map(cell).join(' | ')} |`;
+const head = (...c) => [row(...c), `|${c.map(() => '---').join('|')}|`];
+
+// 关键词映射
+const meta = (url) => {
+  const html = readFileSync(`dist${url}index.html`, 'utf8');
+  const strip = (s) => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim();
+  return { title: strip(html.match(/<title>([^<]*)/)[1]), h1: strip(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1]) };
+};
+const seen = new Map(); const kw = []; let n = 0; const problems = [];
+const sister = /clash|ssr|shadowsocksr|导航网址|节点推荐|网络故障/i;
+for (const g of groups) {
+  const start = n + 1;
+  for (const [url, intent, list] of g.items) for (const k of list.split('|')) {
+    n++;
+    const m = meta(url);
+    const dup = seen.get(k.toLowerCase()); seen.set(k.toLowerCase(), n);
+    const primary = !kw.some((x) => x.url === url);
+    const conflict = dup ? `与 ${dup} 重复` : sister.test(k) ? '触及姊妹站主题，需复核' : primary ? '无冲突（本组页面首个词）' : '同义/长尾词，合并到同一页面';
+    if (dup || sister.test(k)) problems.push(`${n} ${k}：${conflict}`);
+    kw.push({ n, k, intent, url, ...m, conflict, group: g.name });
+  }
+  if (start !== g.range[0] || n !== g.range[1]) problems.push(`分组“${g.name}”编号应为 ${g.range.join('–')}，实际 ${start}–${n}`);
+}
+if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
+w('seo-keyword-map.md', ['# SEO 候选关键词映射（200）', '', '- 唯一主攻词：机场官网（首页）。第二：机场官网入口（/official-sites/）。第三：机场官网真假辨别（/verification/）。',
+  '- 本表是候选词与意图映射，**没有任何 Bing 搜索量或排名数据**；上线后以 Bing Webmaster Tools 实际数据修订。', '- 同义词合并到同一页面，不为单个词生成页面。状态“已发布”指目标页面已在本次构建中生成，不代表已收录。',
+  `- 目标页面数：${new Set(kw.map((x) => x.url)).size}。首页标题同时包含“入口”“真假辨别”，细分意图由对应栏目页承接，上线后观察是否出现自我竞争。`, '',
+  ...groups.flatMap((g) => [`## ${String(g.range[0]).padStart(3, '0')}–${String(g.range[1]).padStart(3, '0')} ${g.name}`, '', ...head('编号', '关键词', '意图', '目标 URL', 'Title', 'H1', '内容状态', '冲突检查'),
+    ...kw.filter((x) => x.group === g.name).map((x) => row(String(x.n).padStart(3, '0'), x.k, x.intent, x.url, x.title, x.h1, '已发布', x.conflict)), ''])]);
+
+// 机场 MD 校验
+const missing = (b) => [!b.officialUrl && '官网地址', !b.nameEn && '英文名', '授权 Logo', '备用域名', !b.founded && '成立时间', !b.supportChannel && '客服渠道', !b.refund && '退款说明', !b.payment && '支付方式', !b.platforms && '支持系统清单', b.tests.every((t) => t.label === '资料状态') && '测速记录', !b.couponCode && '优惠码'].filter(Boolean);
+w('airport-md-validation.md', ['# 机场 MD 读取与校验', '', '## 读取范围', '', '- 目录：`C:\\Users\\USERR\\Desktop\\12月3日的MD`（原件只读），副本在 `data/source/airports/`。',
+  `- 品牌 MD：${brands.length} 个；通用文件 3 个（00_总目录、00_宽带节点实测总览、00_官网客户端说明）。合计 23 个，全部读取。`,
+  '- 子目录“新建文件夹”内的 23 个 MD 与根目录哈希一致；“12月2日的节点测试图/05_大佬云.md”是较旧版本（节点地区写 6 个、含韩国），以根目录版本为准。同目录的节点指南与 19 家合集为旧版汇总，未作为数据源。',
+  '- 旧目录（MD AND SEO、更改后的 MD）仅用于对照推广入口域名的版本差异和读取 11-10 实测配图，价格未取自旧版。', '', '## 解析结果', '', ...head('编号', '品牌', '套餐数', '最低月付', '协议', '缺失字段（待补充清单）'),
+  ...brands.map((b) => row(b.id, b.nameZh, b.plans.length, `¥${b.minMonthly}`, b.protocols.join('、'), missing(b).join('、'))), '',
+  '价格、流量与推广链接由脚本逐条回查原文（见 `tests/tools.test.mjs` 末项）。顺序沿用资料编号。', '',
+  '## 需要站长确认的资料问题', '',
+  '1. 19 个品牌没有独立官网地址，只有推广链接。', '2. Sogo云：简介写“只能使用自研官方客户端”，设备部分写可联系客服获取订阅用于第三方客户端。',
+  '3. 灵动云：简介写订阅申请面向“符合条件的高流量套餐”，设备部分未写套餐限制。', '4. 大佬云：提到“永久官网”但未给地址；新旧两版节点地区不一致（是否含韩国）。',
+  '5. 飞猫云：写 63 个节点，地区节点数明细与地区列表无法对应；资料缺客服渠道、退款、支付方式。', '6. 唯兔云、U1S1：品牌测试中的节点构成与现行节点地区不一致。',
+  '7. 微风网络“最大优势”仍引用“34 家中并列第 1”。', '8. 旧版《差异报告》记有唯兔云“首屏写正常运营、公告写节点全部不可用”（无日期）。本站未发布该说法，请确认其当前运营状态。',
+  '9. 00_官网客户端说明（2026-11-06 暂停订阅通知）与 12 月版品牌资料的订阅口径不同；请确认该通知现在是否仍有效、由哪家发布。',
+  '10. 梯子云旧版资料提到 `tizi-yun.com`（第三方抓取的面板配置，未核实），未发布；如为官网请提供依据。']);
+
+// 官网核实
+const acc = (h) => { const r = access.results.find((x) => x.host === h); if (!r) return '未检查'; if (!r.ok) return `失败（${r.error}）`; return `${r.chain.map((c) => c.status).join('→')} ${new URL(r.finalUrl).hostname}「${r.title}」`; };
+w('official-website-verification.md', ['# 官网来源核实记录', '', `检查时间：${access.checkedAt}（本站所在网络环境；只请求根路径，不带邀请参数）。`, '',
+  `- 来源已核实：0`, `- 品牌资料提供：${brands.filter((b) => b.officialUrl).length}（飞V）`, `- 官网待核实：${brands.filter((b) => !b.officialUrl).length}`, '',
+  ...head('品牌', '原始入口来源', '品牌声称官网', '实际访问域名', '最终跳转/结果', '身份依据', '核实日期', '方法', '状态'),
+  ...brands.map((b) => { const h = b.officialHost || b.promoHost; return row(b.nameZh, `站长资料 ${b.file}`, b.officialHost || '未提供', h, acc(h), '无独立品牌公告', '2026-12-05', '资料核对+根路径访问', b.officialUrl ? '品牌资料提供' : '待核实'); }),
+  '', '## 推广入口访问记录', '', ...head('品牌', '推广入口域名', '结果'), ...brands.map((b) => row(b.nameZh, b.promoHost, acc(b.promoHost))),
+  '', '## 升级状态所需材料', '', '品牌官网地址 + 可独立对照的公告出处与日期。取得后在资料 MD 中补“官网”字段，并在 `src/lib/brands.ts` 中为有依据者单独标记 verified。']);
+
+w('content-inventory.md', ['# 内容清单', '', `- 构建页面：${qa.pages}（可索引 ${qa.indexable}）`, `- 品牌研究页：${qa.brands}`, `- 原创文章：${qa.articles}（正文汉字 ${qa.articleHan.join('–')}，不含标点）`, `- FAQ：${qa.faq}（8 组 × 5）`, '- 辅助工具：4（品牌查询器、URL 分析器、来源检查清单、套餐比较器）', '- 关键词：200', '', '## 文章', '', ...head('文件', '汉字数', '含标点字符', '站内链接'), ...qa.perArticle.map((a) => row(a.f, a.han, a.chars, a.links))]);
+console.log('docs generated; keywords', n);

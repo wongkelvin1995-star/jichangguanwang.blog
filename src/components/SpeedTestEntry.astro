@@ -1,0 +1,28 @@
+---
+import type { SpeedTest } from '../data/speedtests';
+import sizes from '../data/image-sizes.json';
+const { test: t, showBrand = true } = Astro.props as { test: SpeedTest; showBrand?: boolean };
+const dim = t.image ? (sizes as Record<string, number[]>)[t.image.src.replace(/^\/lab\/|\.webp$/g, '')] : undefined;
+const facts: [string, string][] = [
+  ['测试日期与时间', `${t.date} ${t.time}`], ['时区', t.tz], ['资料来源类型', t.sourceType], ['网络环境', t.env], ['测试运营商', t.isp],
+  ['客户端 / 工具', t.client], ['测试节点', t.node], ['延迟', t.latency], ['下载速度', t.down], ['上传速度', t.up], ['测试方法', t.method]
+];
+---
+<article class="test" id={t.id}>
+  <h3>{showBrand ? `${t.brand} · ` : ''}{t.type}（{t.date}）</h3>
+  <dl class="facts">{facts.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}</dl>
+  {t.rows && t.rows.length > 0 && (
+    <div class="table-wrap" tabindex="0" role="region" aria-label={`${t.brand}分项数据`}><table><thead><tr>{t.head!.map((h) => <th>{h}</th>)}</tr></thead><tbody>{t.rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody></table></div>
+  )}
+  {t.extra && <p class="meta">{t.extra}</p>}
+  {t.image && (
+    <details>
+      <summary>查看测试整理图</summary>
+      <figure>
+        <a href={t.image.src}><img src={t.image.src} alt={t.image.alt} width={dim?.[0]} height={dim?.[1]} loading="lazy" decoding="async" /></a>
+        <figcaption>{t.image.note}</figcaption>
+      </figure>
+    </details>
+  )}
+  <p class="meta"><strong>限制：</strong>{t.limits}</p>
+</article>

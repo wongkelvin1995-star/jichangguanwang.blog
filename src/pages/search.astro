@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="站内搜索｜机场官网" description="搜索机场官网博客的品牌档案、研究文章与知识页面。" h1="站内搜索" noindex crumbs={[['站内搜索']]}>
+  <div class="wrap"><section class="section prose">
+    <p class="meta">请勿输入密码、验证码或订阅链接。查品牌域名请用<a href="/tools/brand-lookup/">品牌查询器</a>。</p>
+    <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+    <div id="search"></div>
+    <p id="search-fallback" hidden>搜索索引在正式构建后生成（npm run build）。</p>
+  </section></div>
+  <script is:inline>
+    (function () {
+      var s = document.createElement('script'); s.src = '/pagefind/pagefind-ui.js';
+      s.onload = function () { new window.PagefindUI({ element: '#search', showSubResults: true, showImages: false, translations: { placeholder: '输入品牌、问题或主题', zero_results: '没有找到“[SEARCH_TERM]”的结果' } }); };
+      s.onerror = function () { document.getElementById('search-fallback').hidden = false; };
+      document.body.appendChild(s);
+    })();
+  </script>
+</Base>

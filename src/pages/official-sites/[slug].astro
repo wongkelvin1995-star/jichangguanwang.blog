@@ -1,0 +1,140 @@
+---
+import Base from '../../layouts/Base.astro';
+import OutLinks from '../../components/OutLinks.astro';
+import PlanTable from '../../components/PlanTable.astro';
+import SpeedTestEntry from '../../components/SpeedTestEntry.astro';
+import { brands, STATUS, SOURCE_DATE, subLabel, initial, type Brand } from '../../lib/brands';
+import { describeAccess } from '../../data/domains';
+import { SITE } from '../../site.config.mjs';
+
+export function getStaticPaths() {
+  return brands.map((brand) => ({ params: { slug: brand.slug }, props: { brand } }));
+}
+const { brand: b } = Astro.props as { brand: Brand };
+const title = `${b.name}官网入口与资料核实指南｜机场官网`;
+const description = `${b.name}${b.nameEn ? `（${b.nameEn}）` : ''}官网来源研究：当前状态“${STATUS[b.status].label}”，记录推广入口与访问检查、${b.plans.length} 项套餐价格、支持协议、订阅条件、客服方式与购买前注意事项。`;
+const toc = ['品牌介绍', '官网地址与入口来源', '核实状态', '备用域名与变更', '注册与登录', '客服联系方式', '套餐价格与流量', '协议与订阅条件', '测速档案', '优势与限制', '购买前注意事项', '官网与注册入口', '资料来源与推广关系'];
+const selfIntro = b.intro.find((l: string) => l.length > 50 && !l.startsWith('【'));
+const idx = brands.findIndex((x) => x.slug === b.slug);
+const near = [brands[idx - 1], brands[idx + 1]].filter(Boolean);
+const schema = SITE.url ? [{ '@type': 'Article', headline: title, description, inLanguage: 'zh-CN', datePublished: SITE.datePublished, dateModified: SOURCE_DATE, mainEntityOfPage: SITE.url + Astro.url.pathname, publisher: { '@type': 'Organization', name: SITE.name } }] : [];
+---
+<Base title={title} description={description} h1={`${b.name}官网入口与资料核实指南`} kicker={`品牌研究档案 No.${b.id}`} dek={b.research.lead} crumbs={[['官网目录', '/official-sites/'], [b.name]]} schema={schema} type="article" modified={SOURCE_DATE}>
+  <div class="wrap split" style="padding-top:32px">
+    <aside class="toc" data-pagefind-ignore>
+      <div class="mono" aria-hidden="true">{initial(b)}</div>
+      <p class="meta">本站未取得品牌授权 Logo，以文字标记代替。</p>
+      <ol>{toc.map((t, i) => <li><a href={`#s${i + 1}`}>{t}</a></li>)}</ol>
+    </aside>
+    <div class="prose">
+      <p class="note">本页是独立研究资料，<strong>不是{b.name}的官方网站</strong>。</p>
+
+      <h2 id="s1">品牌介绍</h2>
+      <dl class="facts">
+        <dt>中文名称</dt><dd>{b.name}{b.alias && `（又称 ${b.alias}）`}</dd>
+        <dt>英文名称</dt><dd>{b.nameEn || '资料未提供'}</dd>
+        <dt>成立时间</dt><dd>{b.founded ? `${b.founded}（资料所述，未独立核实）` : '资料未提供'}</dd>
+        <dt>节点地区</dt><dd>{b.regions || '资料未提供'}</dd>
+        <dt>线路类型</dt><dd>{b.lineType ? `${b.lineType}（品牌说明）` : '资料未提供'}</dd>
+        <dt>资料中的定位</dt><dd>{b.positioning || selfIntro || '资料未提供'}</dd>
+      </dl>
+      <h3>本站研究切入点</h3>
+      <p>{b.research.focus}</p>
+      {selfIntro && b.positioning && <blockquote><p>品牌资料自述（摘录）：{selfIntro}</p></blockquote>}
+
+      <h2 id="s2">官网地址与入口来源</h2>
+      <dl class="facts">
+        <dt>原始入口来源</dt><dd>{b.record.origin}</dd>
+        <dt>品牌声称的官网</dt><dd>{b.officialHost ? <code>{b.officialHost}</code> : b.record.claimed}</dd>
+        <dt>推广入口域名</dt><dd><code>{b.promoHost}</code></dd>
+        <dt>实际访问的域名</dt><dd>{b.officialHost && <><code>{b.officialHost}</code>、</>}<code>{b.promoHost}</code></dd>
+        {b.officialHost && (<><dt>官网地址访问结果</dt><dd>{b.record.officialAccess}</dd></>)}
+        <dt>推广入口访问结果</dt><dd>{b.record.promoAccess}</dd>
+        <dt>推广入口最终域名</dt><dd>{b.finalPromoHost ? <code>{b.finalPromoHost}</code> : '本次未取得'}</dd>
+      </dl>
+
+      <h2 id="s3">当前核实状态</h2>
+      <p><span class={`status ${b.status}`}>{STATUS[b.status].label}</span></p>
+      <p>{STATUS[b.status].desc}</p>
+      <dl class="facts">
+        <dt>身份依据</dt><dd>{b.record.evidence}</dd>
+        <dt>最近核实日期</dt><dd>{b.record.checked}</dd>
+        <dt>核实方法</dt><dd>{b.record.method}</dd>
+      </dl>
+      <p class="meta">能打开、使用 HTTPS 或页面标题带有品牌名，都不能单独证明身份。判定方法见<a href="/about/verification-method/">品牌身份核实方法</a>。</p>
+
+      <h2 id="s4">备用域名及变更记录</h2>
+      <p>资料中没有品牌声明的备用域名。{b.changes.length === 0 && '在本站现有的资料版本之间，也没有记录到该品牌推广入口域名的更换。'}</p>
+      {b.changes.map((c) => (
+        <div class="note">
+          <p><strong>推广入口域名发生过变化</strong></p>
+          <p>旧：<code>{c.oldHost}</code>（{c.oldSource}，不提供链接）<br />新：<code>{c.newHost}</code>（{c.newSource}）</p>
+          <p>变更时间：{c.changeDate}。依据：两版资料对照；{c.announcement}。<br />旧地址 {c.checked} 检查：{describeAccess(c.oldHost)}。</p>
+        </div>
+      ))}
+      <p><a href="/domain-history/">查看全部域名变更档案</a></p>
+
+      <h2 id="s5">注册与登录说明</h2>
+      <p>以下为资料给出的流程原文。其中所说的“官网”，除资料单独列出地址的品牌外尚待核实；<strong>“可通过推广链接进入”不代表推广入口就是官网</strong>。注册前请先按<a href="/tools/source-checklist/">来源检查清单</a>确认页面来源。</p>
+      <ol>{b.purchaseSteps.map((s: string) => <li>{s}</li>)}</ol>
+      <p>为该品牌单独设置密码；邮箱验证码、账户密码不要提供给任何自称客服的私聊账号。</p>
+
+      <h2 id="s6">客服联系方式</h2>
+      {b.support.filter((l: string) => !l.startsWith('防骗')).length > 0
+        ? <ul>{b.support.map((l: string) => <li>{l}</li>)}</ul>
+        : <><p><strong>资料未提供客服渠道、客服时间与退款方式。</strong></p><ul>{b.support.map((l: string) => <li>{l}</li>)}</ul></>}
+      <p class="meta">资料未给出可点击核对的客服账号。请从你已确认来源的站点内进入客服，参见<a href="/articles/verify-support-channel/">客服渠道核实方法</a>。</p>
+
+      <h2 id="s7">套餐价格与流量</h2>
+      <p class="meta">价格取自 {SOURCE_DATE} 版资料，单位为人民币，以结算页实付金额为准。</p>
+      <PlanTable brand={b} />
+      <h3>流量规则</h3>
+      <ul>{b.trafficRules.map((l: string) => <li>{l.trim()}</li>)}</ul>
+      <h3>优惠码</h3>
+      <ul>{b.coupon.map((l: string) => <li>{l}</li>)}</ul>
+
+      <h2 id="s8">支持协议与订阅条件</h2>
+      <dl class="facts">
+        <dt>支持协议</dt><dd>{b.protocols.join('、') || '资料未提供'}</dd>
+        <dt>设备限制</dt><dd>{b.deviceLimit || '资料未提供'}</dd>
+        <dt>支持系统</dt><dd>{b.platforms || '资料未逐项列出'}</dd>
+        <dt>订阅获取条件</dt><dd>{subLabel(b)}{b.subscription && `（资料原文：${b.subscription}）`}</dd>
+        <dt>客户端下载</dt><dd>资料写明仅限官网渠道；官网地址{b.officialHost ? `按资料为 ${b.officialHost}` : '尚待核实'}</dd>
+      </dl>
+      <h3>流媒体与 AI 工具（资料所列）</h3>
+      <ul>{b.media.map((l: string) => <li>{l}</li>)}</ul>
+      <p class="meta"><a href="/articles/protect-subscription-link/">订阅链接属于账户凭证</a>，不要粘贴到任何陌生网站（包括本站工具）。</p>
+
+      <h2 id="s9">测速档案</h2>
+      {b.tests.length > 0
+        ? b.tests.map((t) => <SpeedTestEntry test={t} showBrand={false} />)
+        : <p>现有资料中该品牌标注为“待观察实测中”，本站没有可发布的测试记录，也不以其他品牌数据代替。</p>}
+
+      <h2 id="s10">品牌优势与限制</h2>
+      <h3>资料能支持的优势</h3>
+      <ul>{b.research.strengths.map((s) => <li>{s}</li>)}</ul>
+      {b.advantage && <p class="meta">品牌资料自称的最大优势：{b.advantage}{b.advantage.includes('34 家') && '（原文的“34 家”指旧版资料库范围，本站现收录 20 家）'}</p>}
+      <h3>需要看到的限制</h3>
+      <ul>{b.research.limits.map((s) => <li>{s}</li>)}</ul>
+      {b.audience && <p class="meta">资料所列适合人群：{b.audience}</p>}
+
+      <h2 id="s11">购买前注意事项</h2>
+      <ul>{b.research.cautions.map((s) => <li>{s}</li>)}<li>首次购买优先选月付或最小套餐，确认服务后再考虑长周期。</li></ul>
+      <p>本页仍待补充：{b.research.gaps.join('、')}。</p>
+
+      <h2 id="s12">品牌官网及注册入口</h2>
+      <p>点击前先看清目标域名与链接性质。</p>
+      <OutLinks brand={b} />
+
+      <h2 id="s13">资料来源与推广关系说明</h2>
+      <ul>
+        <li>品牌资料：{b.record.origin}。</li>
+        <li>访问记录：本站 {b.record.checked} 的域名根路径检查。</li>
+        <li>测试记录：见各条目标注的来源类型。</li>
+        <li>上方“推广注册链接”为站长提供的邀请链接，存在商业利益关系，详见<a href="/disclosure/">商业推广披露</a>。</li>
+        <li>发现错误可通过<a href="/contact/">联系纠错</a>反馈。</li>
+      </ul>
+      <p data-pagefind-ignore>相邻档案：{near.map((n, i) => (<>{i > 0 && ' ｜ '}<a href={`/official-sites/${n.slug}/`}>{n.name}资料核实</a></>))} ｜ <a href="/compare/">比较品牌资料</a></p>
+    </div>
+  </div>
+</Base>

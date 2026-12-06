@@ -1,0 +1,20 @@
+---
+import type { Brand } from '../lib/brands';
+const { brand: b } = Astro.props as { brand: Brand };
+---
+<div data-pagefind-ignore>
+  {b.officialUrl && (
+    <div class="outlink">
+      <div class="type">品牌资料提供的官网（本站未独立核实身份）</div>
+      <p class="target">实际目标域名：<code>{b.officialHost}</code> · 链接性质：资料所列官网，不附本站推广参数<br />{b.record.checked} 访问检查：{b.record.officialAccess}</p>
+      <a class="btn ghost" href={b.officialUrl} rel="nofollow noopener noreferrer" target="_blank">打开 {b.officialHost}</a>
+    </div>
+  )}
+  {b.promoUrl && (
+    <div class="outlink">
+      <div class="type">推广注册链接（不等于品牌官网）</div>
+      <p class="target">实际目标域名：<code>{b.promoHost}</code> · 链接带邀请参数，本站可能从中获益<br />{b.record.checked} 访问检查：{b.record.promoAccess}</p>
+      <a class="btn" href={b.promoUrl} rel="sponsored nofollow noopener noreferrer" target="_blank">经推广链接前往 {b.promoHost}</a>
+    </div>
+  )}
+</div>

@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import { domainChanges, describeAccess, serviceChanges, ACCESS_DATE, accessResults } from '../data/domains';
+import { brands, STATUS } from '../lib/brands';
+---
+<Base title="机场官网地址变更记录与域名档案｜机场官网" description={`机场官网地址变更档案：记录 ${domainChanges.length} 个品牌推广入口域名在资料版本间的更换、旧地址访问情况，以及 ${ACCESS_DATE} 对各入口的访问与跳转检查。`} h1="机场官网地址变更与域名档案" kicker="域名档案" dek="只记录有资料可对照的变化。以下变更是推广入口域名的更换，现有资料中没有品牌公告确认的官网主域名变更。" crumbs={[['地址变更']]} modified={ACCESS_DATE}>
+  <div class="wrap">
+    <section class="section">
+      <h2>资料版本间的域名更换（{domainChanges.length} 条）</h2>
+      <p class="note">旧地址仅作研究展示，<strong>不提供链接</strong>。旧地址能打开不代表仍可使用，打不开也不代表有风险。</p>
+      {domainChanges.map((c) => (
+        <article class="test" id={c.slug}>
+          <h3><a href={`/official-sites/${c.slug}/`}>{c.brand}</a></h3>
+          <dl class="facts">
+            <dt>记录类型</dt><dd>{c.kind}</dd>
+            <dt>历史域名</dt><dd><code>{c.oldHost}</code></dd>
+            <dt>新域名</dt><dd><code>{c.newHost}</code></dd>
+            <dt>变更日期</dt><dd>{c.changeDate}</dd>
+            <dt>变更依据</dt><dd>{c.oldSource}与{c.newSource}对照</dd>
+            <dt>品牌公告来源</dt><dd>{c.announcement}</dd>
+            <dt>旧地址访问情况</dt><dd>{describeAccess(c.oldHost)}</dd>
+            <dt>新地址访问情况</dt><dd>{describeAccess(c.newHost)}</dd>
+            <dt>最近核实日期</dt><dd>{c.checked}</dd>
+          </dl>
+        </article>
+      ))}
+    </section>
+    <section class="section">
+      <h2>{ACCESS_DATE} 现行地址访问记录</h2>
+      <p class="meta">共检查 {accessResults.length} 个域名的根路径，未登录、未提交任何信息。结果受检查时网络环境影响，不能作为身份证明。</p>
+      <div class="table-wrap wide" tabindex="0" role="region" aria-label="现行地址访问记录"><table><thead><tr><th>品牌</th><th>地址性质</th><th>域名</th><th>访问结果</th><th>核实状态</th></tr></thead><tbody>
+        {brands.flatMap((b) => [
+          ...(b.officialHost ? [{ b, kind: '资料所列官网', host: b.officialHost }] : []),
+          { b, kind: '推广入口', host: b.promoHost! }
+        ]).map((r) => (<tr><th scope="row"><a href={`/official-sites/${r.b.slug}/`}>{r.b.name}</a></th><td>{r.kind}</td><td><code>{r.host}</code></td><td>{describeAccess(r.host)}</td><td>{STATUS[r.b.status].label}</td></tr>))}
+      </tbody></table></div>
+    </section>
+    <section class="section prose">
+      <h2>服务政策与收录范围变更</h2>
+      <ul class="list-rows">{serviceChanges.map((s) => (<li><strong>{s.date} · {s.title}</strong><p>{s.detail}</p></li>))}</ul>
+      <p><a href="/about/domain-history-policy/">域名变更记录原则</a> ｜ <a href="/articles/why-domains-change/">为什么会更换域名</a> ｜ <a href="/articles/verify-new-address/">新地址怎么核实</a></p>
+    </section>
+  </div>
+</Base>

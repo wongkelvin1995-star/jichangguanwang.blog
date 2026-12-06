@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import { brands, STATUS } from '../../lib/brands';
+import { knownHosts } from '../../lib/known';
+const records = brands.map((b) => ({
+  slug: b.slug, name: b.name, names: b.names, hosts: knownHosts.filter((k) => k.brand === b.name).map((k) => k.host),
+  status: STATUS[b.status].label, official: b.officialHost || '资料未提供', promo: b.promoHost!, checked: b.record.checked, access: b.record.promoAccess, gaps: b.research.gaps.join('、')
+}));
+const json = JSON.stringify(records).replace(/</g, '\\u003c');
+---
+<Base title="机场官网品牌查询器：匹配官网资料与核实记录｜机场官网" description="输入机场中文名、英文名或完整域名，匹配本站数据库中的官网字段、推广入口、核实状态、访问记录与待补充事项。只查询本站收录的 20 个品牌。" h1="机场官网品牌查询器" kicker="工具一" dek="按名称模糊匹配，按域名精确匹配。查询在浏览器内完成。" crumbs={[['核实工具', '/tools/'], ['品牌查询器']]}>
+  <div class="wrap"><section class="section">
+    <form class="searchbar" data-form><input type="search" data-input aria-label="品牌名称或域名" placeholder="品牌名称（中 / 英文）或完整域名" autocomplete="off" /><button class="btn" type="submit">查询记录</button></form>
+    <div data-out aria-live="polite" style="margin-top:22px"></div>
+    <noscript><p class="note">查询器需要 JavaScript，也可直接浏览<a href="/official-sites/">官网目录</a>。</p></noscript>
+  </section>
+  <section class="section prose"><h2>说明</h2><p>域名必须与记录完全一致才会匹配，避免把相似地址误认成已记录地址。要分析一个陌生地址的结构，请用<a href="/tools/url-analyzer/">URL 结构分析器</a>。需要按价格、协议等条件筛选，请用<a href="/official-sites/">官网目录</a>。</p></section></div>
+  <script type="application/json" id="records" is:inline set:html={json} />
+  <script>
+    import { lookup } from '../../lib/lookup';
+    const records = JSON.parse(document.getElementById('records')!.textContent!);
+    const out = document.querySelector<HTMLElement>('[data-out]')!;
+    const input = document.querySelector<HTMLInputElement>('[data-input]')!;
+    const el = (tag: string, text = '', cls = '') => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e; };
+    function run() {
+      out.replaceChildren();
+      if (!input.value.trim()) return;
+      const found = lookup(records, input.value);
+      if (!found.length) { out.append(el('p', '本站记录中没有匹配项。查不到不代表对方是假的，也不代表是真的。', 'note')); return; }
+      out.append(el('p', `匹配 ${found.length} 个品牌`, 'meta'));
+      for (const r of found) {
+        const dl = el('dl', '', 'facts');
+        for (const [k, v] of [['核实状态', r.status], ['资料所列官网', r.official], ['推广入口域名', r.promo], ['访问记录', `${r.checked}：${r.access}`], ['待补充', r.gaps]]) dl.append(el('dt', k), el('dd', v));
+        const a = el('a', `查看${r.name}完整研究档案`) as HTMLAnchorElement; a.href = `/official-sites/${r.slug}/`;
+        const p = el('p'); p.append(a);
+        out.append(el('h2', r.name), dl, p);
+      }
+    }
+    document.querySelector<HTMLFormElement>('[data-form]')!.addEventListener('submit', (e) => { e.preventDefault(); run(); });
+    input.addEventListener('input', run);
+  </script>
+</Base>

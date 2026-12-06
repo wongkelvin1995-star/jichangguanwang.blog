@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { brands } from '../lib/brands';
+const withRefund = brands.filter((b) => b.refund);
+---
+<Base title="机场官网账户与支付安全知识｜机场官网" description="读者安全知识中心：独立密码、验证码与订阅链接保护、付款核对、退款政策阅读和误入可疑网站后的补救，并汇总各品牌资料中已写明的退款条款。" h1="官网及账户安全" kicker="读者安全知识中心" dek="核实网站只能降低风险。账户、订阅链接和付款这三样，需要单独保护。" crumbs={[['账户安全']]}>
+  <div class="wrap"><div class="section prose">
+    <h2>三样需要保护的东西</h2>
+    <h3>账户密码</h3><p>每个站点单独设置，不与邮箱、支付账户相同。出现异常时优先改邮箱密码，因为找回密码通常经过邮箱。</p>
+    <h3>订阅链接</h3><p>订阅链接等同于一把可直接使用你套餐的钥匙。不要贴到论坛、群聊、截图、在线“转换”或“检测”页面。本站任何工具都不需要它。</p>
+    <h3>支付信息</h3><p>只在结算流程里支付；向个人收款码、私聊里给出的钱包地址转账后，很难与订单对应，也难以追回。</p>
+    <h2>资料中写明的退款口径</h2>
+    <div class="table-wrap"><table><thead><tr><th>品牌</th><th>退款说明（资料原文）</th></tr></thead><tbody>{withRefund.map((b) => (<tr><th scope="row"><a href={`/official-sites/${b.slug}/`}>{b.name}</a></th><td>{b.refund}</td></tr>))}</tbody></table></div>
+    <p class="meta">其余 {brands.length - withRefund.length} 个品牌的资料没有“退款”字段，应在付款前向客服取得书面答复。</p>
+    <h2>警示信号</h2>
+    <ul><li>索要验证码、邮箱密码、订阅链接；</li><li>远低于资料价格的“内部价”“1 折码”；</li><li>要求安装来源不明的客户端或证书；</li><li>催促立即付款长周期套餐。</li></ul>
+    <h2>相关内容</h2>
+    <ul><li><a href="/articles/protect-subscription-link/">为什么订阅链接不能交给陌生网站</a></li><li><a href="/articles/after-visiting-suspicious-site/">误入可疑网站后的账户保护</a></li><li><a href="/articles/verify-support-channel/">确认客服渠道</a></li><li><a href="/registration-guide/">注册购买指南</a></li></ul>
+  </div></div>
+</Base>

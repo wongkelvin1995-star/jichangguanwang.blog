@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import SpeedTestEntry from '../components/SpeedTestEntry.astro';
+import { speedTests } from '../data/speedtests';
+import { brands, counts } from '../lib/brands';
+const groups = [
+  { id: 'latency', title: '节点延迟记录（站长提供）', items: speedTests.filter((t) => t.type === '节点延迟') },
+  { id: 'bandwidth', title: '带宽实测与连通性记录', items: speedTests.filter((t) => t.type === '带宽实测' || t.type === '连通性检测') },
+  { id: 'vendor', title: '品牌方提供的带宽测试', items: speedTests.filter((t) => t.type === '品牌带宽测试') }
+];
+const missing = brands.filter((b) => !b.tests.length);
+---
+<Base title="真实机场测速档案：节点延迟与带宽记录｜机场官网" description={`机场测速研究档案：${speedTests.length} 条记录覆盖 ${counts.withTests} 个品牌，逐条注明日期、时段、节点、工具、来源类型与测试限制，区分站长提供、站长实测和品牌方测试。`} h1="真实机场测速档案" kicker="测速研究" dek="测速描述某个时刻的网络表现。它不代表长期稳定性，也不能证明任何网站的官方身份。" crumbs={[['测速档案']]}>
+  <div class="wrap">
+    <section class="section prose">
+      <p class="note">本站撰写过程中未进行独立复测。配图为根据测试结果制作的整理图。不同方法、日期和网络环境的数字不能直接横向排名。浪网 22:00–23:00 的节点记录在资料中标为待补充。</p>
+      <p>{groups.map((g, i) => (<>{i > 0 && ' ｜ '}<a href={`#${g.id}`}>{g.title}（{g.items.length}）</a></>))}</p>
+      <p>暂无任何记录的品牌：{missing.map((b, i) => (<>{i > 0 && '、'}<a href={`/official-sites/${b.slug}/`}>{b.name}</a></>))}。</p>
+      <p><a href="/about/speedtest-policy/">测速资料说明</a> ｜ <a href="/articles/speedtest-not-identity/">测速为什么不能证明官网身份</a></p>
+    </section>
+    {groups.map((g) => (
+      <section class="section" id={g.id}>
+        <h2>{g.title}</h2>
+        {g.items.map((t) => (<div><SpeedTestEntry test={t} /><p class="meta"><a href={`/official-sites/${t.slug}/`}>查看{t.brand}品牌档案</a></p></div>))}
+      </section>
+    ))}
+  </div>
+</Base>

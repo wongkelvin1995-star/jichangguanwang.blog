@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site.config.mjs';
+---
+<Base title="联系纠错：提交资料错误与依据｜机场官网" description="向机场官网博客提交纠错：说明页面地址、错误内容与可核对依据；说明品牌方更正申请的处理方式和不可发送的敏感信息。" h1="联系纠错" kicker="反馈" crumbs={[['联系纠错']]}>
+  <div class="wrap"><div class="section prose">
+    <h2>联系方式</h2>
+    {SITE.contactEmail ? <p>邮箱：<a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a></p> : <p class="note">纠错邮箱尚未开通。开通后会在本页公布；在此之前，任何自称代表本站收款或索要账户信息的联系都与本站无关。</p>}
+    <h2>请包含</h2><ol><li>出错页面的地址与具体段落；</li><li>你认为正确的内容；</li><li>可核对的依据（公告链接、发布日期、遮挡个人信息后的截图）。</li></ol>
+    <h2>请不要发送</h2><p>账户密码、验证码、私人订阅链接、支付信息和身份证件。</p>
+    <h2>品牌方更正</h2><p>可提交身份依据与更正内容。核对属实的修改会记录在<a href="/updates/">更新记录</a>；有记录支持的限制信息不会仅因要求而删除。</p>
+    <p>本站无法处理任何品牌的账户、订单或退款问题。</p>
+  </div></div>
+</Base>

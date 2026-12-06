@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { serviceChanges, domainChanges } from '../data/domains';
+import { getCollection } from 'astro:content';
+const articles = await getCollection('articles');
+const report = articles.find((a) => a.id === '2026-research-report');
+---
+<Base title="机场官网 2026 年度资料更新记录｜机场官网" description="机场官网年度更新记录：收录范围、官网字段、推广入口域名、订阅政策和访问检查的实际变化，以及发布内容的版本说明。" h1="2026 年度更新记录" kicker="更新记录" dek="只记录真实发生的资料与内容变化。" crumbs={[['更新记录']]}>
+  <div class="wrap"><div class="section prose">
+    <h2>2026-12-05 · 首次发布</h2>
+    <ul><li>建立 20 个品牌研究档案，来源为站长现行资料；</li><li>记录 {domainChanges.length} 个品牌推广入口域名在资料版本间的更换；</li><li>完成首次域名访问检查；</li><li>整理测速档案，发布 {articles.length} 篇研究文章与常见问题。</li></ul>
+    <h2>资料层面的历史变化</h2>
+    <ul class="list-rows">{[...serviceChanges].reverse().map((s) => (<li><strong>{s.date} · {s.title}</strong><p>{s.detail}</p></li>))}</ul>
+    <h2>年度研究</h2>
+    {report && <p><a href={`/articles/${report.id}/`}>{report.data.h1}</a></p>}
+    <p><a href="/about/annual-update/">年度更新说明</a> ｜ <a href="/domain-history/">域名档案</a></p>
+  </div></div>
+</Base>

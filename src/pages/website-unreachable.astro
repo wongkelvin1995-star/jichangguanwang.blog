@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="机场官网打不开：访问问题排查顺序｜机场官网" description="机场官网无法访问时的排查顺序：核对拼写与来源、区分本地网络和对方问题、确认客服与公告、保护账户，避免把打不开直接当作停运或诈骗。" h1="官网无法访问指南" kicker="访问问题" dek="打不开是一个现象，不是结论。按顺序缩小范围，比急着找“新网址”更安全。" crumbs={[['官网访问问题']]}>
+  <div class="wrap"><div class="section prose">
+    <h2>排查顺序</h2>
+    <div class="table-wrap"><table><thead><tr><th>步骤</th><th>操作</th><th>能得出什么</th></tr></thead><tbody>
+      <tr><th scope="row">1 核对地址</th><td>与你以前保存、确认过的地址逐字对照</td><td>排除拼写错误和错误收藏</td></tr>
+      <tr><th scope="row">2 看错误提示</th><td>记录提示：无法解析、连接超时、证书错误、404、5xx</td><td>区分解析、连接、证书与服务器问题</td></tr>
+      <tr><th scope="row">3 换环境</th><td>换网络、设备或浏览器各试一次</td><td>判断是否只在本地发生</td></tr>
+      <tr><th scope="row">4 查公告</th><td>查看你已确认的公告或客服渠道</td><td>获取品牌说法</td></tr>
+      <tr><th scope="row">5 等待与复查</th><td>间隔一段时间再试，保留记录</td><td>区分短时故障与持续不可达</td></tr>
+    </tbody></table></div>
+    <h2>常见错误提示怎么读</h2>
+    <h3>域名无法解析</h3><p>可能是拼写错误、本地解析问题或域名确实不再解析。本站 2026-12-05 检查中有 1 个旧推广入口出现这种情况，本站只记录事实，不推断原因。</p>
+    <h3>证书错误</h3><p>不要点击“继续访问”后登录。证书异常可能来自本地时间错误、网络拦截或站点配置问题，弄清前不要提交任何信息。</p>
+    <h3>能打开但内容异常</h3><p>页面突然变成陌生内容、跳到无关域名或弹出下载时，关闭页面，按<a href="/verification/">辨别指南</a>重新核对。</p>
+    <h2>这段时间不要做的事</h2>
+    <ul><li>不要在群聊或评论区向陌生人索要“最新网址”后直接登录。</li><li>不要把订阅链接发给任何人“帮忙检测”。</li><li>不要为了“恢复账户”提前支付费用。</li></ul>
+    <p>相关文章：<a href="/articles/official-site-wont-open/">打不开应该怎么办</a> ｜ <a href="/articles/unreachable-not-shutdown/">无法访问是否意味着停止服务</a> ｜ <a href="/domain-history/">域名档案</a></p>
+  </div></div>
+</Base>

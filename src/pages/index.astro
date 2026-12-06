@@ -1,0 +1,208 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { brands, counts, STATUS, yuan, subLabel } from '../lib/brands';
+import { domainChanges } from '../data/domains';
+import { speedTests } from '../data/speedtests';
+import { faqGroups, faqCount } from '../data/faq';
+import { SITE } from '../site.config.mjs';
+
+const articles = (await getCollection('articles')).sort((a, b) => a.data.order - b.data.order);
+const featured = [1, 5, 10, 12, 16, 24].map((n) => articles.find((a) => a.data.order === n)!).filter(Boolean);
+const description = '机场官网提供机场官方网站来源核实、品牌官网入口、真假网站辨别、套餐资料及真实节点测速研究，帮助读者认识机场品牌并减少注册与购买风险。';
+const schema = SITE.url ? [{ '@type': 'WebSite', name: SITE.name, alternateName: SITE.nameEn, url: SITE.url + '/', inLanguage: 'zh-CN', description }] : [];
+const sampleFaq = faqGroups.slice(0, 4).map((g) => g.items[0]);
+const latestTests = speedTests.filter((t) => t.type !== '连通性检测').slice(0, 6);
+---
+<Base title="机场官网｜机场官网入口、真假辨别与品牌研究指南" description={description} schema={schema} plain>
+  <div class="wrap">
+    <div class="lead-grid">
+      <div>
+        <p class="kicker">官网身份 · 品牌资料 · 读者安全</p>
+        <h1>机场官网：如何找到真正的机场官方网站？</h1>
+        <p class="subtitle">从认识机场官网开始，通过品牌资料、官网来源、域名研究及真实网络测试，帮助读者更加全面地了解机场服务。</p>
+        <form class="searchbar" action="/official-sites/" method="get" role="search" style="margin-top:26px">
+          <input type="search" name="q" aria-label="机场品牌智能搜索：输入品牌名称或已知域名" placeholder="搜品牌名称或域名，查看核实记录" />
+          <button class="btn" type="submit">查询品牌档案</button>
+        </form>
+        <p class="meta" style="margin-top:10px">只匹配本站收录的 {counts.brands} 个品牌。请勿在任何搜索框输入密码、验证码或订阅链接。</p>
+      </div>
+      <aside class="aside-box" aria-label="读者导读">
+        <h2 style="font-size:20px">读者导读</h2>
+        <p>找机场官网时，最容易犯的错是把“能打开的、排在前面的、长得像的”当成“官方的”。本刊的做法是把每个地址的来源写清楚，写不清的就标为待核实。</p>
+        <ul>
+          <li>想辨别一个网址：<a href="/verification/">真假官网辨别指南</a></li>
+          <li>手里的网址打不开：<a href="/website-unreachable/">访问问题排查</a></li>
+          <li>准备付款：<a href="/registration-guide/">注册购买指南</a></li>
+          <li>已经输错地方：<a href="/articles/after-visiting-suspicious-site/">账户补救步骤</a></li>
+        </ul>
+        <p class="meta">本期状态：来源已核实 {counts.verified} ｜ 品牌资料提供 {counts.provided} ｜ 官网待核实 {counts.pending}</p>
+      </aside>
+    </div>
+
+    <section class="section split">
+      <header><span class="num">01</span><h2>什么是机场官网</h2></header>
+      <div class="prose">
+        <p>“机场”是中文网络对订阅制网络代理服务商的俗称，“机场官网”则指某个品牌自己运营并认可的网站。它和航空机场无关。</p>
+        <p>一个网站是不是官网，取决于它和品牌之间能否建立可追溯的联系，而不是域名里有没有品牌拼音。品牌常见的地址可以分成五类，本站分别记录：</p>
+        <div class="table-wrap"><table><thead><tr><th>地址类型</th><th>含义</th><th>能否当作官网</th></tr></thead><tbody>
+          <tr><th scope="row">品牌官方网站</th><td>品牌自有并认可的网站</td><td>需要身份依据</td></tr>
+          <tr><th scope="row">品牌注册入口</th><td>品牌系统里的注册或登录页</td><td>需确认与官网的关系</td></tr>
+          <tr><th scope="row">推广注册链接</th><td>带邀请参数，用于记录推广来源</td><td>不能直接等同</td></tr>
+          <tr><th scope="row">备用域名</th><td>主地址不可用时的替代地址</td><td>需要品牌渠道声明</td></tr>
+          <tr><th scope="row">第三方介绍页</th><td>博客、导航、测评等</td><td>不是官网（本站即属此类）</td></tr>
+        </tbody></table></div>
+        <p><a href="/articles/what-is-airport-official-site/">阅读：什么是机场官网</a></p>
+      </div>
+    </section>
+
+    <section class="section split">
+      <header><span class="num">02</span><h2>真假官网辨别指南</h2><p>没有任何单项检查能给出百分之百结论。</p></header>
+      <div>
+        <div class="cols3">
+          <div class="entry"><h3>先看来源链条</h3><p>这个地址是谁给你的？能否回溯到你此前确认过的账户公告、品牌渠道或书面客服答复？</p></div>
+          <div class="entry"><h3>再看实际域名</h3><p>看地址栏里的注册域名，而不是页面标题。注意子域名伪装、相似字符和跳转后的终点。</p></div>
+          <div class="entry"><h3>最后看付款行为</h3><p>个人收款、催促限时转账、索要验证码或订阅链接，都应立即停下并另行核对。</p></div>
+        </div>
+        <p class="note">以下都<strong>不能单独证明</strong>官网身份：HTTPS、HTTP 200、页面 Logo、网站外观、域名注册时间、测速结果。无法访问也不能单独认定为诈骗、仿冒或停运。</p>
+        <p><a href="/verification/">完整辨别指南</a> ｜ <a href="/articles/fake-site-risk-signals/">仿冒风险信号</a></p>
+      </div>
+    </section>
+
+    <section class="section split">
+      <header><span class="num">03</span><h2>官网与推广网站的区别</h2></header>
+      <div class="prose">
+        <p>本批资料给出的注册地址几乎都是带邀请码的推广入口。{'2026-12-05'} 检查时，多数入口打开的是标题含“线路检测”的跳转页；其中也有入口直接跳到另一个域名。这类页面是进入品牌系统的通道，不能当成已核实的官网。</p>
+        <p>本站在每个外链按钮前写明目标域名与链接性质，推广链接带 sponsored 标记，并在<a href="/disclosure/">商业推广披露</a>中说明利益关系。</p>
+        <p><a href="/articles/referral-link-vs-official/">推广链接和官方网站有什么区别</a></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <span class="num">04 / 05</span>
+      <h2>机场官网目录与来源核实状态</h2>
+      <p class="meta">顺序为资料推荐编号，非测评排名。完整筛选见<a href="/official-sites/">机场官网入口大全</a>。</p>
+      <div class="table-wrap wide" tabindex="0" role="region" aria-label="机场官网目录节选">
+        <table><thead><tr><th>品牌档案</th><th>核实状态</th><th>资料所列官网</th><th>最低月付</th><th>订阅条件</th></tr></thead><tbody>
+          {brands.map((b) => (<tr><th scope="row"><a href={`/official-sites/${b.slug}/`}>{b.name}</a></th><td><span class={`status ${b.status}`}>{STATUS[b.status].label}</span></td><td>{b.officialHost ? <code>{b.officialHost}</code> : '未提供'}</td><td class="n">{yuan(b.minMonthly)}</td><td>{subLabel(b)}</td></tr>))}
+        </tbody></table>
+      </div>
+    </section>
+
+    <section class="section split">
+      <header><span class="num">06</span><h2>本刊怎样核实官网</h2></header>
+      <div class="prose">
+        <ol>
+          <li>记录原始入口来源：是谁、在什么时候给出的地址。</li>
+          <li>分开登记品牌声称的官网、推广入口和第三方页面。</li>
+          <li>访问域名根路径，记录实际域名、跳转终点和页面标题。</li>
+          <li>寻找可独立对照的品牌公告或身份依据。</li>
+          <li>写明核实日期、方法与状态；依据不足就不升级状态。</li>
+        </ol>
+        <p><a href="/about/verification-method/">品牌身份核实方法全文</a></p>
+      </div>
+    </section>
+
+    <section class="section split">
+      <header><span class="num">07</span><h2>机场品牌研究</h2><p>每个品牌单独写研究切入点。</p></header>
+      <div>
+        <div class="cols">
+          {['lingdongyun', 'flyv', 'flycat', 'dalaoyun', 'firefly', 'sogocloud'].map((s) => { const b = brands.find((x) => x.slug === s)!; return (<div class="entry"><h3><a href={`/official-sites/${b.slug}/`}>{b.name}</a></h3><p>{b.research.focus}</p></div>); })}
+        </div>
+        <p><a href="/brand-research/">全部品牌研究</a> ｜ <a href="/articles/read-brand-from-official-info/">如何读一个品牌的资料</a></p>
+      </div>
+    </section>
+
+    <section class="section split">
+      <header><span class="num">08</span><h2>官网地址变更与备用域名</h2></header>
+      <div>
+        <div class="table-wrap wide"><table><thead><tr><th>品牌</th><th>旧推广入口（不可点击）</th><th>现行资料入口域名</th><th>依据</th></tr></thead><tbody>
+          {domainChanges.map((c) => (<tr><th scope="row">{c.brand}</th><td><code>{c.oldHost}</code></td><td><code>{c.newHost}</code></td><td>两版站长资料对照，未见品牌公告</td></tr>))}
+        </tbody></table></div>
+        <p>现有资料没有品牌声明的备用域名。<a href="/domain-history/">变更档案</a> ｜ <a href="/backup-domains/">备用网址怎么评估</a></p>
+      </div>
+    </section>
+
+    <section class="section split">
+      <header><span class="num">09</span><h2>官网无法访问怎么办</h2></header>
+      <div class="prose">
+        <p>先确认范围：换网络、换设备、核对拼写。再确认信息：从你以前确认过的公告或客服渠道询问。最后保护账户：在问题弄清前，不在陌生“新地址”上登录或续费。</p>
+        <p><a href="/website-unreachable/">按顺序排查</a> ｜ <a href="/articles/unreachable-not-shutdown/">打不开是否等于停止服务</a></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <span class="num">10</span>
+      <h2>机场套餐价格比较</h2>
+      <div class="table-wrap wide" tabindex="0" role="region" aria-label="入门价格节选">
+        <table><thead><tr><th>品牌</th><th>最低月付</th><th>最低年付小包</th><th>协议</th></tr></thead><tbody>
+          {[...brands].sort((a, b) => (a.minMonthly! - b.minMonthly!) || a.order - b.order).slice(0, 8).map((b) => (<tr><th scope="row"><a href={`/official-sites/${b.slug}/`}>{b.name}</a></th><td class="n">{yuan(b.minMonthly)}</td><td class="n">{yuan(b.minYearlyPack)}</td><td>{b.protocols.join('、')}</td></tr>))}
+        </tbody></table>
+      </div>
+      <p class="meta">按最低月付排序节选 8 个；限时套餐也计入最低月付，请以结算页为准。<a href="/compare/">打开套餐与资料比较器</a></p>
+    </section>
+
+    <section class="section split">
+      <header><span class="num">11</span><h2>注册、购买与客服渠道</h2></header>
+      <div>
+        <div class="cols3">
+          <div class="entry"><h3><a href="/registration-guide/">官网注册注意事项</a></h3><p>独立密码、核对域名、验证码不外传。</p></div>
+          <div class="entry"><h3><a href="/security/">机场购买安全指南</a></h3><p>退款条款、支付方式、订单凭证与订阅链接保护。</p></div>
+          <div class="entry"><h3><a href="/articles/verify-support-channel/">品牌客服渠道研究</a></h3><p>资料中的客服方式多为类型描述，缺少可核对账号，应从已确认站点内进入。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <span class="num">12</span>
+      <h2>真实机场测速档案</h2>
+      <p>档案共 {speedTests.length} 条，覆盖 {counts.withTests} 个品牌，逐条标注站长提供、站长实测或品牌方提供。</p>
+      <div class="table-wrap wide"><table><thead><tr><th>品牌</th><th>类型</th><th>日期</th><th>来源</th><th>节点 / 结果</th></tr></thead><tbody>
+        {latestTests.map((t) => (<tr><th scope="row"><a href={`/lab/#${t.id}`}>{t.brand}</a></th><td>{t.type}</td><td class="n">{t.date}</td><td>{t.sourceType}</td><td>{t.node}{t.type === '节点延迟' ? `；${t.latency}` : t.type === '带宽实测' ? `；下载 ${t.down}` : ''}</td></tr>))}
+      </tbody></table></div>
+      <p><a href="/lab/">查看全部测速档案</a></p>
+    </section>
+
+    <section class="section split">
+      <header><span class="num">13</span><h2>机场网络服务研究</h2></header>
+      <div class="prose">
+        <p>资料能回答的问题有限：节点地区、协议、流量规则、设备限制和订阅条件。它回答不了长期稳定性。读测速时请同时看日期、时段、异常节点和测试线路，品牌方在高带宽线路上的读数不等于家庭宽带体验。</p>
+        <p><a href="/articles/speedtest-not-identity/">测速为什么不能证明官网身份</a> ｜ <a href="/articles/compare-package-prices/">怎样正确比较套餐价格</a></p>
+      </div>
+    </section>
+
+    <section class="section split">
+      <header><span class="num">14</span><h2>实用官网识别工具</h2><p>全部在你的浏览器内运行，不上传输入内容。</p></header>
+      <div class="cols">
+        <div class="entry"><h3><a href="/tools/brand-lookup/">机场官网品牌查询器</a></h3><p>按名称匹配资料中的官网字段与核实记录。</p></div>
+        <div class="entry"><h3><a href="/tools/url-analyzer/">网站 URL 结构分析器</a></h3><p>拆解主机名、注册域名与子域名，提示可疑结构。</p></div>
+        <div class="entry"><h3><a href="/tools/source-checklist/">官网来源检查清单</a></h3><p>逐项核对来源、跳转与支付风险。</p></div>
+        <div class="entry"><h3><a href="/compare/">套餐与品牌资料比较器</a></h3><p>并排比较价格、流量、协议、客服与订阅条件。</p></div>
+      </div>
+    </section>
+
+    <section class="section split">
+      <header><span class="num">15</span><h2>原创官网研究文章</h2><p>共 {articles.length} 篇</p></header>
+      <div>
+        <ul class="list-rows">{featured.map((a) => (<li><a href={`/articles/${a.id}/`}><strong>{a.data.h1}</strong></a><p>{a.data.description}</p></li>))}</ul>
+        <p><a href="/articles/">全部文章</a></p>
+      </div>
+    </section>
+
+    <section class="section split">
+      <header><span class="num">16</span><h2>读者常见问题</h2></header>
+      <div class="faq">
+        {sampleFaq.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
+        <p><a href="/faq/">全部 {faqCount} 条问答</a></p>
+      </div>
+    </section>
+
+    <section class="section split">
+      <header><span class="num">17</span><h2>更新、标准与披露</h2></header>
+      <div class="prose">
+        <p>本站从 {SITE.contentYear} 年开始建设。资料变动时记录真实修改内容，不靠改年份制造新鲜感。</p>
+        <p><a href="/updates/">年度资料更新</a> ｜ <a href="/about/">关于本站</a> ｜ <a href="/about/inclusion-standard/">研究标准</a> ｜ <a href="/disclosure/">推广披露</a> ｜ <a href="/contact/">联系纠错</a></p>
+      </div>
+    </section>
+  </div>
+</Base>

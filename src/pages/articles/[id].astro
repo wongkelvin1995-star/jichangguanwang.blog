@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { SITE } from '../../site.config.mjs';
+
+export async function getStaticPaths() {
+  const all = await getCollection('articles');
+  return all.map((article) => ({ params: { id: article.id }, props: { article, all } }));
+}
+const { article, all } = Astro.props;
+const d = article.data;
+const { Content, headings } = await render(article);
+const title = `${d.title}｜机场官网`;
+const related = d.related.map((id: string) => all.find((a: any) => a.id === id)).filter(Boolean);
+const next = all.find((a: any) => a.data.order === d.order + 1);
+const schema = SITE.url ? [{ '@type': d.schemaType, headline: d.h1, description: d.description, inLanguage: 'zh-CN', datePublished: d.datePublished, dateModified: d.dateModified, mainEntityOfPage: SITE.url + Astro.url.pathname, author: { '@type': 'Organization', name: SITE.name }, publisher: { '@type': 'Organization', name: SITE.name } }] : [];
+---
+<Base title={title} description={d.description} h1={d.h1} kicker={d.topic} crumbs={[['研究文章', '/articles/'], [d.h1]]} schema={schema} type="article" modified={d.dateModified}>
+  <div class="wrap split" style="padding-top:32px">
+    <aside class="toc" data-pagefind-ignore><ol>{headings.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}<li><a href="#sources">资料来源</a></li></ol></aside>
+    <article class="prose">
+      <Content />
+      <h2 id="sources">资料来源与更新记录</h2>
+      <ul>{d.sources.map((s: any) => <li>{s.url ? <a href={s.url} rel="noopener noreferrer" target="_blank">{s.label}</a> : s.label}</li>)}</ul>
+      <p class="meta">首次发布 {d.datePublished} ｜ 最近修改 {d.dateModified} ｜ 资料核对 {d.sourceVerifiedAt} ｜ 最近复核 {d.lastVerifiedAt}</p>
+      <ul class="meta">{d.updateHistory.map((u: any) => <li>{u.date}：{u.note}</li>)}</ul>
+      <div data-pagefind-ignore>
+        <h2>相关阅读</h2>
+        <ul>{related.map((r: any) => <li><a href={`/articles/${r.id}/`}>{r.data.h1}</a></li>)}<li><a href="/official-sites/">机场官网入口大全</a></li></ul>
+        {next && <p>下一篇：<a href={`/articles/${next.id}/`}>{next.data.h1}</a></p>}
+      </div>
+    </article>
+  </div>
+</Base>

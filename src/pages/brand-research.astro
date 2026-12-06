@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { brands, STATUS, initial } from '../lib/brands';
+---
+<Base title="机场品牌研究档案：各品牌资料缺口与核对重点｜机场官网" description="机场品牌研究：逐一列出 20 个品牌的研究切入点、资料中的限制与仍待补充的信息，帮助读者在访问官网或下单前知道该核对什么。" h1="机场品牌研究档案" kicker="品牌研究" dek="每份资料都有说清楚和没说清楚的地方。这一页把缺口摆在前面。" crumbs={[['品牌研究']]}>
+  <div class="wrap">
+    <section class="section">
+      {brands.map((b) => (
+        <article class="dossier">
+          <div class="mono" aria-hidden="true">{initial(b)}</div>
+          <div class="prose">
+            <h3><a href={`/official-sites/${b.slug}/`}>{b.name}</a> <span class={`status ${b.status}`}>{STATUS[b.status].label}</span></h3>
+            <p>{b.research.focus}</p>
+            <p class="meta"><strong>一条限制：</strong>{b.research.limits[0]}<br /><strong>待补充：</strong>{b.research.gaps.join('、')}</p>
+          </div>
+        </article>
+      ))}
+    </section>
+    <section class="section prose"><p><a href="/articles/read-brand-from-official-info/">如何通过官网资料了解品牌</a> ｜ <a href="/compare/">并排比较</a> ｜ <a href="/articles/2026-research-report/">2026 研究报告</a></p></section>
+  </div>
+</Base>

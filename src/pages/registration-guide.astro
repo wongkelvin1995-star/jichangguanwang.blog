@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { brands } from '../lib/brands';
+---
+<Base title="机场官网注册与购买指南：付款前后核对清单｜机场官网" description="机场官网注册购买指南：注册前核对来源与域名，下单时看套餐周期、优惠码限制与支付方式，付款后保存凭证；附各品牌资料中的支付与试用说明。" h1="注册与购买指南" kicker="购买决策" dek="把顺序做对：先确认地址，再确认政策，然后用最小代价试用。" crumbs={[['注册购买指南']]}>
+  <div class="wrap"><div class="section prose">
+    <h2>注册前</h2>
+    <ol><li>在<a href="/official-sites/">官网目录</a>查看该品牌的核实状态。</li><li>看清按钮前写明的目标域名与链接性质。</li><li>准备一个独立密码。</li></ol>
+    <h2>下单时</h2>
+    <ol><li>核对套餐名称、流量、重置规则与周期。</li><li>优惠码查看适用套餐与使用限制，以结算页实付为准。</li><li>阅读退款条款；没有书面条款就先问客服。</li><li>首单选月付或最小套餐。</li></ol>
+    <h2>付款后</h2>
+    <ol><li>保存订单号与付款凭证。</li><li>客户端只从你确认过的站点下载。</li><li>在常用时段实际使用几天，再考虑长周期。</li></ol>
+    <h2>资料中的支付方式与试用说明</h2>
+    <div class="table-wrap"><table><thead><tr><th>品牌</th><th>支付方式</th><th>试用</th></tr></thead><tbody>{brands.map((b) => (<tr><th scope="row"><a href={`/official-sites/${b.slug}/`}>{b.name}</a></th><td>{b.payment || '资料未说明'}</td><td>{b.trial || '资料未说明'}</td></tr>))}</tbody></table></div>
+    <p><a href="/articles/before-registering/">注册前注意事项</a> ｜ <a href="/articles/check-policy-before-buying/">核实服务政策</a> ｜ <a href="/security/">账户与支付安全</a></p>
+  </div></div>
+</Base>

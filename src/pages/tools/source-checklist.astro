@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import { items } from '../../lib/checklist';
+---
+<Base title="机场官网来源检查清单：注册付款前逐项核对｜机场官网" description="交互式官网来源检查清单：10 个问题覆盖来源渠道、注册域名、跳转目标、链接性质、凭证索要与付款风险，给出尚未确认的事项提示。" h1="官网来源检查清单" kicker="工具三" dek="对照你正在看的网站回答。清单不收集任何网址或个人信息，结果不构成真伪认定。" crumbs={[['核实工具', '/tools/'], ['来源检查清单']]}>
+  <div class="wrap"><section class="section prose">
+    <form data-checklist>
+      {items.map((it, n) => (
+        <fieldset><legend>{n + 1}. {it.q}</legend>
+          <p class="meta" style="clear:both">{it.why}{it.weight === 'high' && '（关键项）'}</p>
+          <div class="opts">{[['yes', '是'], ['no', '否'], ['unsure', '不确定']].map(([v, l]) => (<label><input type="radio" name={it.id} value={v} /> {l}</label>))}</div>
+        </fieldset>
+      ))}
+      <p><button class="btn ghost" type="reset">清空重填</button></p>
+    </form>
+    <div class="card" data-result aria-live="polite"></div>
+    <noscript><p class="note">可直接把以上问题当作纸面清单使用。</p></noscript>
+    <p><a href="/verification/">辨别指南</a> ｜ <a href="/tools/url-analyzer/">分析网址结构</a> ｜ <a href="/security/">账户安全</a></p>
+  </section></div>
+  <script>
+    import { assess, items, type Answer } from '../../lib/checklist';
+    const form = document.querySelector<HTMLFormElement>('[data-checklist]')!;
+    const box = document.querySelector<HTMLElement>('[data-result]')!;
+    function render() {
+      const data = new FormData(form);
+      const answers = Object.fromEntries(items.map((i) => [i.id, (data.get(i.id) ?? undefined) as Answer]));
+      const r = assess(answers);
+      box.replaceChildren();
+      const h = document.createElement('h3'); h.textContent = `已回答 ${r.answered} / ${items.length}`; h.style.marginTop = '0';
+      const p = document.createElement('p'); p.textContent = r.summary;
+      box.append(h, p);
+      if (r.answered && r.open.length) {
+        const ul = document.createElement('ul');
+        for (const i of r.open) { const li = document.createElement('li'); li.textContent = `${answers[i.id] === 'no' ? '否' : '待确认'}：${i.q}`; ul.append(li); }
+        box.append(ul);
+      }
+    }
+    form.addEventListener('change', render);
+    form.addEventListener('reset', () => setTimeout(render));
+    render();
+  </script>
+</Base>

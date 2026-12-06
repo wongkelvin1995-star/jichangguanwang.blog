@@ -1,0 +1,95 @@
+---
+import '../styles/global.css';
+import { SITE } from '../site.config.mjs';
+
+interface Props {
+  title: string; description: string; h1?: string; kicker?: string; dek?: string;
+  crumbs?: [string, string?][]; schema?: object[]; noindex?: boolean; type?: 'website' | 'article';
+  modified?: string; plain?: boolean;
+}
+const { title, description, h1, kicker, dek, crumbs = [], schema = [], noindex = false, type = 'website', modified = SITE.dateModified, plain = false } = Astro.props;
+const path = Astro.url.pathname;
+const abs = (p: string) => (SITE.url ? SITE.url + p : '');
+const canonical = abs(path);
+
+const graph: object[] = [...schema];
+if (crumbs.length && SITE.url) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: [['首页', '/'], ...crumbs].map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs((href as string) || path) }))
+  });
+}
+const ld = graph.length ? JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c') : '';
+
+const nav = [
+  ['/official-sites/', '官网目录'], ['/verification/', '真假辨别'], ['/domain-history/', '地址变更'], ['/brand-research/', '品牌研究'],
+  ['/compare/', '套餐比较'], ['/lab/', '测速档案'], ['/tools/', '核实工具'], ['/articles/', '研究文章'], ['/faq/', '常见问题'], ['/about/', '关于本站']
+];
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    {canonical && !noindex && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {SITE.url && <meta property="og:image" content={abs('/og.png')} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {SITE.url && <meta name="twitter:image" content={abs('/og.png')} />}
+    <meta name="theme-color" content="#18232E" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {ld && <script type="application/ld+json" is:inline set:html={ld} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="masthead">
+      <div class="wrap mast-top"><span>独立研究与资料整理博客 · 不代表任何收录品牌</span><span>资料更新 {SITE.dateModified}</span></div>
+      <div class="wrap brandline">
+        <a class="logo" href="/">机场官网<small>AIRPORT WEBSITE JOURNAL</small></a>
+        <a href="/search/">站内搜索</a>
+      </div>
+      <nav class="wrap nav" aria-label="主导航">
+        <ul>{nav.map(([href, label]) => <li><a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a></li>)}</ul>
+      </nav>
+    </header>
+    <main id="main" data-pagefind-body={noindex ? undefined : true}>
+      {crumbs.length > 0 && (
+        <nav class="wrap crumbs" aria-label="面包屑" data-pagefind-ignore>
+          <ol><li><a href="/">首页</a></li>{crumbs.map(([name, href]) => <li>{href ? <a href={href}>{name}</a> : <span aria-current="page">{name}</span>}</li>)}</ol>
+        </nav>
+      )}
+      {!plain && h1 && (
+        <div class="wrap">
+          <div class="page-head">
+            {kicker && <p class="kicker">{kicker}</p>}
+            <h1>{h1}</h1>
+            {dek && <p class="dek">{dek}</p>}
+            <p class="dates">最近更新：<time datetime={modified}>{modified}</time></p>
+          </div>
+        </div>
+      )}
+      <slot />
+    </main>
+    <footer class="foot">
+      <div class="wrap">
+        <div class="cols3">
+          <div><h2>读者路径</h2><ul><li><a href="/verification/">机场官网真假辨别</a></li><li><a href="/website-unreachable/">官网打不开怎么办</a></li><li><a href="/security/">账户与支付安全</a></li><li><a href="/registration-guide/">注册购买指南</a></li><li><a href="/backup-domains/">备用域名资料</a></li></ul></div>
+          <div><h2>研究标准</h2><ul><li><a href="/about/inclusion-standard/">官网资料收录标准</a></li><li><a href="/about/verification-method/">品牌身份核实方法</a></li><li><a href="/about/domain-history-policy/">域名变更记录原则</a></li><li><a href="/about/speedtest-policy/">测速资料说明</a></li><li><a href="/about/recommendation/">推荐排序标准</a></li></ul></div>
+          <div><h2>本站</h2><ul><li><a href="/about/">关于机场官网博客</a></li><li><a href="/disclosure/">商业推广披露</a></li><li><a href="/privacy/">隐私政策</a></li><li><a href="/contact/">联系纠错</a></li><li><a href="/updates/">年度更新记录</a></li><li><a href="/about/annual-update/">年度更新说明</a></li></ul></div>
+        </div>
+        <p class="fine">本站注册入口多为推广链接，读者经由链接注册或购买时本站可能获得收益。本站不是任何收录品牌的官方网站，所有价格与政策以品牌结算页和客服书面答复为准。请遵守所在地法律法规。© {SITE.contentYear} {SITE.name}</p>
+      </div>
+    </footer>
+  </body>
+</html>

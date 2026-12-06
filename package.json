@@ -1,0 +1,25 @@
+{
+  "name": "airport-website-journal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "data": "node scripts/parse-md.mjs",
+    "dev": "npm run data && astro dev",
+    "build": "npm run data && astro build && node scripts/postbuild.mjs && pagefind --site dist",
+    "preview": "astro preview",
+    "docs": "node scripts/make-docs.mjs",
+    "qa": "node scripts/qa.mjs",
+    "test": "node --test tests/tools.test.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.4.14",
+    "tldts": "^7.6.4"
+  },
+  "devDependencies": {
+    "pagefind": "^1.6.0",
+    "sharp": "^0.35.6"
+  }
+}

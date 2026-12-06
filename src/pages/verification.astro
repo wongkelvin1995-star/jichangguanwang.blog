@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import { counts } from '../lib/brands';
+---
+<Base title="机场官网真假辨别：来源、域名与付款核对方法｜机场官网" description="机场官网真假辨别指南：按来源链条、实际域名、跳转终点、客服与付款行为逐步核对，说明哪些现象不能单独作为证据，以及发现疑点后该怎么做。" h1="机场官网真假辨别指南" kicker="真假辨别" dek="辨别的目标不是给网站贴一个“真”或“假”的标签，而是判断：依据够不够让你在这里输入密码和付款。" crumbs={[['真假辨别']]}>
+  <div class="wrap"><div class="section prose">
+    <h2>四步核对法</h2>
+    <h3>第一步：问清地址从哪里来</h3>
+    <p>写下是谁、在什么渠道给你的链接。依据强弱大致如下：你已确认账户内的站内公告、品牌长期使用且你早已关注的公开渠道，强于搜索结果、广告、群聊转发和私信。后者只能当线索。</p>
+    <h3>第二步：读实际域名</h3>
+    <p>只看地址栏里的主机名。<code>brand.example.com</code> 属于 <code>example.com</code>；<code>example.com.brand-login.example.net</code> 实际属于 <code>example.net</code>。把链接放进<a href="/tools/url-analyzer/">URL 结构分析器</a>可以拆开查看。</p>
+    <h3>第三步：看跳转终点</h3>
+    <p>点击前后的域名可能不同。跳转本身很常见，但终点需要重新走一遍核对。本站检查记录中就有推广入口跳到另一个注册域名的情况。</p>
+    <h3>第四步：观察它要你做什么</h3>
+    <p>要求向个人账户转账、索要邮箱密码或验证码、要求提交订阅链接“检测”、用倒计时催促大额长周期付款——出现任一项都应暂停。</p>
+
+    <h2>哪些现象不能单独作证据</h2>
+    <div class="table-wrap"><table><thead><tr><th>现象</th><th>它实际说明什么</th></tr></thead><tbody>
+      <tr><th scope="row">HTTPS 小锁</th><td>连接加密，证书申请方控制该域名</td></tr>
+      <tr><th scope="row">HTTP 200 / 打得开</th><td>服务器当时有响应</td></tr>
+      <tr><th scope="row">Logo 和版面一致</th><td>页面元素相似，元素可以复制</td></tr>
+      <tr><th scope="row">域名注册很久或很新</th><td>注册时间，与归属哪个品牌无关</td></tr>
+      <tr><th scope="row">测速很快</th><td>节点当时的网络表现</td></tr>
+      <tr><th scope="row">打不开</th><td>当前网络到该地址不通，原因未知</td></tr>
+    </tbody></table></div>
+
+    <h2>本站如何使用“风险”一词</h2>
+    <p>只有在取得充分可信的证据时，本站才会公开标记某个网站存在仿冒或钓鱼风险。当前资料中没有任何地址达到这一标准，本站也没有对任何地址作此认定。当前状态分布：来源已核实 {counts.verified} 个，品牌资料提供 {counts.provided} 个，官网待核实 {counts.pending} 个。</p>
+
+    <h2>有疑点时</h2>
+    <ol><li>停止输入和付款，保存页面地址与截图（遮挡个人信息）。</li><li>换到你确认过的渠道询问客服。</li><li>如果已经提交了密码或支付信息，按<a href="/articles/after-visiting-suspicious-site/">账户保护步骤</a>处理。</li><li>把可核对的线索通过<a href="/contact/">联系纠错</a>告诉本站。</li></ol>
+
+    <h2>延伸阅读</h2>
+    <ul><li><a href="/articles/how-to-identify-real-official-site/">如何辨别真正的机场官方网站</a></li><li><a href="/articles/lookalike-domains/">相似域名识别</a></li><li><a href="/articles/search-ranking-not-official/">搜索排名与官网身份</a></li><li><a href="/tools/source-checklist/">官网来源检查清单</a></li></ul>
+  </div></div>
+</Base>

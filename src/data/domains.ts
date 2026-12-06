@@ -1,0 +1,46 @@
+// 域名访问记录与变更档案。只记录有资料依据的内容。
+import raw from '../../data/access-checks/2026-12-05.json';
+
+export const ACCESS_DATE = '2026-12-05';
+export type Access = { host: string; ok: boolean; status?: number; finalUrl?: string; title?: string; error?: string; chain: { url: string; status: number }[] };
+export const accessResults = raw.results as Access[];
+export const accessFor = (host: string | null) => accessResults.find((r) => r.host === host);
+
+export function describeAccess(host: string | null): string {
+  const r = accessFor(host);
+  if (!r) return '本次未检查';
+  if (!r.ok) return r.error === 'ENOTFOUND' ? '本次检查未能解析该域名（不能据此认定停运或仿冒）' : '本次检查未能完成连接（不能据此认定停运或仿冒）';
+  const final = new URL(r.finalUrl!).hostname;
+  return final === host ? `返回 HTTP ${r.status}，页面标题“${r.title || '无标题'}”` : `跳转至 ${final}，返回 HTTP ${r.status}，页面标题“${r.title || '无标题'}”`;
+}
+export const finalHost = (host: string | null) => {
+  const r = accessFor(host);
+  return r?.ok ? new URL(r.finalUrl!).hostname : null;
+};
+
+export type DomainChange = {
+  slug: string; brand: string; kind: '推广入口域名';
+  oldHost: string; newHost: string; oldSource: string; newSource: string;
+  changeDate: string; announcement: string; checked: string;
+};
+const base = {
+  kind: '推广入口域名' as const,
+  changeDate: '确切日期不详（介于两版资料之间）',
+  announcement: '未见品牌公告，变更原因未知',
+  checked: ACCESS_DATE
+};
+const NEW_SRC = '站长 2026-12-03 提供的资料';
+export const domainChanges: DomainChange[] = [
+  { ...base, slug: 'breezenet', brand: '微风网络', oldHost: 'downloadshare.breezenetttt.sbs', newHost: 'edp01.breezenetaff.com', oldSource: '站长资料 2026-11-06 版与 11-09 版', newSource: NEW_SRC },
+  { ...base, slug: 'laddercloud', brand: '梯子云', oldHost: 'varnexa.ladderaff.com', newHost: 'tiziy01.ladderaff.com', oldSource: '站长资料 2026-11-06 版', newSource: NEW_SRC },
+  { ...base, slug: 'quanqiuyun', brand: '全球云', oldHost: 'sswdh.gcvipaff.com', newHost: 'n3oplhjnm.quanqiugttt1.club', oldSource: '站长资料 2026-11-06 版与 11-13 版', newSource: NEW_SRC },
+  { ...base, slug: 'stardream', brand: '星岛梦', oldHost: 'kfccbb.xingdaomeng.com', newHost: 'vip05.xdmaffvip.com', oldSource: '站长资料 2026-11-06 版与 11-13 版', newSource: NEW_SRC },
+  { ...base, slug: 'lightspeed', brand: '光速云', oldHost: 'mdlky.gsyaff.com', newHost: 'eszqd.guangzssytt.cyou', oldSource: '站长资料 2026-11-06 版与 11-13 版', newSource: NEW_SRC }
+];
+
+export const serviceChanges = [
+  { date: '2026-11-06', title: '收录关于暂停第三方订阅链接的通知', detail: '站长资料中的通知称，因遭遇异常流量攻击，暂时停止提供第三方客户端订阅链接，改为推荐官网客户端。通知适用范围写为当时收录的 34 家，未附各品牌公告原文链接。' },
+  { date: '2026-12-03', title: '品牌资料改版：订阅链接可向客服申请', detail: '12 月 3 日起的各品牌资料写明，订阅链接需联系客服获取（部分品牌写明购买套餐后开通）。是否开通以品牌客服当时答复为准。' },
+  { date: '2026-12-03', title: '收录范围调整为 20 家', detail: '原资料库中编号 21–34 的 14 家标注为“暂不推荐，资料保留，不再更新”，本站未为其建立页面。' },
+  { date: '2026-12-05', title: '首次域名访问检查', detail: '对 20 个现行推广入口、1 个品牌资料所列官网和 5 个旧版入口做了一次根路径访问检查。结果只反映当时本站所在网络环境。' }
+];

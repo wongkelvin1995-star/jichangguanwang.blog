@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import { knownHosts } from '../../lib/known';
+const json = JSON.stringify(knownHosts).replace(/</g, '\\u003c');
+---
+<Base title="机场官网 URL 结构分析器：看清主机名与注册域名｜机场官网" description="网站 URL 结构分析器：按公共后缀列表拆解协议、主机名、注册域名与子域名，提示形近字符、嵌入品牌字样等可疑结构。浏览器本地运行，不判定真假。" h1="网站 URL 结构分析器" kicker="工具二" dek="粘贴一个网页地址，看浏览器实际会访问谁。结果是风险提示，无法百分之百识别真假官网。" crumbs={[['核实工具', '/tools/'], ['URL 分析器']]}>
+  <div class="wrap"><section class="section">
+    <p class="note">只粘贴网页地址。<strong>不要粘贴订阅链接、带登录令牌的地址、密码或验证码。</strong>分析在本机完成，不发送、不保存，也不会访问你输入的网址。</p>
+    <form class="searchbar" data-form><input type="text" data-input aria-label="要分析的网址" placeholder="例如 https://login.example.com/path" autocomplete="off" spellcheck="false" /><button class="btn" type="submit">分析结构</button></form>
+    <div data-out aria-live="polite" style="margin-top:22px"></div>
+  </section>
+  <section class="section prose">
+    <h2>怎么读结果</h2>
+    <p><strong>注册域名</strong>是依据公共后缀列表（Public Suffix List）确定的、可被单独注册的部分。判断归属先看它，而不是最左边的字样。例如 <code>flyv.site.example.com</code> 的注册域名是 <code>example.com</code>。</p>
+    <p>后缀本身不能决定真假：任何后缀下都可能有正常网站和仿冒网站。与本站记录一致也只表示“资料里出现过这个主机名”。</p>
+    <p><a href="/articles/lookalike-domains/">相似域名识别</a> ｜ <a href="/tools/source-checklist/">继续做来源检查</a></p>
+  </section></div>
+  <script type="application/json" id="known-hosts" is:inline set:html={json} />
+  <script>
+    import { analyzeUrl } from '../../lib/url-analyze';
+    const known = JSON.parse(document.getElementById('known-hosts')!.textContent!);
+    const out = document.querySelector<HTMLElement>('[data-out]')!;
+    const el = (tag: string, text = '', cls = '') => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e; };
+    document.querySelector<HTMLFormElement>('[data-form]')!.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const r = analyzeUrl(document.querySelector<HTMLInputElement>('[data-input]')!.value, known);
+      out.replaceChildren();
+      if (!r.ok) { out.append(el('p', r.error, 'note')); return; }
+      const dl = el('dl', '', 'facts');
+      const rows: [string, string][] = [['协议', r.scheme + (r.schemeAssumed ? '（推定）' : '')], ['实际主机名', r.hostname], ...(r.unicodeInput ? [['你输入的写法', r.unicodeInput] as [string, string]] : []), ['注册域名', r.registrable ?? '无（IP 地址或无法确定）'], ['公共后缀', r.publicSuffix ?? '—'], ['子域名', r.subdomain || '无'], ['端口', r.port || '默认'], ['与本站记录对照', r.matches.length ? r.matches.map((m) => `${m.brand}：${m.kind}`).join('；') : '无完全一致的主机名']];
+      for (const [k, v] of rows) dl.append(el('dt', k), el('dd', v));
+      out.append(el('h2', '结构拆解'), dl, el('h3', '提示'));
+      const ul = el('ul');
+      for (const f of r.findings) ul.append(el('li', (f.level === 'warn' ? '【注意】' : '【说明】') + f.text));
+      out.append(ul, el('p', '以上仅为结构层面的提示，不构成对该网站真假或安全性的结论。', 'meta'));
+    });
+  </script>
+</Base>

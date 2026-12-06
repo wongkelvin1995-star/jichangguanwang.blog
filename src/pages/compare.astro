@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import { brands, yuan, subLabel } from '../lib/brands';
+const data = brands.map((b) => ({
+  slug: b.slug, name: b.name, minMonthly: b.minMonthly, minYearly: b.minYearlyPack,
+  plans: b.plans.filter((p) => p.kind === 'cycle').map((p) => `${p.name} ${p.trafficLabel}/月 ${p.prices.month != null ? '¥' + p.prices.month : ''}`),
+  packs: b.plans.filter((p) => p.kind !== 'cycle').map((p) => `${p.name} ${p.raw}`),
+  protocols: b.protocols.join('、') || '资料未提供',
+  support: [b.supportChannel, b.supportHours].filter(Boolean).join('；') || '资料未提供',
+  sub: subLabel(b), refund: b.refund || '资料未说明', payment: b.payment || '资料未说明',
+  device: b.deviceLimit || '资料未说明', tests: b.tests.length ? `${b.tests.length} 条` : '暂无'
+}));
+const json = JSON.stringify(data).replace(/</g, '\\u003c');
+---
+<Base title="机场官网套餐价格与品牌资料比较器｜机场官网" description="比较机场套餐价格、流量、支持协议、客服渠道、订阅条件、退款与支付说明：可选最多 4 个品牌并排查看，并附全部品牌入门档对照表。" h1="套餐与品牌资料比较" kicker="工具四 · 比较器" dek="价格取自 2026-12-05 版资料。比较前先看流量重置规则和周期，下单以结算页为准。" crumbs={[['套餐比较']]}>
+  <div class="wrap">
+    <section class="section" id="comparer">
+      <h2>选择 2–4 个品牌并排比较</h2>
+      <fieldset><legend>品牌</legend><div class="checks" style="clear:both">{brands.map((b, i) => (<label><input type="checkbox" value={b.slug} checked={i < 2} data-pick /> {b.name}</label>))}</div></fieldset>
+      <p class="meta" aria-live="polite" data-msg></p>
+      <div class="table-wrap wide" tabindex="0" role="region" aria-label="品牌比较结果"><table data-result></table></div>
+      <noscript><p class="note">比较器需要启用 JavaScript；下方总表无需脚本即可阅读。</p></noscript>
+    </section>
+    <section class="section">
+      <h2>全部品牌入门档对照</h2>
+      <div class="table-wrap wide" tabindex="0" role="region" aria-label="全部品牌入门档对照"><table><thead><tr><th>品牌</th><th>入门周期套餐</th><th>月流量</th><th>月付</th><th>年付小包</th><th>协议</th><th>客服渠道</th></tr></thead><tbody>
+        {brands.map((b) => { const p = b.plans.filter((x) => x.kind === 'cycle' && x.prices.month != null).sort((a, c) => a.prices.month! - c.prices.month!)[0]; const y = b.plans.find((x) => x.kind === 'yearly'); return (<tr><th scope="row"><a href={`/official-sites/${b.slug}/`}>{b.name}</a></th><td>{p.name}</td><td class="n">{p.trafficLabel}</td><td class="n">{yuan(p.prices.month)}</td><td class="n">{y ? `${y.trafficLabel}/月 ${yuan(y.prices.year)}/年` : '—'}</td><td>{b.protocols.join('、')}</td><td>{b.supportChannel || '资料未列渠道'}</td></tr>); })}
+      </tbody></table></div>
+      <p><a href="/articles/compare-package-prices/">如何正确比较套餐价格</a> ｜ <a href="/registration-guide/">下单前核对</a> ｜ <a href="/disclosure/">推广披露</a></p>
+    </section>
+  </div>
+  <script type="application/json" id="compare-data" is:inline set:html={json} />
+  <script>
+    import { compareRows } from '../lib/compare';
+    const data = JSON.parse(document.getElementById('compare-data')!.textContent!);
+    const picks = [...document.querySelectorAll<HTMLInputElement>('[data-pick]')];
+    const table = document.querySelector<HTMLTableElement>('[data-result]')!;
+    const msg = document.querySelector<HTMLElement>('[data-msg]')!;
+    function render() {
+      const chosen = picks.filter((p) => p.checked);
+      picks.forEach((p) => (p.disabled = !p.checked && chosen.length >= 4));
+      table.replaceChildren();
+      msg.textContent = chosen.length < 2 ? '请至少选择 2 个品牌。' : `已选 ${chosen.length} 个（最多 4 个）。`;
+      if (chosen.length < 2) return;
+      const { head, rows } = compareRows(data, chosen.map((c) => c.value));
+      const tr = table.createTHead().insertRow();
+      for (const h of ['项目', ...head]) { const th = document.createElement('th'); th.textContent = h; tr.appendChild(th); }
+      const body = table.createTBody();
+      for (const [label, ...cells] of rows) {
+        const r = body.insertRow(); const th = document.createElement('th'); th.scope = 'row'; th.textContent = label as string; r.appendChild(th);
+        for (const c of cells) { const td = r.insertCell(); if (Array.isArray(c)) { for (const line of c.length ? c : ['—']) { const d = document.createElement('div'); d.textContent = line; td.appendChild(d); } } else td.textContent = c as string; }
+      }
+    }
+    picks.forEach((p) => p.addEventListener('change', render));
+    render();
+  </script>
+</Base>

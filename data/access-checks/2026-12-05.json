@@ -1,0 +1,344 @@
+﻿{
+ "checkedAt": "2026-12-05T10:08:25.656Z",
+ "results": [
+  {
+   "host": "flyv.site",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://flyv.site/",
+   "title": "飞V官网 - 稳定专线机场推荐，IEPL高速机场 | FlyV",
+   "chain": [
+    {
+     "url": "https://flyv.site/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "varnexa.lingdongaff.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://varnexa.lingdongaff.com/",
+   "title": "灵动云 线路检测",
+   "chain": [
+    {
+     "url": "https://varnexa.lingdongaff.com/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "varnexa.twilightaff.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://varnexa.twilightaff.com/",
+   "title": "暮光加速 线路检测",
+   "chain": [
+    {
+     "url": "https://varnexa.twilightaff.com/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "edp01.breezenetaff.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://edp01.breezenetaff.com/",
+   "title": "线路检测",
+   "chain": [
+    {
+     "url": "https://edp01.breezenetaff.com/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "flycat1.flycatvipaff.cc",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://sk99.fei9sjf.xyz/",
+   "title": "线路检测",
+   "chain": [
+    {
+     "url": "https://flycat1.flycatvipaff.cc/",
+     "status": 307
+    },
+    {
+     "url": "https://sk99.fei9sjf.xyz/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "a01vipaff.dalaoyunaff.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://a01vipaff.dalaoyunaff.com/",
+   "title": "大佬云线路检测",
+   "chain": [
+    {
+     "url": "https://a01vipaff.dalaoyunaff.com/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "varnexa.invisibleaff.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://varnexa.invisibleaff.com/",
+   "title": "隐形人Invisible 线路检测",
+   "chain": [
+    {
+     "url": "https://varnexa.invisibleaff.com/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "tiziy01.ladderaff.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://tiziy01.ladderaff.com/",
+   "title": "梯子云 线路检测",
+   "chain": [
+    {
+     "url": "https://tiziy01.ladderaff.com/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "varnexa.flyvaff.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://varnexa.flyvaff.com/",
+   "title": "FlyV 线路检测",
+   "chain": [
+    {
+     "url": "https://varnexa.flyvaff.com/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "varnexa.wavenetaff.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://varnexa.wavenetaff.com/",
+   "title": "浪网WaveNet 线路检测",
+   "chain": [
+    {
+     "url": "https://varnexa.wavenetaff.com/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "wep01.worryfreeaff.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://wep01.worryfreeaff.com/",
+   "title": "线路检测",
+   "chain": [
+    {
+     "url": "https://wep01.worryfreeaff.com/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "vip02.fireflyaff.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://vip02.fireflyaff.com/",
+   "title": "线路检测",
+   "chain": [
+    {
+     "url": "https://vip02.fireflyaff.com/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "fast.v2yunvipaff.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://fast.v2yunvipaff.com/",
+   "title": "线路检测",
+   "chain": [
+    {
+     "url": "https://fast.v2yunvipaff.com/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "vip02.civetaff.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://vip02.civetaff.com/",
+   "title": "线路检测",
+   "chain": [
+    {
+     "url": "https://vip02.civetaff.com/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "n3oplhjnm.quanqiugttt1.club",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://n3oplhjnm.quanqiugttt1.club/",
+   "title": "loading...",
+   "chain": [
+    {
+     "url": "https://n3oplhjnm.quanqiugttt1.club/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "vip02.kuajieaff.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://vip02.kuajieaff.com/",
+   "title": "线路检测",
+   "chain": [
+    {
+     "url": "https://vip02.kuajieaff.com/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "vip02.flashleapaff.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://vip02.flashleapaff.com/",
+   "title": "线路检测",
+   "chain": [
+    {
+     "url": "https://vip02.flashleapaff.com/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "wzjc.sogoyunaff.cc",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://wzjc.sogoyunaff.cc/",
+   "title": "sogo云 线路检测",
+   "chain": [
+    {
+     "url": "https://wzjc.sogoyunaff.cc/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "vip05.xdmaffvip.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://vip05.xdmaffvip.com/",
+   "title": "线路检测",
+   "chain": [
+    {
+     "url": "https://vip05.xdmaffvip.com/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "eszqd.guangzssytt.cyou",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://eszqd.guangzssytt.cyou/",
+   "title": "loading...",
+   "chain": [
+    {
+     "url": "https://eszqd.guangzssytt.cyou/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "pkdj7.vipaff.cc",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://pkdj7.vipaff.cc/",
+   "title": "线路检测",
+   "chain": [
+    {
+     "url": "https://pkdj7.vipaff.cc/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "downloadshare.breezenetttt.sbs",
+   "ok": false,
+   "error": "ENOTFOUND",
+   "chain": []
+  },
+  {
+   "host": "varnexa.ladderaff.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://varnexa.ladderaff.com/",
+   "title": "梯子云 线路检测",
+   "chain": [
+    {
+     "url": "https://varnexa.ladderaff.com/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "sswdh.gcvipaff.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://sswdh.gcvipaff.com/",
+   "title": "线路检测",
+   "chain": [
+    {
+     "url": "https://sswdh.gcvipaff.com/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "kfccbb.xingdaomeng.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://xdmaf01.xingdaomengaff.com/",
+   "title": "线路检测",
+   "chain": [
+    {
+     "url": "https://kfccbb.xingdaomeng.com/",
+     "status": 302
+    },
+    {
+     "url": "https://xdmaf01.xingdaomengaff.com/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "mdlky.gsyaff.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://mdlky.gsyaff.com/",
+   "title": "线路检测",
+   "chain": [
+    {
+     "url": "https://mdlky.gsyaff.com/",
+     "status": 200
+    }
+   ]
+  }
+ ]
+}

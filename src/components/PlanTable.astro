@@ -1,0 +1,19 @@
+---
+import { yuan, type Brand } from '../lib/brands';
+const { brand: b } = Astro.props as { brand: Brand };
+const kinds = { cycle: '周期套餐', yearly: '年付小包', traffic: '不限时流量包', dedicated: '独享 / 定制', other: '其他' } as const;
+---
+<div class="table-wrap wide" tabindex="0" role="region" aria-label={`${b.name}套餐价格表`}>
+  <table>
+    <thead><tr><th>类型</th><th>套餐</th><th>流量</th><th>价格（资料原文）</th></tr></thead>
+    <tbody>
+      {b.plans.map((p: any) => (
+        <tr><td class="n">{kinds[p.kind as keyof typeof kinds]}</td><th scope="row">{p.name}</th><td class="n">{p.trafficLabel}</td>
+          <td>{p.kind === 'cycle'
+            ? [['月付', p.prices.month], ['季付', p.prices.quarter], ['半年付', p.prices.half], ['年付', p.prices.year], ['两年付', p.prices.twoYear], ['三年付', p.prices.threeYear]].filter((x) => x[1] != null).map(([k, v]) => `${k} ${yuan(v as number)}`).join(' ｜ ')
+            : p.raw.replace(/^[\d.]+\s*(GB|TB)(\/月)?，/, '')}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+{b.planNotes.length > 0 && <p class="meta">长周期说明：{b.planNotes.join('；')}</p>}
