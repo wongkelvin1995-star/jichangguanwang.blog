@@ -14,7 +14,7 @@ const kindOf = (key: string, s: string) => (s === 'verified' ? ({ official: 'off
     <table>
       <thead><tr><th>核实项目</th><th>状态</th><th>依据</th></tr></thead>
       <tbody>
-        {v.items.map((i) => (<tr><th scope="row">{i.label}</th><td class="n"><Badge kind={kindOf(i.key, i.status)} label={itemStatusLabel(i.key, i.status)} /></td><td>{i.basis}</td></tr>))}
+        {v.items.map((i) => (<tr><th scope="row">{i.label}</th><td class="n"><Badge kind={i.statusLabel ? 'ok' : kindOf(i.key, i.status)} label={i.statusLabel ?? itemStatusLabel(i.key, i.status)} /></td><td>{i.basis}</td></tr>))}
       </tbody>
     </table>
   </div>

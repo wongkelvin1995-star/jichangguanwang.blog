@@ -9,7 +9,7 @@ import { testsFor } from './speedtests';
 export const VERIFIED_AT = '2026-12-07';
 export const RECENT_DAYS = 45;
 export type Status = 'verified' | 'partial' | 'pending';
-export type Item = { key: string; label: string; status: Status; basis: string; at: string };
+export type Item = { key: string; label: string; status: Status; basis: string; at: string; statusLabel?: string };
 export const ITEM_DEFS: [string, string][] = [
   ['brand', '品牌资料'], ['official', '官方网站'], ['entry', '官网入口链接'], ['pricing', '套餐价格'], ['traffic', '套餐流量'], ['operation', '上线及运营状态'], ['nodes', '节点线路'],
   ['protocol', '网络协议'], ['client', '客户端支持'], ['subscription', '第三方订阅兼容性'], ['coupon', '优惠码'], ['payment', '支付方式'], ['support', '客服渠道'], ['speedtest', '节点测速资料']
@@ -52,7 +52,19 @@ const nodesCurated: Record<string, [Status, string]> = {
 // 站长于 2026-12-07 确认正常运营、但没有 45 天内站长测速记录的品牌
 export const OPERATION_CONFIRMED_AT = '2026-12-07';
 const operationConfirmed = new Set(['breezenet', 'dalaoyun', 'worryfree', 'firefly', 'onlyrabbit', 'civet', 'quanqiuyun', 'kuajie', 'flashleap', 'sogocloud', 'stardream', 'lightspeed', 'u1s1']);
-const NODE_NOTE ='；线路类型（IEPL/IPLC 等）为品牌说明，本站无法核验';
+// 站长逐项确认的资料（有确认内容与日期才写入；覆盖按页面比对得出的结果，依据中如实写明）
+const itemConfirmed: Record<string, Record<string, { basis: string; statusLabel?: string }>> = {
+  breezenet: {
+    pricing: { basis: '站长于 2026-12-07 确认套餐价格；官网页面未能读取到价格文本，依据是站长确认' },
+    nodes: { basis: '站长于 2026-12-07 确认为 50 个节点，与品牌方 2026-07-19 的 50 节点测试清单一致；线路类型（IEPL/IPLC 等）为品牌说明，本站无法核验' },
+    subscription: { basis: '站长于 2026-12-07 确认支持第三方订阅；开通方式与最新情况需联系客服询问，本站未实测导入' },
+    coupon: { basis: '站长于 2026-12-07 确认优惠码为 weifeng90；实际折扣以结算页为准，本站未在结算页验证' },
+    payment: { basis: '站长于 2026-12-07 确认支持支付宝、微信支付、USDT' },
+    support: { basis: '站长于 2026-12-07 确认可通过官网或官方客户端咨询客服' },
+    speedtest: { basis: '站长于 2026-12-07 确认现有测速资料（品牌方 2026-07-19 测试）；该记录不是站长实测，本站未复测', statusLabel: '已核实' }
+  }
+};
+const NODE_NOTE = '；线路类型（IEPL/IPLC 等）为品牌说明，本站无法核验';
 const testProtocols: Record<string, string[]> = {
   invisible: ['VLESS'], flycat: ['VLESS'], breezenet: ['VLESS'], dalaoyun: ['VLESS'], worryfree: ['VLESS'], firefly: ['VLESS'], civet: ['VLESS'], kuajie: ['VLESS'], flashleap: ['VLESS'], onlyrabbit: ['VLESS'], u1s1: ['Shadowsocks']
 };
@@ -168,6 +180,7 @@ function build(b: (typeof brandsRaw)[number]) {
   else if (tests.length) items.push(mk('speedtest', 'partial', `仅有品牌方提供的测试记录 ${tests.length} 条（最近 ${latestAny}），较早且本站未复测`));
   else items.push(mk('speedtest', 'pending', '暂无任何测试记录'));
 
+  for (const [key, c0] of Object.entries(itemConfirmed[slug] ?? {})) Object.assign(items.find((i) => i.key === key)!, { status: 'verified', ...c0 });
   const get = (k: string) => items.find((i) => i.key === k)!;
   const core = ['brand', 'official', 'entry', 'pricing'].map((k) => get(k).status);
   const overall: Status = core.every((s) => s === 'verified') ? 'verified' : get('official').status === 'verified' ? 'partial' : 'pending';
