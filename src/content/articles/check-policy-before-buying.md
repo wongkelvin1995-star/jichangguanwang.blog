@@ -7,7 +7,7 @@ topic: "注册购买安全"
 schemaType: "Article"
 contentYear: 2026
 datePublished: "2026-12-05"
-dateModified: "2026-12-05"
+dateModified: "2026-12-07"
 lastVerifiedAt: "2026-12-05"
 sourceVerifiedAt: "2026-12-05"
 sources:
@@ -15,6 +15,8 @@ sources:
   - label: "本站品牌研究笔记中记录的资料缺口与表述冲突（截至 2026-12-05）"
 related: ["before-registering", "verify-support-channel", "compare-package-prices"]
 updateHistory:
+  - date: "2026-12-07"
+    note: "Sogo云订阅政策表述经站长确认后统一"
   - date: "2026-12-05"
     note: "首次发布"
 ---
@@ -57,7 +59,7 @@ updateHistory:
 
 ## 订阅与客户端：矛盾的说法要书面确认
 
-如果你打算使用第三方客户端，这一项必须在付款前确认。有的品牌资料写购买套餐后联系客服开通，有的写订阅链接不在用户中心显示、需向客服获取。本站在 [Sogo云品牌页](/official-sites/sogocloud/)记录过一处冲突：简介写只能使用自研官方客户端，设备条目又写支持第三方客户端并可联系客服获取订阅。碰到这种情况，不要自行挑选有利的那一句，以客服的书面答复和当时的服务条款为准。
+如果你打算使用第三方客户端，这一项必须在付款前确认。有的品牌资料写购买套餐后联系客服开通，有的写订阅链接不在用户中心显示、需向客服获取。例如 [Sogo云](/official-sites/sogocloud/)以官方客户端为主，第三方客户端需要向客服获取订阅链接。如果品牌的不同页面说法不一致，不要自行挑选有利的那一句，以客服的书面答复和当时的服务条款为准。
 
 ## 怎样提问和留证
 

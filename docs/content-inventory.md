@@ -11,11 +11,11 @@
 
 | 文件 | 汉字数 | 含标点字符 | 站内链接 |
 |---|---|---|---|
-| 2026-research-report.md | 1424 | 1544 | 8 |
+| 2026-research-report.md | 1410 | 1529 | 8 |
 | after-airport-shutdown-steps.md | 1701 | 1860 | 8 |
 | after-visiting-suspicious-site.md | 1190 | 1301 | 4 |
 | before-registering.md | 1273 | 1384 | 6 |
-| check-policy-before-buying.md | 1347 | 1463 | 5 |
+| check-policy-before-buying.md | 1331 | 1446 | 5 |
 | compare-package-prices.md | 1078 | 1198 | 5 |
 | fake-site-risk-signals.md | 1209 | 1317 | 5 |
 | how-to-identify-real-official-site.md | 1295 | 1425 | 4 |
@@ -27,7 +27,7 @@
 | official-site-vs-recommendation-blog.md | 1216 | 1318 | 5 |
 | official-site-wont-open.md | 1201 | 1298 | 4 |
 | protect-subscription-link.md | 1246 | 1335 | 4 |
-| read-brand-from-official-info.md | 1135 | 1245 | 5 |
+| read-brand-from-official-info.md | 1106 | 1214 | 5 |
 | referral-link-vs-official.md | 1214 | 1316 | 4 |
 | runaway-warning-signs.md | 1627 | 1798 | 10 |
 | search-ranking-not-official.md | 1169 | 1268 | 4 |
@@ -38,6 +38,6 @@
 | verify-official-site-domain-to-brand.md | 1489 | 1616 | 9 |
 | verify-support-channel.md | 1199 | 1291 | 4 |
 | what-is-airport-official-site.md | 1427 | 1555 | 4 |
-| what-official-site-provides.md | 1286 | 1397 | 4 |
+| what-official-site-provides.md | 1266 | 1377 | 4 |
 | why-defunct-airports-still-in-search.md | 1521 | 1645 | 9 |
 | why-domains-change.md | 1126 | 1229 | 4 |

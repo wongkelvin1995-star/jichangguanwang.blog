@@ -16,6 +16,8 @@ sources:
 related: ["compare-package-prices", "speedtest-not-identity", "2026-research-report"]
 updateHistory:
   - date: "2026-12-07"
+    note: "Sogo云订阅政策表述经站长确认后统一"
+  - date: "2026-12-07"
     note: "站长确认品牌官网地址，更新核实状态与相关表述"
   - date: "2026-12-05"
     note: "首次发布"
@@ -54,7 +56,6 @@ updateHistory:
 
 资料内部不一致的地方，往往是最该向客服发问的地方。几个本站记录到的例子：
 
-- Sogo云简介写只能使用自研官方客户端，设备条目又写支持第三方客户端；
 - 飞猫云列出的地区包含东南亚、欧洲和南美，但给出节点数的六个地区加起来已经等于总数 63；
 - 大佬云提到资讯需通过“永久官网”询问，原文没有写域名，由站长确认为 `dalaoyungw.com`。
 

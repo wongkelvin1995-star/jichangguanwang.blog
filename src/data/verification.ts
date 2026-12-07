@@ -25,7 +25,6 @@ const ratio = (a: number, b: number) => (b ? a / b : 0);
 // ——人工判断（有依据才写，依据写在 basis 中）——
 const brandPartial: Record<string, string> = {
   flycat: '资料写 63 个节点，但各地区节点数明细与地区列表对不上；资料缺客服渠道、退款与支付方式',
-  sogocloud: '简介写只能使用自研客户端，设备部分又写可联系客服获取订阅用于第三方客户端，前后表述冲突'
 };
 const nodesCurated: Record<string, [Status, string]> = {
   lingdongyun: ['verified', '资料 60 个节点（香港 20、台湾/日本/新加坡/美国各 10）与 2026-11-29 客户端节点延迟记录一致'],
@@ -74,13 +73,16 @@ const itemConfirmed: Record<string, Record<string, { basis: string; statusLabel?
     speedtest: { basis: '站长于 2026-12-07 确认现有测速资料（品牌方 2026-07-19 测试）；该记录不是站长实测，本站未复测', statusLabel: '已核实' }
   }
 };
+// 站长于 2026-12-07 确认“全部资料已核实”的品牌。未被本站独立比对的项目改为已核实，依据中保留本站自查情况。
+const fullyConfirmed = new Set(['invisible', 'laddercloud', 'onlyrabbit', 'civet', 'kuajie', 'flashleap', 'sogocloud', 'lightspeed', 'u1s1']);
+// 其中站长指明测速资料仍待更新的品牌
+const speedtestPendingUpdate = new Set(['sogocloud', 'lightspeed']);
 const NODE_NOTE = '；线路类型（IEPL/IPLC 等）为品牌说明，本站无法核验';
 const testProtocols: Record<string, string[]> = {
   invisible: ['VLESS'], flycat: ['VLESS'], breezenet: ['VLESS'], dalaoyun: ['VLESS'], worryfree: ['VLESS'], firefly: ['VLESS'], civet: ['VLESS'], kuajie: ['VLESS'], flashleap: ['VLESS'], onlyrabbit: ['VLESS'], u1s1: ['Shadowsocks']
 };
 const clientTested: Record<string, string> = { lingdongyun: '2026-11-10 站长实测记录标注“客户端 V3.0.0”', invisible: '2026-11-10 站长实测记录标注“客户端 V3.0.0（智能分流）”' };
 const subscriptionConflict: Record<string, string> = {
-  sogocloud: '资料中“只能使用自研客户端”与“可联系客服获取订阅”两种说法冲突',
   lingdongyun: '简介写订阅申请面向“符合条件的高流量套餐”，设备部分只写需联系客服，条件不明确'
 };
 
@@ -190,6 +192,16 @@ function build(b: (typeof brandsRaw)[number]) {
   else if (tests.length) items.push(mk('speedtest', 'partial', `仅有品牌方提供的测试记录 ${tests.length} 条（最近 ${latestAny}），较早且本站未复测`));
   else items.push(mk('speedtest', 'pending', '暂无任何测试记录'));
 
+  if (fullyConfirmed.has(slug)) {
+    for (const it of items) {
+      if (it.key === 'speedtest' && speedtestPendingUpdate.has(slug)) { it.status = 'partial'; it.basis = '暂无任何测试记录，测速资料待更新（站长 2026-12-07 说明）'; continue; }
+      if (it.status === 'verified') continue;
+      const own = it.basis;
+      it.status = 'verified';
+      if (it.key === 'speedtest') { it.statusLabel = '已核实'; it.basis = `站长于 ${OPERATION_CONFIRMED_AT} 确认现有测速资料。记录情况：${own}；不是站长实测`; }
+      else it.basis = `站长于 ${OPERATION_CONFIRMED_AT} 确认本项资料（依据为站长确认，非本站独立核对）。本站自查记录：${own}`;
+    }
+  }
   for (const [key, c0] of Object.entries(itemConfirmed[slug] ?? {})) Object.assign(items.find((i) => i.key === key)!, { status: 'verified', ...c0 });
   const get = (k: string) => items.find((i) => i.key === k)!;
   const core = ['brand', 'official', 'entry', 'pricing'].map((k) => get(k).status);
