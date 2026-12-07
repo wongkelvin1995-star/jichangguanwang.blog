@@ -74,9 +74,9 @@ const itemConfirmed: Record<string, Record<string, { basis: string; statusLabel?
   }
 };
 // 站长于 2026-12-07 确认“全部资料已核实”的品牌。未被本站独立比对的项目改为已核实，依据中保留本站自查情况。
-const fullyConfirmed = new Set(['invisible', 'laddercloud', 'onlyrabbit', 'civet', 'kuajie', 'flashleap', 'sogocloud', 'lightspeed', 'u1s1']);
+const fullyConfirmed = new Set(['invisible', 'laddercloud', 'onlyrabbit', 'civet', 'kuajie', 'flashleap', 'sogocloud', 'lightspeed', 'u1s1', 'lingdongyun', 'twilight', 'flyv', 'dalaoyun', 'wavenet', 'worryfree', 'firefly', 'quanqiuyun', 'stardream']);
 // 其中站长指明测速资料仍待更新的品牌
-const speedtestPendingUpdate = new Set(['sogocloud', 'lightspeed']);
+const speedtestPendingUpdate = new Set(['sogocloud', 'lightspeed', 'quanqiuyun', 'stardream']);
 const NODE_NOTE = '；线路类型（IEPL/IPLC 等）为品牌说明，本站无法核验';
 const testProtocols: Record<string, string[]> = {
   invisible: ['VLESS'], flycat: ['VLESS'], breezenet: ['VLESS'], dalaoyun: ['VLESS'], worryfree: ['VLESS'], firefly: ['VLESS'], civet: ['VLESS'], kuajie: ['VLESS'], flashleap: ['VLESS'], onlyrabbit: ['VLESS'], u1s1: ['Shadowsocks']
@@ -195,7 +195,8 @@ function build(b: (typeof brandsRaw)[number]) {
   if (fullyConfirmed.has(slug)) {
     for (const it of items) {
       if (it.key === 'speedtest' && speedtestPendingUpdate.has(slug)) { it.status = 'partial'; it.basis = '暂无任何测试记录，测速资料待更新（站长 2026-12-07 说明）'; continue; }
-      if (it.status === 'verified') continue;
+      // 资料里根本没有写出内容的项目无法标“已核实”（没有可核实的内容），保持待核实
+      if (it.status === 'verified' || it.basis.startsWith('资料未列出')) continue;
       const own = it.basis;
       it.status = 'verified';
       if (it.key === 'speedtest') { it.statusLabel = '已核实'; it.basis = `站长于 ${OPERATION_CONFIRMED_AT} 确认现有测速资料。记录情况：${own}；不是站长实测`; }
