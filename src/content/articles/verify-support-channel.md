@@ -7,14 +7,16 @@ topic: "注册购买安全"
 schemaType: "Article"
 contentYear: 2026
 datePublished: "2026-12-05"
-dateModified: "2026-12-05"
-lastVerifiedAt: "2026-12-05"
-sourceVerifiedAt: "2026-12-05"
+dateModified: "2026-12-07"
+lastVerifiedAt: "2026-12-07"
+sourceVerifiedAt: "2026-12-07"
 sources:
   - label: "站长 2026-12-03 提供的品牌资料（20 家）中的客服渠道、客服时间与付款方式条目"
   - label: "本站品牌研究笔记中记录的客服信息缺口（截至 2026-12-05）"
 related: ["check-policy-before-buying", "protect-subscription-link", "after-visiting-suspicious-site"]
 updateHistory:
+  - date: "2026-12-07"
+    note: "补充大佬云“永久官网”经站长确认的地址"
   - date: "2026-12-05"
     note: "首次发布"
 ---
@@ -62,7 +64,7 @@ updateHistory:
 
 ## 资料里没有客服信息怎么办
 
-不是每个品牌的资料都完整。微风网络和大佬云的资料写了在线时间，但没有写明具体客服渠道；飞猫云的资料没有列出任何客服信息。大佬云资料还提到相关资讯需通过“永久官网”询问，却没有给出这个永久官网的地址。
+不是每个品牌的资料都完整。微风网络和大佬云的资料写了在线时间，但没有写明具体客服渠道；飞猫云的资料没有列出任何客服信息。大佬云资料还提到相关资讯需通过“永久官网”询问，原文没有写域名，由站长确认为 `dalaoyungw.com`。
 
 遇到缺口时不要用猜测填补。网上自称某某品牌“专属客服”“永久官网客服”的账号，在没有可追溯来源的情况下都应视为未经确认。可以做的是：登录后查看站内是否有工单入口；付款前就完成提问，得不到答复就先不买。各品牌目前记录到的内容见[品牌入口列表](/official-sites/)。
 

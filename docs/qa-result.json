@@ -6,7 +6,7 @@
  "faq": 40,
  "articleHan": [
   1078,
-  1427
+  1431
  ],
  "internalLinks": 3043,
  "sponsoredLinks": 20,
@@ -17,8 +17,8 @@
  "perArticle": [
   {
    "f": "2026-research-report.md",
-   "han": 1422,
-   "chars": 1542,
+   "han": 1431,
+   "chars": 1553,
    "links": 8
   },
   {
@@ -65,8 +65,8 @@
   },
   {
    "f": "judge-backup-url.md",
-   "han": 1253,
-   "chars": 1370,
+   "han": 1273,
+   "chars": 1392,
    "links": 5
   },
   {
@@ -101,8 +101,8 @@
   },
   {
    "f": "read-brand-from-official-info.md",
-   "han": 1129,
-   "chars": 1238,
+   "han": 1135,
+   "chars": 1245,
    "links": 5
   },
   {
@@ -113,8 +113,8 @@
   },
   {
    "f": "search-ranking-not-official.md",
-   "han": 1168,
-   "chars": 1267,
+   "han": 1169,
+   "chars": 1268,
    "links": 4
   },
   {
@@ -137,7 +137,7 @@
   },
   {
    "f": "verify-support-channel.md",
-   "han": 1221,
+   "han": 1220,
    "chars": 1313,
    "links": 4
   },
