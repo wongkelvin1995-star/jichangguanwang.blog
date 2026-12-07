@@ -54,6 +54,16 @@ export const OPERATION_CONFIRMED_AT = '2026-12-07';
 const operationConfirmed = new Set(['breezenet', 'dalaoyun', 'worryfree', 'firefly', 'onlyrabbit', 'civet', 'quanqiuyun', 'kuajie', 'flashleap', 'sogocloud', 'stardream', 'lightspeed', 'u1s1']);
 // 站长逐项确认的资料（有确认内容与日期才写入；覆盖按页面比对得出的结果，依据中如实写明）
 const itemConfirmed: Record<string, Record<string, { basis: string; statusLabel?: string }>> = {
+  flycat: {
+    brand: { basis: '站长于 2026-12-07 确认品牌资料，节点总数为 63 个；资料的地区列表比给出节点数的地区多，明细仍以客户端为准' },
+    pricing: { basis: '站长于 2026-12-07 确认套餐价格，宇宙版年付更正为 ¥1440（与“年付 8 折”一致）；官网页面可见 4/4 个月付价格' },
+    nodes: { basis: '站长于 2026-12-07 确认为 63 个节点；本站延迟记录只覆盖其中 19 个；线路类型（IEPL/IPLC 等）为品牌说明，本站无法核验' },
+    protocol: { basis: '站长于 2026-12-07 确认 VLESS，测试记录也标注 VLESS；资料另列的 Shadowsocks 不在本次确认范围内' },
+    client: { basis: '站长于 2026-12-07 确认支持安卓、iOS、Windows、macOS；本站未逐个安装测试' },
+    subscription: { basis: '站长于 2026-12-07 确认可以导入第三方客户端，订阅链接需联系客服获取；本站未实测导入' },
+    payment: { basis: '站长于 2026-12-07 确认支持微信、支付宝、USDT' },
+    support: { basis: '站长于 2026-12-07 确认可在客户端通过 Crisp 联系在线客服' }
+  },
   breezenet: {
     pricing: { basis: '站长于 2026-12-07 确认套餐价格；官网页面未能读取到价格文本，依据是站长确认' },
     nodes: { basis: '站长于 2026-12-07 确认为 50 个节点，与品牌方 2026-07-19 的 50 节点测试清单一致；线路类型（IEPL/IPLC 等）为品牌说明，本站无法核验' },

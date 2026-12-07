@@ -11,10 +11,10 @@
 
 | 文件 | 汉字数 | 含标点字符 | 站内链接 |
 |---|---|---|---|
-| 2026-research-report.md | 1427 | 1548 | 8 |
+| 2026-research-report.md | 1424 | 1544 | 8 |
 | after-airport-shutdown-steps.md | 1701 | 1860 | 8 |
 | after-visiting-suspicious-site.md | 1190 | 1301 | 4 |
-| before-registering.md | 1278 | 1389 | 6 |
+| before-registering.md | 1273 | 1384 | 6 |
 | check-policy-before-buying.md | 1347 | 1463 | 5 |
 | compare-package-prices.md | 1078 | 1198 | 5 |
 | fake-site-risk-signals.md | 1209 | 1317 | 5 |
@@ -36,7 +36,7 @@
 | unreachable-vs-shutdown-signals.md | 1438 | 1575 | 7 |
 | verify-new-address.md | 1260 | 1376 | 4 |
 | verify-official-site-domain-to-brand.md | 1489 | 1616 | 9 |
-| verify-support-channel.md | 1215 | 1308 | 4 |
+| verify-support-channel.md | 1199 | 1291 | 4 |
 | what-is-airport-official-site.md | 1427 | 1555 | 4 |
 | what-official-site-provides.md | 1286 | 1397 | 4 |
 | why-defunct-airports-still-in-search.md | 1521 | 1645 | 9 |

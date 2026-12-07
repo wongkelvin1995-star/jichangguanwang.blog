@@ -18,6 +18,8 @@ sources:
 related: ["check-policy-before-buying", "referral-link-vs-official", "protect-subscription-link"]
 updateHistory:
   - date: "2026-12-07"
+    note: "飞猫云补充客服渠道"
+  - date: "2026-12-07"
     note: "统一核实状态名称为“官网已核实”"
   - date: "2026-12-07"
     note: "站长确认品牌官网地址，更新核实状态与相关表述"
@@ -55,7 +57,7 @@ updateHistory:
 | 支付方式 | 是否有自己能用的 | 有的仅支持支付宝，部分资料未列 |
 | 订阅链接获取 | 影响第三方客户端使用 | 有的写需联系客服获取，有的写购买套餐后联系客服开通 |
 
-例如[飞猫云](/official-sites/flycat/)的资料没有列出客服渠道和退款说明；[Sogo云](/official-sites/sogocloud/)的资料写明不支持退款。这些是资料的现状，购买时应以当时页面条款和客服书面答复为准。
+例如[飞猫云](/official-sites/flycat/)的资料没有给出退款说明；[Sogo云](/official-sites/sogocloud/)的资料写明不支持退款。这些是资料的现状，购买时应以当时页面条款和客服书面答复为准。
 
 找不到条款并不自动说明网站有问题，但它意味着你要用更小的金额承担这份不确定。
 

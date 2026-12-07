@@ -16,6 +16,8 @@ sources:
 related: ["what-is-airport-official-site", "check-policy-before-buying", "verify-support-channel"]
 updateHistory:
   - date: "2026-12-07"
+    note: "飞猫云补充客服渠道"
+  - date: "2026-12-07"
     note: "统一核实状态名称为“官网已核实”"
   - date: "2026-12-07"
     note: "站长确认品牌官网地址，更新核实状态与相关表述"
@@ -62,7 +64,7 @@ updateHistory:
 
 ## 客服与公告
 
-各家公开的渠道差别很大。资料中，灵动云列出了 Crisp 在线客服、工单和 Telegram 公告频道；浪网是 Telegram 真人客服；飞V 是官网用户中心工单，并写明客服不会私下索要账号凭证；飞猫云资料没有列出客服渠道。
+各家公开的渠道差别很大。资料中，灵动云列出了 Crisp 在线客服、工单和 Telegram 公告频道；浪网是 Telegram 真人客服；飞V 是官网用户中心工单，并写明客服不会私下索要账号凭证；飞猫云是客户端内的 Crisp 在线客服。
 
 如果官网上提供客服入口，优先从站内进入，而不是在聊天软件里搜索品牌名。搜到的同名账号无法仅凭名称和头像判断归属。
 

@@ -836,9 +836,9 @@
      "month": 150,
      "quarter": 400,
      "half": 750,
-     "year": 1360
+     "year": 1440
     },
-    "raw": "1000 GB/月，月付 ¥150｜季付 ¥400｜半年付 ¥750｜年付 ¥1360"
+    "raw": "1000 GB/月，月付 ¥150｜季付 ¥400｜半年付 ¥750｜年付 ¥1440"
    },
    {
     "kind": "yearly",
@@ -883,6 +883,7 @@
   ],
   "device": [
    "设备数：不限同时在线设备数",
+   "支持系统：Windows、macOS、Android、iOS",
    "使用方式：官方客户端，账号登录即可连接",
    "可导入 Clash：支持",
    "第三方客户端：支持导入 Clash、小火箭（Shadowrocket）等兼容客户端",
@@ -890,7 +891,7 @@
    "说明：官网客户端由官方统一发布和更新，同样可以安全使用",
    "下载渠道：仅限官网；网上出售的订阅链接或网盘分发的客户端均非官方渠道"
   ],
-  "platforms": null,
+  "platforms": "Windows、macOS、Android、iOS",
   "deviceLimit": "不限同时在线设备数",
   "clashImport": "支持",
   "subscription": "购买套餐后联系客服，即可开通第三方客户端使用",
@@ -911,13 +912,15 @@
   ],
   "couponCode": "flycat888",
   "support": [
+   "客服渠道：客户端内 Crisp 在线客服",
+   "付款方式：微信、支付宝、USDT",
    "防骗提醒：只通过官网注册购买，价格与优惠以结算页为准"
   ],
-  "supportChannel": null,
+  "supportChannel": "客户端内 Crisp 在线客服",
   "supportHours": null,
   "refund": null,
   "trial": null,
-  "payment": null,
+  "payment": "微信、支付宝、USDT",
   "purchaseSteps": [
    "进入飞猫云官网，注册账号（可通过推广链接进入）",
    "首次购买可先选季付试用",
