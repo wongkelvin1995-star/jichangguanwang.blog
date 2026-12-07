@@ -27,7 +27,7 @@ const years = [...new Set(riskRecords.map((r) => r.firstReportedAt.slice(0, 4)))
 const searchRecordsJson = riskRecords.map((r) => ({ id: r.id, slug: r.slug, brandName: r.brandName, englishName: r.englishName, aliases: r.aliases, previousDomains: r.previousDomains, currentDomain: r.currentDomain, operationalStatus: r.operationalStatus, riskType: r.riskType, firstReportedAt: r.firstReportedAt, lastVerifiedAt: r.lastVerifiedAt, summary: r.summary, hasDetail: hasDetailPage(r) }));
 const tracked = brands.map((b) => {
   const v = verifyFor(b.slug); const op = v.items.find((i) => i.key === 'operation')!;
-  return { slug: b.slug, name: b.name, names: b.names, hosts: knownHosts.filter((k) => k.brand === b.name).map((k) => k.host), opsLabel: v.operationalStatus === 'normal' ? '正常运营（有近期运营依据）' : v.operationalStatus === 'stale' ? '运营待更新（缺少近期依据）' : '运营待核实', basis: op.basis, checked: v.verifiedAt };
+  return { slug: b.slug, name: b.name, names: b.names, hosts: knownHosts.filter((k) => k.brand === b.name).map((k) => k.host), opsLabel: v.operationalStatus === 'normal' ? '正常运营' : v.operationalStatus === 'stale' ? '运营待更新（缺少近期依据）' : '运营待核实', basis: op.basis, checked: v.verifiedAt };
 });
 const json = JSON.stringify({ records: searchRecordsJson, tracked, noRecord: NO_RECORD_MESSAGE, meta: Object.fromEntries(Object.entries(STATUS_META).map(([k, m]) => [k, m.label])) }).replace(/</g, '\\u003c');
 
@@ -105,7 +105,7 @@ const rsTone = (k: keyof typeof STATUS_META) => `rs rs-${STATUS_META[k].tone}`;
       <h2>机场运营风险档案表</h2>
       <RiskTable records={riskRecords} empty={RISK_DATA_NOTE} />
       <h3>本站收录品牌的当前运营状态观察</h3>
-      <p class="meta">以下不是风险记录，而是对已收录 20 个品牌的运营依据核对。“正常运营”需要近期（45 天内）的站长测速记录且官网可访问；官网能打开本身不是运营正常的证明。数据与品牌页同源，核实日期 {verifyFor('lingdongyun').verifiedAt}。</p>
+      <p class="meta">以下不是风险记录，而是对已收录 20 个品牌的运营依据核对。“正常运营”的依据分两种：45 天内的站长测速记录，或站长的运营确认（不是本站实测），具体见“依据”列；两者都要求官网可访问。官网能打开本身不是运营正常的证明。数据与品牌页同源，核实日期 {verifyFor('lingdongyun').verifiedAt}。</p>
       <div class="table-wrap wide" tabindex="0" role="region" aria-label="收录品牌运营状态观察">
         <table>
           <thead><tr><th>品牌</th><th>运营状态</th><th>依据</th><th>档案</th></tr></thead>

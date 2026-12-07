@@ -49,7 +49,10 @@ const nodesCurated: Record<string, [Status, string]> = {
   stardream: ['pending', '品牌资料“50+”个节点，暂无任何测试记录可对照'],
   lightspeed: ['pending', '品牌资料“50+”个节点，暂无任何测试记录可对照']
 };
-const NODE_NOTE = '；线路类型（IEPL/IPLC 等）为品牌说明，本站无法核验';
+// 站长于 2026-12-07 确认正常运营、但没有 45 天内站长测速记录的品牌
+export const OPERATION_CONFIRMED_AT = '2026-12-07';
+const operationConfirmed = new Set(['breezenet', 'dalaoyun', 'worryfree', 'firefly', 'onlyrabbit', 'civet', 'quanqiuyun', 'kuajie', 'flashleap', 'sogocloud', 'stardream', 'lightspeed', 'u1s1']);
+const NODE_NOTE ='；线路类型（IEPL/IPLC 等）为品牌说明，本站无法核验';
 const testProtocols: Record<string, string[]> = {
   invisible: ['VLESS'], flycat: ['VLESS'], breezenet: ['VLESS'], dalaoyun: ['VLESS'], worryfree: ['VLESS'], firefly: ['VLESS'], civet: ['VLESS'], kuajie: ['VLESS'], flashleap: ['VLESS'], onlyrabbit: ['VLESS'], u1s1: ['Shadowsocks']
 };
@@ -109,7 +112,8 @@ function build(b: (typeof brandsRaw)[number]) {
   const ownerRecent = owner.filter((t) => recent(t.sortDate)).sort((a, z) => z.sortDate.localeCompare(a.sortDate));
   const latestAny = tests.map((t) => t.sortDate).sort().at(-1);
   if (ownerRecent.length && siteOk) items.push(mk('operation', 'verified', `站长测速记录（最近 ${ownerRecent[0].sortDate}）显示服务可连接；官网 ${VERIFIED_AT} 可访问。近期依据窗口为 ${RECENT_DAYS} 天`));
-  else if (siteOk) items.push(mk('operation', 'partial', `官网 ${VERIFIED_AT} 可访问；${latestAny ? `最近的测试记录为 ${latestAny}（品牌方提供，超过 ${RECENT_DAYS} 天）` : '本站没有任何测试记录'}，近期运营依据待更新`));
+  else if (siteOk && operationConfirmed.has(slug)) items.push(mk('operation', 'verified', `站长于 ${OPERATION_CONFIRMED_AT} 确认该品牌正常运营，官网当日可访问；本站没有 ${RECENT_DAYS} 天内的测速记录，依据是站长确认，不是本站实测`));
+  else if (siteOk) items.push(mk('operation', 'partial',`官网 ${VERIFIED_AT} 可访问；${latestAny ? `最近的测试记录为 ${latestAny}（品牌方提供，超过 ${RECENT_DAYS} 天）` : '本站没有任何测试记录'}，近期运营依据待更新`));
   else items.push(mk('operation', 'pending', '官网本次不可访问，运营状态无法判断（不据此认定停运）'));
   // 节点
   const [ns, nb] = nodesCurated[slug] ?? ['pending', '暂无依据'];
