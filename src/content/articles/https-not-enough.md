@@ -7,9 +7,9 @@ topic: "真假官网"
 schemaType: "TechArticle"
 contentYear: 2026
 datePublished: "2026-12-05"
-dateModified: "2026-12-05"
-lastVerifiedAt: "2026-12-05"
-sourceVerifiedAt: "2026-12-05"
+dateModified: "2026-12-07"
+lastVerifiedAt: "2026-12-07"
+sourceVerifiedAt: "2026-12-07"
 sources:
   - label: "Let's Encrypt：证书签发与域名验证的工作方式"
     url: "https://letsencrypt.org/how-it-works/"
@@ -20,6 +20,8 @@ sources:
   - label: "本站 2026-12-05 域名根路径访问检查记录"
 related: ["how-to-identify-real-official-site", "lookalike-domains", "fake-site-risk-signals"]
 updateHistory:
+  - date: "2026-12-07"
+    note: "站长确认品牌官网地址，更新核实状态与相关表述"
   - date: "2026-12-05"
     note: "首次发布"
 ---
@@ -83,6 +85,6 @@ updateHistory:
 
 合理的顺序是：没有 HTTPS 或证书报错，不提交任何敏感信息；有 HTTPS，只代表通过了最基本的一关，接下来仍要核实域名来源。
 
-以飞V 为例，即便资料写出的官网 `flyv.site` 能通过 HTTPS 打开、返回页面且标题带品牌名，本站仍只将它定为“品牌资料提供”，因为这些技术现象叠在一起也不等于独立来源。
+以飞V 为例，官网 `flyv.site` 能通过 HTTPS 打开、返回页面且标题带品牌名，但本站将它标为“来源已核实”的依据是站长确认，而不是这些技术现象，因为它们叠在一起也不等于独立来源。
 
 下一步可以到[核实页面](/verification/)梳理来源，到[安全页面](/security/)检查密码与账户习惯，并在[品牌资料页](/official-sites/)查看各品牌尚缺哪些信息。付款前多花几分钟追问地址来路，是 HTTPS 无法替你完成的部分。

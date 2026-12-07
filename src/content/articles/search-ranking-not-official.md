@@ -7,9 +7,9 @@ topic: "真假官网"
 schemaType: "Article"
 contentYear: 2026
 datePublished: "2026-12-05"
-dateModified: "2026-12-05"
-lastVerifiedAt: "2026-12-05"
-sourceVerifiedAt: "2026-12-05"
+dateModified: "2026-12-07"
+lastVerifiedAt: "2026-12-07"
+sourceVerifiedAt: "2026-12-07"
 sources:
   - label: "本站 2026-12-05 域名根路径访问检查记录"
   - label: "站长 2026-12-03 提供的品牌资料（20 家）"
@@ -17,6 +17,8 @@ sources:
     url: "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL"
 related: ["how-to-identify-real-official-site", "fake-site-risk-signals", "official-site-vs-nav-site"]
 updateHistory:
+  - date: "2026-12-07"
+    note: "站长确认品牌官网地址，更新核实状态与相关表述"
   - date: "2026-12-05"
     note: "首次发布"
 ---
@@ -45,7 +47,7 @@ updateHistory:
 
 网页标题由制作者填写。写“某某官网”“永久官网”“唯一官网”，技术上没有门槛。
 
-即使标题与资料对得上，也只能算线索。本站 2026-12-05 访问飞V 资料所列的 `flyv.site` 时，返回页面的标题带有“飞V官网”字样，但本站没有据此认定身份，状态仍是“品牌资料提供”。
+即使标题与资料对得上，也只能算线索。本站 2026-12-07 访问飞V 的官网 `flyv.site` 时，返回页面的标题带有“飞V官网”字样，但本站标为“来源已核实”的依据是站长确认，不是这个标题。
 
 另一个值得警惕的情形来自大佬云资料：其中提到相关资讯需通过“永久官网”询问，却没有写出这个官网的具体地址。这时在搜索结果里看到任何自称大佬云永久官网的页面，都缺少可直接对照的资料，只能逐项核实，不能因为名称吻合就采用。
 

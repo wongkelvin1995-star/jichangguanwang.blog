@@ -1,0 +1,591 @@
+{
+ "checkedAt": "2026-12-07T03:37:49.401Z",
+ "results": [
+  {
+   "host": "flyv.site",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://flyv.site/",
+   "title": "飞V官网 - 稳定专线机场推荐，IEPL高速机场 | FlyV",
+   "chain": [
+    {
+     "url": "https://flyv.site/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "lingdongyun.site",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://lingdongyun.site/",
+   "title": "灵动云官网｜灵动云机场套餐价格与注册入口（Lingdongyun）",
+   "chain": [
+    {
+     "url": "https://lingdongyun.site/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "muguang.lol",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://muguang.lol/",
+   "title": "暮光网络机场 - 高可用BGP跨境专线加速与流媒体解锁 | Twilight Network",
+   "chain": [
+    {
+     "url": "https://muguang.lol/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "breezenetwork.org",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://breezenetwork.org/",
+   "title": "微风网络官网｜2026机场推荐・稳定专线机场推荐",
+   "chain": [
+    {
+     "url": "https://breezenetwork.org/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "flycat.lat",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://flycat.lat/",
+   "title": "飞猫云 FlyCat Cloud - 轻盈灵动·极速稳定的全球云端跃迁专线",
+   "chain": [
+    {
+     "url": "https://flycat.lat/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "dalaoyungw.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://dalaoyungw.com/",
+   "title": "2026 机场推荐｜稳定机场推荐、便宜机场推荐与老牌高速专线机场评测榜单 - 大佬云",
+   "chain": [
+    {
+     "url": "https://dalaoyungw.com/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "langwang.sbs",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://langwang.sbs/",
+   "title": "浪网 WaveNet 官方网站｜IEPL专线机场与套餐价格",
+   "chain": [
+    {
+     "url": "https://langwang.sbs/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "yinxingren.blog",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://yinxingren.blog/",
+   "title": "隐形人机场官网 - 隐形人官网｜官方订阅与客户端下载",
+   "chain": [
+    {
+     "url": "https://yinxingren.blog/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "tiziyun.homes",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://tiziyun.homes/",
+   "title": "梯子云官网 - 2026专业网络加速与机场推荐 | 千兆IEPL专线极速秒开·ChatGPT/4K流媒体首选",
+   "chain": [
+    {
+     "url": "https://tiziyun.homes/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "wuyoulink.net",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://wuyoulink.net/",
+   "title": "无忧链接官网 · 官方旗舰总部门户 | 心无忧 链世界 物理专线与企业级跨境网络加速 (Wuyou Link)",
+   "chain": [
+    {
+     "url": "https://wuyoulink.net/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "fireflynet.homes",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://fireflynet.homes/",
+   "title": "Firefly 机场",
+   "chain": [
+    {
+     "url": "https://fireflynet.homes/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "quanqiuyun.bid",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://quanqiuyun.bid/",
+   "title": "全球云机场官网｜专线网络加速套餐与客户端下载",
+   "chain": [
+    {
+     "url": "https://quanqiuyun.bid/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "weitucloud.org",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://weitucloud.org/",
+   "title": "唯兔云（WeituCloud） - 极速稳定的全球云加速服务 | 唯兔云官网",
+   "chain": [
+    {
+     "url": "https://weitucloud.org/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "lingmaonetwork.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://lingmaonetwork.com/",
+   "title": "灵猫 (Civet Cat) - 企业级全球高速专线网络与全方位数字隐私防护",
+   "chain": [
+    {
+     "url": "https://lingmaonetwork.com/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "shanyue.biz",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://shanyue.biz/",
+   "title": "闪跃官网 - 巅峰极速网络加速器 | 2026年机场推荐 &amp; 浏览器VPN加速方案",
+   "chain": [
+    {
+     "url": "https://shanyue.biz/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "kuajieyun.blog",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://kuajieyun.blog/",
+   "title": "跨界云官网｜全球节点 IPLC 高端线路 | 不限设备不限速",
+   "chain": [
+    {
+     "url": "https://kuajieyun.blog/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "sogocloud.org",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://sogocloud.org/",
+   "title": "Sogo云（SogoCloud）- 不限速的国际互联网加速服务",
+   "chain": [
+    {
+     "url": "https://sogocloud.org/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "starislanddream.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://starislanddream.com/",
+   "title": "星岛梦官网｜IEPL/IPLC国际专线机场VPN |7年稳定运营|无倍率、不限速、不限设备",
+   "chain": [
+    {
+     "url": "https://starislanddream.com/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "guangsu.blog",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://guangsu.blog/",
+   "title": "光速云官网 — 原生 BGP/IEPL 专线 · 50+ 节点 · 不限设备网络加速",
+   "chain": [
+    {
+     "url": "https://guangsu.blog/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "u1s1.cloud",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://u1s1.cloud/",
+   "title": "U1S1有一说一-IEPL专线机场|解锁Netflix/ChatGPT全球加速-U1S1官网",
+   "chain": [
+    {
+     "url": "https://u1s1.cloud/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "varnexa.lingdongaff.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://varnexa.lingdongaff.com/",
+   "title": "灵动云 线路检测",
+   "chain": [
+    {
+     "url": "https://varnexa.lingdongaff.com/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "varnexa.twilightaff.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://varnexa.twilightaff.com/",
+   "title": "暮光加速 线路检测",
+   "chain": [
+    {
+     "url": "https://varnexa.twilightaff.com/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "edp01.breezenetaff.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://edp01.breezenetaff.com/",
+   "title": "线路检测",
+   "chain": [
+    {
+     "url": "https://edp01.breezenetaff.com/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "flycat1.flycatvipaff.cc",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://sk99.fei9sjf.xyz/",
+   "title": "线路检测",
+   "chain": [
+    {
+     "url": "https://flycat1.flycatvipaff.cc/",
+     "status": 307
+    },
+    {
+     "url": "https://sk99.fei9sjf.xyz/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "a01vipaff.dalaoyunaff.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://a01vipaff.dalaoyunaff.com/",
+   "title": "大佬云线路检测",
+   "chain": [
+    {
+     "url": "https://a01vipaff.dalaoyunaff.com/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "varnexa.invisibleaff.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://varnexa.invisibleaff.com/",
+   "title": "隐形人Invisible 线路检测",
+   "chain": [
+    {
+     "url": "https://varnexa.invisibleaff.com/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "tiziy01.ladderaff.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://tiziy01.ladderaff.com/",
+   "title": "梯子云 线路检测",
+   "chain": [
+    {
+     "url": "https://tiziy01.ladderaff.com/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "varnexa.flyvaff.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://varnexa.flyvaff.com/",
+   "title": "FlyV 线路检测",
+   "chain": [
+    {
+     "url": "https://varnexa.flyvaff.com/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "varnexa.wavenetaff.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://varnexa.wavenetaff.com/",
+   "title": "浪网WaveNet 线路检测",
+   "chain": [
+    {
+     "url": "https://varnexa.wavenetaff.com/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "wep01.worryfreeaff.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://wep01.worryfreeaff.com/",
+   "title": "线路检测",
+   "chain": [
+    {
+     "url": "https://wep01.worryfreeaff.com/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "vip02.fireflyaff.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://vip02.fireflyaff.com/",
+   "title": "线路检测",
+   "chain": [
+    {
+     "url": "https://vip02.fireflyaff.com/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "fast.v2yunvipaff.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://fast.v2yunvipaff.com/",
+   "title": "线路检测",
+   "chain": [
+    {
+     "url": "https://fast.v2yunvipaff.com/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "vip02.civetaff.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://vip02.civetaff.com/",
+   "title": "线路检测",
+   "chain": [
+    {
+     "url": "https://vip02.civetaff.com/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "n3oplhjnm.quanqiugttt1.club",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://n3oplhjnm.quanqiugttt1.club/",
+   "title": "loading...",
+   "chain": [
+    {
+     "url": "https://n3oplhjnm.quanqiugttt1.club/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "vip02.kuajieaff.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://vip02.kuajieaff.com/",
+   "title": "线路检测",
+   "chain": [
+    {
+     "url": "https://vip02.kuajieaff.com/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "vip02.flashleapaff.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://vip02.flashleapaff.com/",
+   "title": "线路检测",
+   "chain": [
+    {
+     "url": "https://vip02.flashleapaff.com/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "wzjc.sogoyunaff.cc",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://wzjc.sogoyunaff.cc/",
+   "title": "sogo云 线路检测",
+   "chain": [
+    {
+     "url": "https://wzjc.sogoyunaff.cc/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "vip05.xdmaffvip.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://vip05.xdmaffvip.com/",
+   "title": "线路检测",
+   "chain": [
+    {
+     "url": "https://vip05.xdmaffvip.com/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "eszqd.guangzssytt.cyou",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://eszqd.guangzssytt.cyou/",
+   "title": "loading...",
+   "chain": [
+    {
+     "url": "https://eszqd.guangzssytt.cyou/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "pkdj7.vipaff.cc",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://pkdj7.vipaff.cc/",
+   "title": "线路检测",
+   "chain": [
+    {
+     "url": "https://pkdj7.vipaff.cc/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "downloadshare.breezenetttt.sbs",
+   "ok": false,
+   "error": "ENOTFOUND",
+   "chain": []
+  },
+  {
+   "host": "varnexa.ladderaff.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://varnexa.ladderaff.com/",
+   "title": "梯子云 线路检测",
+   "chain": [
+    {
+     "url": "https://varnexa.ladderaff.com/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "sswdh.gcvipaff.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://sswdh.gcvipaff.com/",
+   "title": "线路检测",
+   "chain": [
+    {
+     "url": "https://sswdh.gcvipaff.com/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "kfccbb.xingdaomeng.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://xdmaf01.xingdaomengaff.com/",
+   "title": "线路检测",
+   "chain": [
+    {
+     "url": "https://kfccbb.xingdaomeng.com/",
+     "status": 302
+    },
+    {
+     "url": "https://xdmaf01.xingdaomengaff.com/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "host": "mdlky.gsyaff.com",
+   "ok": true,
+   "status": 200,
+   "finalUrl": "https://mdlky.gsyaff.com/",
+   "title": "线路检测",
+   "chain": [
+    {
+     "url": "https://mdlky.gsyaff.com/",
+     "status": 200
+    }
+   ]
+  }
+ ]
+}

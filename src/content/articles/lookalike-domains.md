@@ -7,9 +7,9 @@ topic: "真假官网"
 schemaType: "TechArticle"
 contentYear: 2026
 datePublished: "2026-12-05"
-dateModified: "2026-12-05"
-lastVerifiedAt: "2026-12-05"
-sourceVerifiedAt: "2026-12-05"
+dateModified: "2026-12-07"
+lastVerifiedAt: "2026-12-07"
+sourceVerifiedAt: "2026-12-07"
 sources:
   - label: "MDN：什么是 URL（地址各组成部分）"
     url: "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL"
@@ -21,6 +21,8 @@ sources:
   - label: "本站 2026-12-05 域名根路径访问检查记录"
 related: ["referral-link-vs-official", "https-not-enough", "fake-site-risk-signals"]
 updateHistory:
+  - date: "2026-12-07"
+    note: "站长确认品牌官网地址，更新核实状态与相关表述"
   - date: "2026-12-05"
     note: "首次发布"
 ---
@@ -76,4 +78,4 @@ updateHistory:
 
 ## 看懂地址只是第一关
 
-辨认相似域名解决的是“有没有看错”，解决不了“最初记下的地址对不对”。如果你收藏的第一个地址就来自来路不明的帖子，之后比对得再仔细，参照物也是错的。参照物应当有可追溯的出处，具体分级方式见[本站核实方法](/about/verification-method/)；各品牌目前掌握到哪种资料，可以在[官网入口页](/official-sites/)查看。截至 2026-12-05，本站标为“来源已核实”的品牌数量为 0，遇到任何声称已经百分之百确认的说法，都值得再问一句依据是什么。
+辨认相似域名解决的是“有没有看错”，解决不了“最初记下的地址对不对”。如果你收藏的第一个地址就来自来路不明的帖子，之后比对得再仔细，参照物也是错的。参照物应当有可追溯的出处，具体分级方式见[本站核实方法](/about/verification-method/)；各品牌目前掌握到哪种资料，可以在[官网入口页](/official-sites/)查看。截至 2026-12-07，本站 20 个品牌均标为“来源已核实”，依据是站长确认，各品牌页写明了这一点；遇到任何声称已经百分之百确认的说法，都值得再问一句依据是什么。

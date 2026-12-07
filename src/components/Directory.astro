@@ -27,7 +27,7 @@ const rows = brands.map((b) => ({
           <tr data-row data-q={[...b.names, ...hosts].join(' ').toLowerCase()} data-status={b.status} data-price={b.minMonthly} data-proto={b.protocols.join(' ')} data-sub={b.subscriptionMode} data-test={b.tests.length ? 'yes' : 'no'} data-latest={latest} data-order={b.order}>
             <th scope="row"><a href={`/official-sites/${b.slug}/`}>{b.name}</a><div class="meta">{b.nameEn || b.alias || ''}</div></th>
             <td><span class={`status ${b.status}`}>{STATUS[b.status].label}</span></td>
-            <td>{b.officialHost && <div>官网（资料）<br /><code>{b.officialHost}</code></div>}<div class="meta">推广入口<br /><code>{b.promoHost}</code></div></td>
+            <td>{b.officialHost && <div>官网<br /><code>{b.officialHost}</code></div>}<div class="meta">推广入口<br /><code>{b.promoHost}</code></div></td>
             <td class="n">{yuan(b.minMonthly)}</td>
             <td>{b.protocols.join('、')}</td>
             <td>{subLabel(b)}</td>

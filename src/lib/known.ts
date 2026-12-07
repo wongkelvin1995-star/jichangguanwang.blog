@@ -4,7 +4,7 @@ import type { Known } from './url-analyze';
 
 export const knownHosts: Known[] = brands.flatMap((b) => {
   const list: Known[] = [];
-  if (b.officialHost) list.push({ host: b.officialHost, brand: b.name, kind: '品牌资料提供的官网（未独立核实）' });
+  if (b.officialHost) list.push({ host: b.officialHost, brand: b.name, kind: b.status === 'verified' ? '品牌官网（站长已确认）' : '品牌资料提供的官网（未独立核实）' });
   if (b.promoHost) list.push({ host: b.promoHost, brand: b.name, kind: '现行资料中的推广入口' });
   if (b.finalPromoHost && b.finalPromoHost !== b.promoHost) list.push({ host: b.finalPromoHost, brand: b.name, kind: `推广入口在 ${b.record.checked} 检查时的跳转终点` });
   for (const c of b.changes) {

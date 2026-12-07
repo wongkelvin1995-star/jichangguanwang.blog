@@ -7,9 +7,9 @@ topic: "地址与访问"
 schemaType: "TechArticle"
 contentYear: 2026
 datePublished: "2026-12-05"
-dateModified: "2026-12-05"
-lastVerifiedAt: "2026-12-05"
-sourceVerifiedAt: "2026-12-05"
+dateModified: "2026-12-07"
+lastVerifiedAt: "2026-12-07"
+sourceVerifiedAt: "2026-12-07"
 sources:
   - label: "站长 2026-12-03 提供的品牌资料（20 家）中的客服与公告渠道说明"
   - label: "本站域名变更档案（两版资料对照）"
@@ -19,6 +19,8 @@ sources:
     url: "https://letsencrypt.org/how-it-works/"
 related: ["why-domains-change", "judge-backup-url", "verify-support-channel"]
 updateHistory:
+  - date: "2026-12-07"
+    note: "站长确认品牌官网地址，更新核实状态与相关表述"
   - date: "2026-12-05"
     note: "首次发布"
 ---
@@ -85,4 +87,4 @@ updateHistory:
 
 在得到可追溯的确认之前，不在新地址续费，不重复注册后购买。服务暂时用不上带来的不便，通常比把账户和款项交给身份不明的页面容易承受。
 
-最后说明本站自身的边界：本站记录到的域名变化多为推广入口变化，截至 2026-12-05 没有任何品牌被标为“来源已核实”。本站页面可以提供线索和历史记录，但不能代替品牌对新地址的确认。
+最后说明本站自身的边界：本站记录到的域名变化都是推广入口的变化，没有品牌官网域名变更的记录；各品牌官网地址“来源已核实”的依据是站长确认，而非公开公告。本站页面可以提供线索和历史记录，但不能代替品牌对新地址的确认。

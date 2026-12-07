@@ -7,9 +7,9 @@ topic: "真假官网"
 schemaType: "TechArticle"
 contentYear: 2026
 datePublished: "2026-12-05"
-dateModified: "2026-12-05"
-lastVerifiedAt: "2026-12-05"
-sourceVerifiedAt: "2026-12-05"
+dateModified: "2026-12-07"
+lastVerifiedAt: "2026-12-07"
+sourceVerifiedAt: "2026-12-07"
 sources:
   - label: "站长 2026-12-03 提供的品牌资料（20 家）"
   - label: "本站 2026-12-05 域名根路径访问检查记录"
@@ -17,6 +17,8 @@ sources:
     url: "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL"
 related: ["lookalike-domains", "official-site-vs-recommendation-blog", "verify-new-address"]
 updateHistory:
+  - date: "2026-12-07"
+    note: "站长确认品牌官网地址，更新核实状态与相关表述"
   - date: "2026-12-05"
     note: "首次发布"
 ---
@@ -49,9 +51,9 @@ updateHistory:
 
 ## 收录资料里实际是什么情况
 
-截至 2026-12-05，20 个品牌中，资料单独写出“官网”地址的只有[飞V](/official-sites/flyv/)，地址为 `flyv.site`，它与飞V 的推广入口不是同一个域名。本站给它的定级是“品牌资料提供”，而不是“来源已核实”：虽然访问时页面标题带有品牌名，但标题是页面自己写的，不能单独作为身份证明。
+截至 2026-12-07，20 个品牌的官网地址都由站长确认，本站标为“来源已核实”。以[飞V](/official-sites/flyv/)为例，官网 `flyv.site` 与它的推广入口不是同一个域名。需要说明的是，这里的依据是站长确认：访问时页面标题带有品牌名，但标题是页面自己写的，不能单独作为身份证明。
 
-其余 19 家目前只有推广入口，官网标为待补充。本站不会为了让页面看起来完整，就把推广入口改称官网。
+各品牌页都把官网和推广入口分开列出。本站不会为了让页面看起来完整，就把推广入口改称官网。
 
 2026-12-05 的访问检查还显示，多数推广入口打开后是标题含“线路检测”的跳转页；其中飞猫云的入口 `flycat1.flycatvipaff.cc` 经 307 跳转到了 `sk99.fei9sjf.xyz`。跳转页的作用是把访客引向别处，你最终停留的地址可能与点击时看到的不同。这一现象本身不能说明网站好坏，但提醒你：登录和付款前，要看的是**此刻地址栏里的主机名**。
 

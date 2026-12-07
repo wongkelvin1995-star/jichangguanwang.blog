@@ -3,8 +3,10 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { groups } from './keywords.mjs';
 
 const brands = JSON.parse(readFileSync('src/data/generated/brands.json', 'utf8'));
+const officialMap = Object.fromEntries([...readFileSync('src/data/official.ts', 'utf8').matchAll(/^\s+(\w+): '([^']+)'/gm)].map((m) => [m[1], m[2]]));
+for (const b of brands) { b.officialHost = officialMap[b.slug] || b.officialHost; b.officialUrl = b.officialHost ? `https://${b.officialHost}/` : null; }
 const qa = JSON.parse(readFileSync('docs/qa-result.json', 'utf8'));
-const access = JSON.parse(readFileSync('data/access-checks/2026-12-05.json', 'utf8').replace(/^\uFEFF/, ''));
+const access = JSON.parse(readFileSync('data/access-checks/2026-12-07.json', 'utf8').replace(/^\uFEFF/, ''));
 const w = (name, lines) => writeFileSync(`docs/${name}`, lines.join('\n') + '\n');
 const cell = (s) => String(s ?? '—').replace(/\|/g, '｜');
 const row = (...c) => `| ${c.map(cell).join(' | ')} |`;
@@ -47,7 +49,7 @@ w('airport-md-validation.md', ['# 机场 MD 读取与校验', '', '## 读取范�
   ...brands.map((b) => row(b.id, b.nameZh, b.plans.length, `¥${b.minMonthly}`, b.protocols.join('、'), missing(b).join('、'))), '',
   '价格、流量与推广链接由脚本逐条回查原文（见 `tests/tools.test.mjs` 末项）。顺序沿用资料编号。', '',
   '## 需要站长确认的资料问题', '',
-  '1. 19 个品牌没有独立官网地址，只有推广链接。', '2. Sogo云：简介写“只能使用自研官方客户端”，设备部分写可联系客服获取订阅用于第三方客户端。',
+  '1. 官网地址原资料只有飞V 一家写明；其余 19 家由站长于 2026-12-07 补充确认（见 src/data/official.ts），原 MD 的“官网”字段尚未补写。', '2. Sogo云：简介写“只能使用自研官方客户端”，设备部分写可联系客服获取订阅用于第三方客户端。',
   '3. 灵动云：简介写订阅申请面向“符合条件的高流量套餐”，设备部分未写套餐限制。', '4. 大佬云：提到“永久官网”但未给地址；新旧两版节点地区不一致（是否含韩国）。',
   '5. 飞猫云：写 63 个节点，地区节点数明细与地区列表无法对应；资料缺客服渠道、退款、支付方式。', '6. 唯兔云、U1S1：品牌测试中的节点构成与现行节点地区不一致。',
   '7. 微风网络“最大优势”仍引用“34 家中并列第 1”。', '8. 旧版《差异报告》记有唯兔云“首屏写正常运营、公告写节点全部不可用”（无日期）。本站未发布该说法，请确认其当前运营状态。',
@@ -57,11 +59,11 @@ w('airport-md-validation.md', ['# 机场 MD 读取与校验', '', '## 读取范�
 // 官网核实
 const acc = (h) => { const r = access.results.find((x) => x.host === h); if (!r) return '未检查'; if (!r.ok) return `失败（${r.error}）`; return `${r.chain.map((c) => c.status).join('→')} ${new URL(r.finalUrl).hostname}「${r.title}」`; };
 w('official-website-verification.md', ['# 官网来源核实记录', '', `检查时间：${access.checkedAt}（本站所在网络环境；只请求根路径，不带邀请参数）。`, '',
-  `- 来源已核实：0`, `- 品牌资料提供：${brands.filter((b) => b.officialUrl).length}（飞V）`, `- 官网待核实：${brands.filter((b) => !b.officialUrl).length}`, '',
+  `- 来源已核实：${brands.filter((b) => b.officialUrl).length}（依据：站长 2026-12-07 确认；本站未取得可公开引用的品牌公告）`, `- 品牌资料提供：0`, `- 官网待核实：${brands.filter((b) => !b.officialUrl).length}`, '',
   ...head('品牌', '原始入口来源', '品牌声称官网', '实际访问域名', '最终跳转/结果', '身份依据', '核实日期', '方法', '状态'),
-  ...brands.map((b) => { const h = b.officialHost || b.promoHost; return row(b.nameZh, `站长资料 ${b.file}`, b.officialHost || '未提供', h, acc(h), '无独立品牌公告', '2026-12-05', '资料核对+根路径访问', b.officialUrl ? '品牌资料提供' : '待核实'); }),
+  ...brands.map((b) => { const h = b.officialHost || b.promoHost; return row(b.nameZh, `站长资料 ${b.file}；官网由站长 2026-12-07 确认`, b.officialHost || '未提供', h, acc(h), b.officialUrl ? '站长确认（无公开公告）' : '无', '2026-12-07', '站长确认+根路径访问', b.officialUrl ? '来源已核实' : '待核实'); }),
   '', '## 推广入口访问记录', '', ...head('品牌', '推广入口域名', '结果'), ...brands.map((b) => row(b.nameZh, b.promoHost, acc(b.promoHost))),
-  '', '## 升级状态所需材料', '', '品牌官网地址 + 可独立对照的公告出处与日期。取得后在资料 MD 中补“官网”字段，并在 `src/lib/brands.ts` 中为有依据者单独标记 verified。']);
+  '', '## 升级状态所需材料', '', '当前依据为站长确认。取得可公开引用的品牌公告后，在 `src/data/official.ts` 旁补充公告出处与日期，并在品牌页展示为更强依据。']);
 
 w('content-inventory.md', ['# 内容清单', '', `- 构建页面：${qa.pages}（可索引 ${qa.indexable}）`, `- 品牌研究页：${qa.brands}`, `- 原创文章：${qa.articles}（正文汉字 ${qa.articleHan.join('–')}，不含标点）`, `- FAQ：${qa.faq}（8 组 × 5）`, '- 辅助工具：4（品牌查询器、URL 分析器、来源检查清单、套餐比较器）', '- 关键词：200', '', '## 文章', '', ...head('文件', '汉字数', '含标点字符', '站内链接'), ...qa.perArticle.map((a) => row(a.f, a.han, a.chars, a.links))]);
 console.log('docs generated; keywords', n);

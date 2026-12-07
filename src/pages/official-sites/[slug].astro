@@ -17,9 +17,9 @@ const toc = ['品牌介绍', '官网地址与入口来源', '核实状态', '备
 const selfIntro = b.intro.find((l: string) => l.length > 50 && !l.startsWith('【'));
 const idx = brands.findIndex((x) => x.slug === b.slug);
 const near = [brands[idx - 1], brands[idx + 1]].filter(Boolean);
-const schema = SITE.url ? [{ '@type': 'Article', headline: title, description, inLanguage: 'zh-CN', datePublished: SITE.datePublished, dateModified: SOURCE_DATE, mainEntityOfPage: SITE.url + Astro.url.pathname, publisher: { '@type': 'Organization', name: SITE.name } }] : [];
+const schema = SITE.url ? [{ '@type': 'Article', headline: title, description, inLanguage: 'zh-CN', datePublished: SITE.datePublished, dateModified: SITE.dateModified, mainEntityOfPage: SITE.url + Astro.url.pathname, publisher: { '@type': 'Organization', name: SITE.name } }] : [];
 ---
-<Base title={title} description={description} h1={`${b.name}官网入口与资料核实指南`} kicker={`品牌研究档案 No.${b.id}`} dek={b.research.lead} crumbs={[['官网目录', '/official-sites/'], [b.name]]} schema={schema} type="article" modified={SOURCE_DATE}>
+<Base title={title} description={description} h1={`${b.name}官网入口与资料核实指南`} kicker={`品牌研究档案 No.${b.id}`} dek={b.research.lead} crumbs={[['官网目录', '/official-sites/'], [b.name]]} schema={schema} type="article" modified={SITE.dateModified}>
   <div class="wrap split" style="padding-top:32px">
     <aside class="toc" data-pagefind-ignore>
       <div class="mono" aria-hidden="true">{initial(b)}</div>
@@ -45,7 +45,7 @@ const schema = SITE.url ? [{ '@type': 'Article', headline: title, description, i
       <h2 id="s2">官网地址与入口来源</h2>
       <dl class="facts">
         <dt>原始入口来源</dt><dd>{b.record.origin}</dd>
-        <dt>品牌声称的官网</dt><dd>{b.officialHost ? <code>{b.officialHost}</code> : b.record.claimed}</dd>
+        <dt>品牌官网（站长确认）</dt><dd>{b.officialHost ? <code>{b.officialHost}</code> : b.record.claimed}</dd>
         <dt>推广入口域名</dt><dd><code>{b.promoHost}</code></dd>
         <dt>实际访问的域名</dt><dd>{b.officialHost && <><code>{b.officialHost}</code>、</>}<code>{b.promoHost}</code></dd>
         {b.officialHost && (<><dt>官网地址访问结果</dt><dd>{b.record.officialAccess}</dd></>)}
@@ -75,7 +75,7 @@ const schema = SITE.url ? [{ '@type': 'Article', headline: title, description, i
       <p><a href="/domain-history/">查看全部域名变更档案</a></p>
 
       <h2 id="s5">注册与登录说明</h2>
-      <p>以下为资料给出的流程原文。其中所说的“官网”，除资料单独列出地址的品牌外尚待核实；<strong>“可通过推广链接进入”不代表推广入口就是官网</strong>。注册前请先按<a href="/tools/source-checklist/">来源检查清单</a>确认页面来源。</p>
+      <p>以下为资料给出的流程原文。其中所说的“官网”即上文记录的品牌官网地址；<strong>“可通过推广链接进入”不代表推广入口就是官网</strong>。注册前请先按<a href="/tools/source-checklist/">来源检查清单</a>确认页面来源。</p>
       <ol>{b.purchaseSteps.map((s: string) => <li>{s}</li>)}</ol>
       <p>为该品牌单独设置密码；邮箱验证码、账户密码不要提供给任何自称客服的私聊账号。</p>
 
@@ -99,7 +99,7 @@ const schema = SITE.url ? [{ '@type': 'Article', headline: title, description, i
         <dt>设备限制</dt><dd>{b.deviceLimit || '资料未提供'}</dd>
         <dt>支持系统</dt><dd>{b.platforms || '资料未逐项列出'}</dd>
         <dt>订阅获取条件</dt><dd>{subLabel(b)}{b.subscription && `（资料原文：${b.subscription}）`}</dd>
-        <dt>客户端下载</dt><dd>资料写明仅限官网渠道；官网地址{b.officialHost ? `按资料为 ${b.officialHost}` : '尚待核实'}</dd>
+        <dt>客户端下载</dt><dd>资料写明仅限官网渠道；官网地址{b.officialHost ? `为 ${b.officialHost}（站长确认）` : '尚待核实'}</dd>
       </dl>
       <h3>流媒体与 AI 工具（资料所列）</h3>
       <ul>{b.media.map((l: string) => <li>{l}</li>)}</ul>

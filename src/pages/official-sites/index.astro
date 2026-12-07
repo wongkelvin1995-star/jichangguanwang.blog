@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Directory from '../../components/Directory.astro';
 import { brands, STATUS, counts, initial, yuan } from '../../lib/brands';
 ---
-<Base title="机场官网入口大全｜官方网站地址与核实状态目录" description={`机场官网入口目录收录 ${counts.brands} 个品牌的资料：区分资料所列官网与推广入口，可按名称、域名、核实状态、价格、协议、订阅条件和测速记录筛选。`} h1="机场官网入口大全：先看状态，再看链接" kicker="官网目录" dek={`这里的“大全”指本站现有资料中的 ${counts.brands} 个品牌，不是全网名单。其中资料单独写出官网地址的有 ${counts.provided} 个，官网待核实 ${counts.pending} 个，来源已核实 ${counts.verified} 个。`} crumbs={[['官网目录']]}>
+<Base title="机场官网入口大全｜官方网站地址与核实状态目录" description={`机场官网入口目录收录 ${counts.brands} 个品牌的资料：区分资料所列官网与推广入口，可按名称、域名、核实状态、价格、协议、订阅条件和测速记录筛选。`} h1="机场官网入口大全：先看状态，再看链接" kicker="官网目录" dek={`这里的“大全”指本站现有资料中的 ${counts.brands} 个品牌，不是全网名单。其中来源已核实 ${counts.verified} 个，品牌资料提供 ${counts.provided} 个，官网待核实 ${counts.pending} 个。`} crumbs={[['官网目录']]}>
   <div class="wrap">
     <section class="section">
       <h2>目录检索与筛选</h2>

@@ -7,7 +7,7 @@ export const SITE = {
   lang: 'zh-CN',
   contentYear: 2026,
   datePublished: '2026-12-05',
-  dateModified: '2026-12-05',
+  dateModified: '2026-12-07',
   // 站长指定公开的纠错邮箱；可用环境变量 CONTACT_EMAIL 覆盖
   contactEmail: process.env.CONTACT_EMAIL || 'jichangzhinan666@proton.me',
   // IndexNow 密钥（公开文件，非机密）；可用环境变量 INDEXNOW_KEY 覆盖

@@ -2,22 +2,27 @@ import data from '../data/generated/brands.json';
 import { research } from '../data/research';
 import { accessFor, describeAccess, finalHost, domainChanges, ACCESS_DATE } from '../data/domains';
 import { testsFor } from '../data/speedtests';
+import { officialHosts, OFFICIAL_BASIS, OFFICIAL_CONFIRMED_AT } from '../data/official';
 
 export const SOURCE_DATE = '2026-12-05';
 export const STATUS = {
-  verified: { label: '来源已核实', desc: '有可追溯的可信身份依据（例如可独立对照的品牌公告）。本批资料中没有品牌达到该标准。' },
-  provided: { label: '品牌资料提供', desc: '资料中单独写出了官网地址，但缺少进一步的独立依据。' },
+  verified: { label: '来源已核实', desc: '站长已确认该地址为品牌官方网站（确认日期见各品牌页），本站同时做了访问检查。本站未另行取得可公开引用的品牌公告，依据在各品牌页中如实注明。' },
+  provided: { label: '品牌资料提供', desc: '资料中写出了官网地址，但没有确认或其他独立依据。' },
   pending: { label: '官网待核实', desc: '资料只提供了推广入口，没有给出独立的官网地址。' }
 } as const;
 export type StatusKey = keyof typeof STATUS;
 
 export const brands = data.map((b) => {
-  const status: StatusKey = b.officialUrl ? 'provided' : 'pending';
+  const officialHost = officialHosts[b.slug] ?? b.officialHost ?? null;
+  const officialUrl = officialHost ? `https://${officialHost}/` : null;
+  const status: StatusKey = officialHosts[b.slug] ? 'verified' : b.officialUrl ? 'provided' : 'pending';
   const tests = testsFor(b.slug);
   const changes = domainChanges.filter((c) => c.slug === b.slug);
-  const visited = b.officialHost || b.promoHost;
+  const visited = officialHost || b.promoHost;
   return {
     ...b,
+    officialHost,
+    officialUrl,
     name: b.nameZh!,
     research: research[b.slug],
     status,
@@ -25,15 +30,15 @@ export const brands = data.map((b) => {
     changes,
     finalPromoHost: finalHost(b.promoHost),
     record: {
-      origin: `站长 ${SOURCE_DATE} 版品牌资料（${b.file}）`,
-      claimed: b.officialHost || '资料未提供独立官网地址',
+      origin: `站长 ${SOURCE_DATE} 版品牌资料（${b.file}）；官网地址由站长于 ${OFFICIAL_CONFIRMED_AT} 提供并确认`,
+      claimed: officialHost || '资料未提供独立官网地址',
       visited: visited!,
       final: finalHost(visited) || '本次未取得',
-      officialAccess: b.officialHost ? describeAccess(b.officialHost) : null,
+      officialAccess: officialHost ? describeAccess(officialHost) : null,
       promoAccess: describeAccess(b.promoHost),
-      evidence: '未取得可独立对照的品牌公告',
+      evidence: status === 'verified' ? OFFICIAL_BASIS : '未取得可独立对照的品牌公告',
       checked: ACCESS_DATE,
-      method: '核对站长资料字段；对域名根路径做一次访问检查并记录跳转与页面标题。未登录、未注册、未付款。',
+      method: '站长确认官网地址；本站对域名根路径做一次访问检查并记录跳转与页面标题。未登录、未注册、未付款。',
       accessOk: accessFor(visited)?.ok ?? false
     }
   };

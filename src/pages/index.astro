@@ -72,7 +72,7 @@ const latestTests = speedTests.filter((t) => t.type !== '连通性检测').slice
     <section class="section split">
       <header><span class="num">03</span><h2>官网与推广网站的区别</h2></header>
       <div class="prose">
-        <p>本批资料给出的注册地址几乎都是带邀请码的推广入口。{'2026-12-05'} 检查时，多数入口打开的是标题含“线路检测”的跳转页；其中也有入口直接跳到另一个域名。这类页面是进入品牌系统的通道，不能当成已核实的官网。</p>
+        <p>本批资料给出的注册地址几乎都是带邀请码的推广入口。{'2026-12-07'} 检查时，多数入口打开的是标题含“线路检测”的跳转页；其中也有入口直接跳到另一个域名。这类页面是进入品牌系统的通道，不能当成已核实的官网。</p>
         <p>本站在每个外链按钮前写明目标域名与链接性质，推广链接带 sponsored 标记，并在<a href="/disclosure/">商业推广披露</a>中说明利益关系。</p>
         <p><a href="/articles/referral-link-vs-official/">推广链接和官方网站有什么区别</a></p>
       </div>
@@ -83,7 +83,7 @@ const latestTests = speedTests.filter((t) => t.type !== '连通性检测').slice
       <h2>机场官网目录与来源核实状态</h2>
       <p class="meta">顺序为资料推荐编号，非测评排名。完整筛选见<a href="/official-sites/">机场官网入口大全</a>。</p>
       <div class="table-wrap wide" tabindex="0" role="region" aria-label="机场官网目录节选">
-        <table><thead><tr><th>品牌档案</th><th>核实状态</th><th>资料所列官网</th><th>最低月付</th><th>订阅条件</th></tr></thead><tbody>
+        <table><thead><tr><th>品牌档案</th><th>核实状态</th><th>品牌官网</th><th>最低月付</th><th>订阅条件</th></tr></thead><tbody>
           {brands.map((b) => (<tr><th scope="row"><a href={`/official-sites/${b.slug}/`}>{b.name}</a></th><td><span class={`status ${b.status}`}>{STATUS[b.status].label}</span></td><td>{b.officialHost ? <code>{b.officialHost}</code> : '未提供'}</td><td class="n">{yuan(b.minMonthly)}</td><td>{subLabel(b)}</td></tr>))}
         </tbody></table>
       </div>

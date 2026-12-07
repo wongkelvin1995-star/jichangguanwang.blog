@@ -7,21 +7,23 @@ topic: "官网认知"
 schemaType: "Article"
 contentYear: 2026
 datePublished: "2026-12-05"
-dateModified: "2026-12-05"
-lastVerifiedAt: "2026-12-05"
-sourceVerifiedAt: "2026-12-05"
+dateModified: "2026-12-07"
+lastVerifiedAt: "2026-12-07"
+sourceVerifiedAt: "2026-12-07"
 sources:
   - label: "站长 2026-12-03 提供的品牌资料（20 家）"
   - label: "本站整理的品牌研究笔记"
 related: ["what-is-airport-official-site", "check-policy-before-buying", "verify-support-channel"]
 updateHistory:
+  - date: "2026-12-07"
+    note: "站长确认品牌官网地址，更新核实状态与相关表述"
   - date: "2026-12-05"
     note: "首次发布"
 ---
 
 把机场官网当成一个“柜台”会比较好理解：你在这里开户、看价目、付钱、领取软件、找人处理问题。下面按这几个窗口逐一说明，读完可以当作一份清单，看看自己面前的网站答得上哪些、答不上哪些。
 
-在此之前有个前提：本站收录的 20 个品牌中，只有飞V 的资料单独写出了官网地址 `flyv.site`，状态为“品牌资料提供”，其余官网待补充。下文提到各品牌政策时，依据的是品牌资料文字，不代表本站在其网站上逐项验证过。
+在此之前有个前提：本站收录的 20 个品牌，官网地址均由站长确认，状态为“来源已核实”。下文提到各品牌政策时，依据的是品牌资料文字，不代表本站在其网站上逐项验证过。
 
 ## 账户：注册、登录与订单记录
 

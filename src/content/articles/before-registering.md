@@ -7,9 +7,9 @@ topic: "注册购买安全"
 schemaType: "Article"
 contentYear: 2026
 datePublished: "2026-12-05"
-dateModified: "2026-12-05"
-lastVerifiedAt: "2026-12-05"
-sourceVerifiedAt: "2026-12-05"
+dateModified: "2026-12-07"
+lastVerifiedAt: "2026-12-07"
+sourceVerifiedAt: "2026-12-07"
 sources:
   - label: "站长 2026-12-03 提供的品牌资料（20 家）中的客服、退款、支付与订阅说明"
   - label: "本站 2026-12-05 域名根路径访问检查记录"
@@ -17,6 +17,8 @@ sources:
     url: "https://developer.mozilla.org/zh-CN/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL"
 related: ["check-policy-before-buying", "referral-link-vs-official", "protect-subscription-link"]
 updateHistory:
+  - date: "2026-12-07"
+    note: "站长确认品牌官网地址，更新核实状态与相关表述"
   - date: "2026-12-05"
     note: "首次发布"
 ---
@@ -29,7 +31,7 @@ updateHistory:
 - 打开后地址栏的主机名是什么？和点击前一致吗？
 - 这是品牌资料中的官网、推广入口，还是跳转后的第三个地址？
 
-需要有心理预期的是：本站收录的 20 个品牌中，资料单独写出官网地址的只有飞V，定级为“品牌资料提供”；截至 2026-12-05，“来源已核实”的数量为 0。本站的注册链接是站长提供的推广链接，本站可能从中获益，见[利益披露](/disclosure/)。通过它进入后，同样请自行核对地址栏。
+需要有心理预期的是：本站收录的 20 个品牌中，官网地址都由站长于 2026-12-07 确认，状态为“来源已核实”；依据是站长确认，本站没有可公开引用的品牌公告，各品牌页写明了这一点。本站的注册链接是站长提供的推广链接，本站可能从中获益，见[利益披露](/disclosure/)。通过它进入后，同样请自行核对地址栏。
 
 ## 二、给账户准备一套独立信息
 

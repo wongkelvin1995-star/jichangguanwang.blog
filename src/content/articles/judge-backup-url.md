@@ -7,9 +7,9 @@ topic: "地址与访问"
 schemaType: "TechArticle"
 contentYear: 2026
 datePublished: "2026-12-05"
-dateModified: "2026-12-05"
-lastVerifiedAt: "2026-12-05"
-sourceVerifiedAt: "2026-12-05"
+dateModified: "2026-12-07"
+lastVerifiedAt: "2026-12-07"
+sourceVerifiedAt: "2026-12-07"
 sources:
   - label: "站长 2026-12-03 提供的品牌资料（20 家）"
   - label: "本站 2026-12-05 域名根路径访问检查记录与域名变更档案"
@@ -19,6 +19,8 @@ sources:
     url: "https://letsencrypt.org/how-it-works/"
 related: ["verify-new-address", "why-domains-change", "official-site-wont-open"]
 updateHistory:
+  - date: "2026-12-07"
+    note: "站长确认品牌官网地址，更新核实状态与相关表述"
   - date: "2026-12-05"
     note: "首次发布"
 ---
@@ -44,7 +46,7 @@ updateHistory:
 - 有没有用“测速最快”代替身份说明；
 - 是否要求先登录、先装插件或先关注某个账号才显示地址。
 
-测速或检测页回答的是“哪个能连上”，回答不了“哪个属于品牌”。本站 2026-12-05 的访问检查中，多数推广入口打开的正是标题含“线路检测”的跳转页。这样的页面只是入口环节，不能当作品牌唯一官网，也不能据此推断它跳向的每个地址都经过确认。
+测速或检测页回答的是“哪个能连上”，回答不了“哪个属于品牌”。本站的访问检查（2026-12-05、12-07）中，多数推广入口打开的正是标题含“线路检测”的跳转页。这样的页面只是入口环节，不能当作品牌唯一官网，也不能据此推断它跳向的每个地址都经过确认。
 
 ## 旧地址能不能当备用
 

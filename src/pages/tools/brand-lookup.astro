@@ -30,7 +30,7 @@ const json = JSON.stringify(records).replace(/</g, '\\u003c');
       out.append(el('p', `匹配 ${found.length} 个品牌`, 'meta'));
       for (const r of found) {
         const dl = el('dl', '', 'facts');
-        for (const [k, v] of [['核实状态', r.status], ['资料所列官网', r.official], ['推广入口域名', r.promo], ['访问记录', `${r.checked}：${r.access}`], ['待补充', r.gaps]]) dl.append(el('dt', k), el('dd', v));
+        for (const [k, v] of [['核实状态', r.status], ['品牌官网', r.official], ['推广入口域名', r.promo], ['访问记录', `${r.checked}：${r.access}`], ['待补充', r.gaps]]) dl.append(el('dt', k), el('dd', v));
         const a = el('a', `查看${r.name}完整研究档案`) as HTMLAnchorElement; a.href = `/official-sites/${r.slug}/`;
         const p = el('p'); p.append(a);
         out.append(el('h2', r.name), dl, p);

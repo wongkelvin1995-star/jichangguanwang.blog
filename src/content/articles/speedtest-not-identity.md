@@ -7,9 +7,9 @@ topic: "品牌与年度研究"
 schemaType: "TechArticle"
 contentYear: 2026
 datePublished: "2026-12-05"
-dateModified: "2026-12-05"
-lastVerifiedAt: "2026-12-05"
-sourceVerifiedAt: "2026-12-05"
+dateModified: "2026-12-07"
+lastVerifiedAt: "2026-12-07"
+sourceVerifiedAt: "2026-12-07"
 sources:
   - label: "本站测速档案：节点延迟、站长带宽实测、品牌方测速与连通性检测记录（资料日期 2026-04-04 至 12-02）"
   - label: "本站 2026-12-05 域名根路径访问检查记录"
@@ -17,6 +17,8 @@ sources:
     url: "https://letsencrypt.org/how-it-works/"
 related: ["how-to-identify-real-official-site", "https-not-enough", "read-brand-from-official-info"]
 updateHistory:
+  - date: "2026-12-07"
+    note: "站长确认品牌官网地址，更新核实状态与相关表述"
   - date: "2026-12-05"
     note: "首次发布"
 ---
@@ -44,9 +46,9 @@ updateHistory:
 
 本站档案中，[飞V](/official-sites/flyv/) 有两类记录：2026-11-10 站长在新加坡节点测得下载 900.07 Mbps、上传 529.03 Mbps；11 月 30 日至 12 月 2 日之间的傍晚节点延迟记录中，60 个节点有 59 个响应。
 
-另一方面，2026-12-05 的访问检查显示 `flyv.site` 返回 HTTP 200，页面标题带有品牌名。
+另一方面，2026-12-07 的访问检查显示 `flyv.site` 返回 HTTP 200，页面标题带有品牌名。
 
-把这些全部加在一起，本站对该地址的定级仍然是“品牌资料提供”，而非“来源已核实”。原因很直接：测速说明节点当时的表现，状态码说明服务器有响应，标题是网页自己写的。三者都不是品牌对这个域名归属的独立可追溯确认。定级办法见[核实方法](/about/verification-method/)。
+把这些全部加在一起，仍然推不出身份。本站把该地址标为“来源已核实”，依据是站长确认官网地址，而不是上面任何一项：测速说明节点当时的表现，状态码说明服务器有响应，标题是网页自己写的。三者都不是品牌对这个域名归属的确认。定级办法见[核实方法](/about/verification-method/)。
 
 ## 测速图本身能告诉你什么
 

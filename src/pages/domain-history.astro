@@ -30,7 +30,7 @@ import { brands, STATUS } from '../lib/brands';
       <p class="meta">共检查 {accessResults.length} 个域名的根路径，未登录、未提交任何信息。结果受检查时网络环境影响，不能作为身份证明。</p>
       <div class="table-wrap wide" tabindex="0" role="region" aria-label="现行地址访问记录"><table><thead><tr><th>品牌</th><th>地址性质</th><th>域名</th><th>访问结果</th><th>核实状态</th></tr></thead><tbody>
         {brands.flatMap((b) => [
-          ...(b.officialHost ? [{ b, kind: '资料所列官网', host: b.officialHost }] : []),
+          ...(b.officialHost ? [{ b, kind: '品牌官网', host: b.officialHost }] : []),
           { b, kind: '推广入口', host: b.promoHost! }
         ]).map((r) => (<tr><th scope="row"><a href={`/official-sites/${r.b.slug}/`}>{r.b.name}</a></th><td>{r.kind}</td><td><code>{r.host}</code></td><td>{describeAccess(r.host)}</td><td>{STATUS[r.b.status].label}</td></tr>))}
       </tbody></table></div>
