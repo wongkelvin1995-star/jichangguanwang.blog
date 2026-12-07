@@ -75,7 +75,26 @@ const seen = new Map();
 for (const a of articles) for (const p of a.body.split(/\n\s*\n/).map((s) => s.trim()).filter((s) => s.length > 60)) { if (seen.has(p) && seen.get(p) !== a.f) errors.push(`段落重复：${a.f} / ${seen.get(p)}`); seen.set(p, a.f); }
 
 const faq = (pages.get('/faq/').match(/<details/g) || []).length;
-if (articles.length !== 24) errors.push(`文章数 ${articles.length}`);
+if (articles.length !== 30) errors.push(`文章数 ${articles.length}`);
+// 核实状态在所有页面一致
+const vmap = new Map();
+for (const [path, html] of pages) for (const m of html.matchAll(/data-v="([^"]+)"/g)) { const slug = m[1].split('|')[0]; if (vmap.has(slug) && vmap.get(slug).v !== m[1]) errors.push(`核实状态不一致：${slug} 在 ${path} 与 ${vmap.get(slug).path}`); if (!vmap.has(slug)) vmap.set(slug, { v: m[1], path }); }
+if (vmap.size !== 20) errors.push(`核实标签覆盖品牌数 ${vmap.size}`);
+// 导航
+for (const [path, html] of pages) { const nav = html.match(/<nav class="wrap nav"[\s\S]*?<\/nav>/)?.[0] || ''; const order = ['官网目录', '真假辨别', '跑路机场名单', '地址变更', '品牌研究', '套餐比较', '测速档案', '核实工具', '研究文章', '常见问题', '关于本站']; let last = -1; for (const w of order) { const i = nav.indexOf('>' + w + '<'); if (i < 0 || i < last) { errors.push(`${path} 导航缺失或顺序错误：${w}`); break; } last = i; } }
+// 风险专题
+const risk = pages.get('/airport-risk-list/');
+if (!risk) errors.push('缺少 /airport-risk-list/');
+else {
+  for (let i = 3; i <= 18; i++) if (!risk.includes(`id="m${i}"`)) errors.push(`风险专题缺少模块 m${i}`);
+  if (!risk.includes('<title>跑路机场名单2027｜机场跑路查询与购买风险预警 - 机场官网</title>')) errors.push('风险专题 Title 不符');
+  if (!/<h1[^>]*>跑路机场名单与机场购买风险预警<\/h1>/.test(risk)) errors.push('风险专题 H1 不符');
+  if (SITE.url && !risk.includes(`rel="canonical" href="${SITE.url}/airport-risk-list/"`)) errors.push('风险专题 canonical 不符');
+  const ld = [...risk.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('');
+  for (const ty of ['CollectionPage', 'Article', 'BreadcrumbList', 'FAQPage']) if (SITE.url && !ld.includes('"' + ty + '"')) errors.push('风险专题缺少结构化数据 ' + ty);
+  if ((risk.match(/<details/g) || []).length !== 12) errors.push('风险专题 FAQ 不是 12 条');
+  if (/href="https?:\/\/[^"]*(?:aff|invite|\?code=)/.test(risk)) errors.push('风险专题含推广链接');
+}
 if (faq !== 40) errors.push(`FAQ 数 ${faq}`);
 if (brands.some((b) => !pages.has(`/official-sites/${b.slug}/`))) errors.push('缺少品牌页');
 

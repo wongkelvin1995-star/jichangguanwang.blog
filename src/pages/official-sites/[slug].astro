@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import OutLinks from '../../components/OutLinks.astro';
 import PlanTable from '../../components/PlanTable.astro';
+import VerifyPanel from '../../components/VerifyPanel.astro';
 import SpeedTestEntry from '../../components/SpeedTestEntry.astro';
 import { brands, STATUS, SOURCE_DATE, subLabel, initial, type Brand } from '../../lib/brands';
 import { describeAccess } from '../../data/domains';
@@ -24,10 +25,11 @@ const schema = SITE.url ? [{ '@type': 'Article', headline: title, description, i
     <aside class="toc" data-pagefind-ignore>
       <div class="mono" aria-hidden="true">{initial(b)}</div>
       <p class="meta">本站未取得品牌授权 Logo，以文字标记代替。</p>
-      <ol>{toc.map((t, i) => <li><a href={`#s${i + 1}`}>{t}</a></li>)}</ol>
+      <ol><li><a href="#sv">资料核实状态</a></li>{toc.map((t, i) => <li><a href={`#s${i + 1}`}>{t}</a></li>)}</ol>
     </aside>
     <div class="prose">
       <p class="note">本页是独立研究资料，<strong>不是{b.name}的官方网站</strong>。</p>
+      <VerifyPanel slug={b.slug} />
 
       <h2 id="s1">品牌介绍</h2>
       <dl class="facts">

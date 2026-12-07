@@ -6,7 +6,7 @@ import { officialHosts, OFFICIAL_BASIS, OFFICIAL_CONFIRMED_AT } from '../data/of
 
 export const SOURCE_DATE = '2026-12-05';
 export const STATUS = {
-  verified: { label: '来源已核实', desc: '站长已确认该地址为品牌官方网站（确认日期见各品牌页），本站同时做了访问检查。本站未另行取得可公开引用的品牌公告，依据在各品牌页中如实注明。' },
+  verified: { label: '官网已核实', desc: '站长已确认该地址为品牌官方网站（确认日期见各品牌页），本站同时做了访问检查。本站未另行取得可公开引用的品牌公告，依据在各品牌页中如实注明。' },
   provided: { label: '品牌资料提供', desc: '资料中写出了官网地址，但没有确认或其他独立依据。' },
   pending: { label: '官网待核实', desc: '资料只提供了推广入口，没有给出独立的官网地址。' }
 } as const;

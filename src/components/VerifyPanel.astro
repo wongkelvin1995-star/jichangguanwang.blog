@@ -1,0 +1,23 @@
+---
+import Badge from './Badge.astro';
+import VerifyBadges from './VerifyBadges.astro';
+import { verifyFor, itemStatusLabel, VERIFICATION_NOTICE, VERIFICATION_NOTICE_2, VERIFIED_AT } from '../data/verification';
+const { slug } = Astro.props as { slug: string };
+const v = verifyFor(slug);
+const kindOf = (key: string, s: string) => (s === 'verified' ? ({ official: 'official', pricing: 'price', operation: 'live', speedtest: 'speed' } as Record<string, 'official' | 'price' | 'live' | 'speed'>)[key] ?? 'ok' : s === 'partial' ? 'stale' : 'pending');
+---
+<section class="vpanel" id="sv" aria-labelledby="sv-h">
+  <h2 id="sv-h">资料核实状态</h2>
+  <p><VerifyBadges slug={slug} /></p>
+  <p class="meta">核实日期 {v.verifiedAt}（实际核对日期，不随页面刷新变化）。核实来源：{v.verificationSource}。</p>
+  <div class="table-wrap wide" tabindex="0" role="region" aria-label="14 项资料核实明细">
+    <table>
+      <thead><tr><th>核实项目</th><th>状态</th><th>依据</th></tr></thead>
+      <tbody>
+        {v.items.map((i) => (<tr><th scope="row">{i.label}</th><td class="n"><Badge kind={kindOf(i.key, i.status)} label={itemStatusLabel(i.key, i.status)} /></td><td>{i.basis}</td></tr>))}
+      </tbody>
+    </table>
+  </div>
+  <p class="meta">橙色“待更新”表示资料存在，但部分不符、已过期或只核对到一部分；灰色“待核实”表示暂无独立依据，不是否定。</p>
+  <p class="note">{VERIFICATION_NOTICE}{' '}{VERIFICATION_NOTICE_2}</p>
+</section>

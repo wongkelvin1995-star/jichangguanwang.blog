@@ -27,8 +27,9 @@ for (const g of groups) {
     const m = meta(url);
     const dup = seen.get(k.toLowerCase()); seen.set(k.toLowerCase(), n);
     const primary = !kw.some((x) => x.url === url);
-    const conflict = dup ? `与 ${dup} 重复` : sister.test(k) ? '触及姊妹站主题，需复核' : primary ? '无冲突（本组页面首个词）' : '同义/长尾词，合并到同一页面';
-    if (dup || sister.test(k)) problems.push(`${n} ${k}：${conflict}`);
+    const shared = dup && g.range[0] >= 201;
+    const conflict = shared ? `与 ${dup} 同词，沿用原映射页面，本专题页面以不同措辞覆盖` : dup ? `与 ${dup} 重复` : /^机场官网(打不开|失效)$/.test(k) ? '邻近页面：/website-unreachable/ 与“官网打不开怎么办”文章；本页聚焦“是不是跑路”的判别，意图不同' : sister.test(k) ? '触及姊妹站主题，需复核' : primary ? '无冲突（本组页面首个词）' : '同义/长尾词，合并到同一页面';
+    if ((dup && !shared) || sister.test(k)) problems.push(`${n} ${k}：${conflict}`);
     kw.push({ n, k, intent, url, ...m, conflict, group: g.name });
   }
   if (start !== g.range[0] || n !== g.range[1]) problems.push(`分组“${g.name}”编号应为 ${g.range.join('–')}，实际 ${start}–${n}`);
@@ -59,11 +60,38 @@ w('airport-md-validation.md', ['# 机场 MD 读取与校验', '', '## 读取范�
 // 官网核实
 const acc = (h) => { const r = access.results.find((x) => x.host === h); if (!r) return '未检查'; if (!r.ok) return `失败（${r.error}）`; return `${r.chain.map((c) => c.status).join('→')} ${new URL(r.finalUrl).hostname}「${r.title}」`; };
 w('official-website-verification.md', ['# 官网来源核实记录', '', `检查时间：${access.checkedAt}（本站所在网络环境；只请求根路径，不带邀请参数）。`, '',
-  `- 来源已核实：${brands.filter((b) => b.officialUrl).length}（依据：站长 2026-12-07 确认；本站未取得可公开引用的品牌公告）`, `- 品牌资料提供：0`, `- 官网待核实：${brands.filter((b) => !b.officialUrl).length}`, '',
+  `- 官网已核实：${brands.filter((b) => b.officialUrl).length}（依据：站长 2026-12-07 确认；本站未取得可公开引用的品牌公告）`, `- 品牌资料提供：0`, `- 官网待核实：${brands.filter((b) => !b.officialUrl).length}`, '',
   ...head('品牌', '原始入口来源', '品牌声称官网', '实际访问域名', '最终跳转/结果', '身份依据', '核实日期', '方法', '状态'),
-  ...brands.map((b) => { const h = b.officialHost || b.promoHost; return row(b.nameZh, `站长资料 ${b.file}；官网由站长 2026-12-07 确认`, b.officialHost || '未提供', h, acc(h), b.officialUrl ? '站长确认（无公开公告）' : '无', '2026-12-07', '站长确认+根路径访问', b.officialUrl ? '来源已核实' : '待核实'); }),
+  ...brands.map((b) => { const h = b.officialHost || b.promoHost; return row(b.nameZh, `站长资料 ${b.file}；官网由站长 2026-12-07 确认`, b.officialHost || '未提供', h, acc(h), b.officialUrl ? '站长确认（无公开公告）' : '无', '2026-12-07', '站长确认+根路径访问', b.officialUrl ? '官网已核实' : '待核实'); }),
   '', '## 推广入口访问记录', '', ...head('品牌', '推广入口域名', '结果'), ...brands.map((b) => row(b.nameZh, b.promoHost, acc(b.promoHost))),
   '', '## 升级状态所需材料', '', '当前依据为站长确认。取得可公开引用的品牌公告后，在 `src/data/official.ts` 旁补充公告出处与日期，并在品牌页展示为更强依据。']);
 
 w('content-inventory.md', ['# 内容清单', '', `- 构建页面：${qa.pages}（可索引 ${qa.indexable}）`, `- 品牌研究页：${qa.brands}`, `- 原创文章：${qa.articles}（正文汉字 ${qa.articleHan.join('–')}，不含标点）`, `- FAQ：${qa.faq}（8 组 × 5）`, '- 辅助工具：4（品牌查询器、URL 分析器、来源检查清单、套餐比较器）', '- 关键词：200', '', '## 文章', '', ...head('文件', '汉字数', '含标点字符', '站内链接'), ...qa.perArticle.map((a) => row(a.f, a.han, a.chars, a.links))]);
 console.log('docs generated; keywords', n);
+
+// 待提交 Bing / IndexNow 的新增 URL（部署并确认可访问后提交）
+{
+  const site = 'https://jichangguanwang.blog';
+  const added = ['/airport-risk-list/', ...['runaway-warning-signs', 'verify-official-site-domain-to-brand', 'unreachable-vs-shutdown-signals', 'monthly-vs-yearly-plan-risk', 'after-airport-shutdown-steps', 'why-defunct-airports-still-in-search'].map((s) => `/articles/${s}/`)];
+  const changed = ['/', '/official-sites/', '/verification/', '/domain-history/', '/brand-research/', '/compare/', '/lab/', '/tools/', '/faq/', '/articles/', '/security/', '/disclosure/', '/about/verification-method/', '/updates/'];
+  writeFileSync('docs/new-urls-for-bing.md', ['# 待提交 URL 清单（Bing Webmaster Tools / IndexNow）', '', '**尚未提交。** 需要在部署完成并确认线上可访问后，由站长授权再提交。', '', '## 新增 URL（优先提交）', '', ...added.map((u) => `- ${site}${u}`), '', '## 内容有更新的已有 URL（可选，用于重新抓取）', '', ...changed.map((u) => `- ${site}${u}`), '', '## 方式', '', '- Bing Webmaster Tools：“URL 提交”逐条提交，或提交 sitemap：' + site + '/sitemap.xml', '- IndexNow：部署后运行 `npm run indexnow` 预览，确认后 `npm run indexnow -- --send`', '- 提交只代表接口收到，不代表收录或排名。'].join('\n') + '\n');
+}
+
+// 资料核实报告：从构建产物中的核实面板提取，与页面同源
+{
+  const strip = (s) => s.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
+  const labels = []; const matrix = [];
+  for (const b of brands) {
+    const html = readFileSync(`dist/official-sites/${b.slug}/index.html`, 'utf8');
+    const sec = html.match(/<section class="vpanel"[\s\S]*?<\/section>/)[0];
+    const rows = [...sec.matchAll(/<tr><th scope="row">([^<]+)<\/th><td class="n">([\s\S]*?)<\/td><td>([\s\S]*?)<\/td><\/tr>/g)].map((r) => ({ label: r[1], cls: (r[2].match(/vb-(\w+)/) || [])[1], text: strip(r[2]), basis: strip(r[3]) }));
+    if (!labels.length) labels.push(...rows.map((r) => r.label));
+    matrix.push({ b, rows });
+  }
+  const sym = (c) => (c === 'pending' ? '待核实' : c === 'stale' ? '待更新' : '已核实');
+  const tally = labels.map((l, i) => { const c = { 已核实: 0, 待更新: 0, 待核实: 0 }; matrix.forEach((x) => { c[sym(x.rows[i].cls)]++; }); return [l, c]; });
+  const lines = ['# 资料核实报告（2026-12-07）', '', '核实状态由证据计算或逐项判断得出，与网站页面同源（src/data/verification.ts）。核实日期是实际核对日期。依据类型：站长确认、官网页面读取比对（data/access-checks/official-content-2026-12-07.json）、站长提供/实测的测速记录、站长资料算术复核。本站没有对订阅导入、优惠码结算效果、支付流程、客服账号做过实测。', '', '## 一、各项目汇总（20 个品牌）', '', ...head('核实项目', '已核实', '待更新', '待核实'), ...tally.map(([l, c]) => row(l, c['已核实'], c['待更新'], c['待核实'])), '', '## 二、品牌 × 项目矩阵', '', '✔ 已核实 ｜ ◐ 待更新（部分不符、已过期或只对上一部分）｜ · 待核实（暂无独立依据）', '', ...head('品牌', ...labels), ...matrix.map((x) => row(x.b.nameZh, ...x.rows.map((r) => ({ 已核实: '✔', 待更新: '◐', 待核实: '·' })[sym(r.cls)]))), '', '## 三、逐项依据与待补充', ''];
+  for (const x of matrix) { lines.push(`### ${x.b.nameZh}`, '', ...head('项目', '状态', '依据'), ...x.rows.map((r) => row(r.label, r.text, r.basis)), ''); }
+  lines.push('## 四、需要站长补充才能升级状态的资料', '', '1. **价格**：官网页面读不到价格文本的品牌（如微风网络、隐形人、梯子云、Firefly、唯兔云、灵猫、Sogo云），请提供结算页或套餐页截图；折扣算术与资料不符的（飞猫云宇宙版年付 ¥1360 按 8 折应约 ¥1440；唯兔云专业版年付 ¥547.9、节假日限时年付 ¥149.9），请确认正确价格。', '2. **运营依据**：只有较早品牌方测试的品牌（大佬云、无忧、Firefly、唯兔云、灵猫、跨界、闪跃、U1S1、微风）需要 45 天内的站长测速记录；全球云、Sogo云、星岛梦、光速云没有任何测试记录。', '3. **订阅兼容性与优惠码结算效果**：本站未实测，需要站长提供导入测试或结算页截图。', '4. **支付与客服**：资料与官网页面不一致的品牌（无忧、星岛梦、大佬云的支付；灵动云、闪跃、全球云、光速云的客服渠道），请确认当前口径。', '5. **公告依据**：当前官网“已核实”的依据只有站长确认，若有品牌公告页或社群公告链接，请提供以便升级依据类型。', '', '## 五、本次资料更新记录', '', '- 2026-12-07：新增 14 项核实数据源；读取 20 个官网页面做价格、流量、协议、客户端、支付、客服、优惠码比对；官网状态更名为“官网已核实”；新增“跑路机场名单”专题与 6 篇文章。', '- 2026-12-07：大佬云“永久官网”经站长确认为 dalaoyungw.com。', '- 2026-12-05：首次发布。');
+  writeFileSync('docs/data-verification-report.md', lines.join('\n') + '\n');
+}

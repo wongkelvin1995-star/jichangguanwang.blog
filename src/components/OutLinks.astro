@@ -6,7 +6,7 @@ const verified = b.status === 'verified';
 <div data-pagefind-ignore>
   {b.officialUrl && (
     <div class="outlink">
-      <div class="type">{verified ? '品牌官方网站（站长已确认，来源已核实）' : '品牌资料提供的官网（本站未独立核实身份）'}</div>
+      <div class="type">{verified ? '品牌官方网站（站长已确认，官网已核实）' : '品牌资料提供的官网（本站未独立核实身份）'}</div>
       <p class="target">实际目标域名：<code>{b.officialHost}</code> · 链接性质：品牌官网，不附本站推广参数<br />{b.record.checked} 访问检查：{b.record.officialAccess}</p>
       <a class="btn ghost" href={b.officialUrl} rel="noopener noreferrer" target="_blank">打开官网 {b.officialHost}</a>
     </div>

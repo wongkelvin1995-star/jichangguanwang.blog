@@ -1,14 +1,14 @@
 {
- "pages": 74,
- "indexable": 72,
+ "pages": 81,
+ "indexable": 79,
  "brands": 20,
- "articles": 24,
+ "articles": 30,
  "faq": 40,
  "articleHan": [
   1078,
-  1431
+  1701
  ],
- "internalLinks": 3043,
+ "internalLinks": 3572,
  "sponsoredLinks": 20,
  "externalHosts": 44,
  "siteUrl": "https://jichangguanwang.blog",
@@ -19,6 +19,12 @@
    "f": "2026-research-report.md",
    "han": 1431,
    "chars": 1553,
+   "links": 8
+  },
+  {
+   "f": "after-airport-shutdown-steps.md",
+   "han": 1701,
+   "chars": 1860,
    "links": 8
   },
   {
@@ -76,6 +82,12 @@
    "links": 3
   },
   {
+   "f": "monthly-vs-yearly-plan-risk.md",
+   "han": 1666,
+   "chars": 1841,
+   "links": 6
+  },
+  {
    "f": "official-site-vs-nav-site.md",
    "han": 1110,
    "chars": 1203,
@@ -112,6 +124,12 @@
    "links": 4
   },
   {
+   "f": "runaway-warning-signs.md",
+   "han": 1627,
+   "chars": 1798,
+   "links": 10
+  },
+  {
    "f": "search-ranking-not-official.md",
    "han": 1169,
    "chars": 1268,
@@ -130,10 +148,22 @@
    "links": 3
   },
   {
+   "f": "unreachable-vs-shutdown-signals.md",
+   "han": 1438,
+   "chars": 1575,
+   "links": 7
+  },
+  {
    "f": "verify-new-address.md",
    "han": 1260,
    "chars": 1376,
    "links": 4
+  },
+  {
+   "f": "verify-official-site-domain-to-brand.md",
+   "han": 1489,
+   "chars": 1616,
+   "links": 9
   },
   {
    "f": "verify-support-channel.md",
@@ -152,6 +182,12 @@
    "han": 1286,
    "chars": 1397,
    "links": 4
+  },
+  {
+   "f": "why-defunct-airports-still-in-search.md",
+   "han": 1521,
+   "chars": 1645,
+   "links": 9
   },
   {
    "f": "why-domains-change.md",

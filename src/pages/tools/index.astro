@@ -8,5 +8,6 @@ const tools = [
 ];
 ---
 <Base title="机场官网实用辅助工具：查询、分析与核对｜机场官网" description="四个机场官网辅助工具：品牌查询器、URL 结构分析器、来源检查清单与套餐资料比较器。全部在浏览器本地运行，只提供风险提示，不要求任何账户信息。" h1="官网辅助工具" kicker="实用工具" dek="工具帮你整理信息和发现疑点，最后的判断仍需来源依据。任何工具都不需要密码、验证码、订阅地址或支付信息。" crumbs={[['核实工具']]}>
-  <div class="wrap"><section class="section"><div class="cols">{tools.map(([href, name, desc, when]) => (<div class="entry"><h3><a href={href}>{name}</a></h3><p>{desc}</p><p class="meta">适用场景：{when}</p></div>))}</div></section></div>
+  <div class="wrap"><section class="section"><div class="cols">{tools.map(([href, name, desc, when]) => (<div class="entry"><h3><a href={href}>{name}</a></h3><p>{desc}</p><p class="meta">适用场景：{when}</p></div>))}</div></section>
+    <section class="section prose"><p>工具只能帮你整理信息。想<a href="/airport-risk-list/">查询机场历史运营记录</a>、了解官网失效与域名变更的区别，可以前往风险专题。</p></section></div>
 </Base>

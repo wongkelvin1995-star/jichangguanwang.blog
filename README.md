@@ -38,7 +38,9 @@ npm run preview
 | `src/data/speedtests.ts` | 测速档案 |
 | `src/data/domains.ts` | 域名变更与服务政策记录 |
 | `src/data/faq.ts` | 40 条 FAQ |
-| `src/content/articles/` | 24 篇文章 |
+| `src/data/verification.ts` | 14 项核实数据源（所有页面共用） |
+| `src/data/airport-risk-records.ts` | 跑路机场名单资料库入口（数据在 `data/risk-records/records.json`） |
+| `src/content/articles/` | 30 篇文章 |
 | `src/site.config.mjs` | 站点名称、域名、联系邮箱、IndexNow 密钥 |
 | `docs/` | 交付文档 |
 
@@ -55,4 +57,4 @@ npm run preview
 
 ## 最终统计（2026-12-05）
 
-读取现行 MD 23 个（品牌 20 + 通用 3）｜品牌页 20｜来源已核实 20（依据为站长 2026-12-07 确认，官网地址见 `src/data/official.ts`）｜品牌资料提供 0｜待核实 0｜测速档案见 `docs/speedtest-data-inventory.md`（21 条）｜文章 24｜FAQ 40｜工具 4｜关键词 200｜构建页面 74。
+读取现行 MD 23 个（品牌 20 + 通用 3）｜品牌页 20｜核实项目 14 项 × 20 品牌（见 `docs/data-verification-report.md`）｜风险名单资料库为空，等待站长提供经核实的名单（`docs/risk-records-import.md`）｜官网已核实 20（依据为站长 2026-12-07 确认，官网地址见 `src/data/official.ts`）｜品牌资料提供 0｜待核实 0｜测速档案见 `docs/speedtest-data-inventory.md`（21 条）｜文章 30｜FAQ 40（风险专题另有 12 条）｜工具 4｜关键词 240｜构建页面 81。

@@ -2,8 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 const articles = (await getCollection('articles')).sort((a, b) => a.data.order - b.data.order);
-const topics = ['官网认知', '真假官网', '地址与访问', '注册购买安全', '品牌与年度研究'];
+const topics = ['官网认知', '真假官网', '地址与访问', '注册购买安全', '品牌与年度研究', '风险与购买安全'];
 ---
-<Base title="机场官网原创研究文章目录｜机场官网" description={`${articles.length} 篇机场官网原创研究文章，分为官网认知、真假官网、地址与访问、注册购买安全、品牌与年度研究五个专题。`} h1="官网研究文章" kicker="研究文章" dek="从读者遇到的实际问题出发，按专题阅读。" crumbs={[['研究文章']]}>
+<Base title="机场官网原创研究文章目录｜机场官网" description={`${articles.length} 篇机场官网原创研究文章，分为官网认知、真假官网、地址与访问、注册购买安全、品牌与年度研究、风险与购买安全六个专题。`} h1="官网研究文章" kicker="研究文章" dek="从读者遇到的实际问题出发，按专题阅读。" crumbs={[['研究文章']]}>
   <div class="wrap">{topics.map((t) => (<section class="section split"><header><h2>{t}</h2></header><ul class="list-rows">{articles.filter((a) => a.data.topic === t).map((a) => (<li><a href={`/articles/${a.id}/`}><strong>{a.data.h1}</strong></a><p>{a.data.description}</p></li>))}</ul></section>))}</div>
 </Base>

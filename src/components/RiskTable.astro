@@ -1,0 +1,42 @@
+---
+// 风险档案表：桌面端为报刊式表格，移动端为纵向档案卡片。历史官网只用纯文本展示，不提供任何购买或注册链接。
+import Badge from './Badge.astro';
+import { STATUS_META, hasDetailPage, type RiskRecord } from '../data/airport-risk-records';
+const { records, empty } = Astro.props as { records: RiskRecord[]; empty: string };
+const tone = (r: RiskRecord) => `rs rs-${STATUS_META[r.operationalStatus].tone}`;
+const vk = (s: string) => (s === 'verified' ? ['ok', '已核实'] : s === 'partial' ? ['stale', '待更新'] : ['pending', '待核实']) as ['ok' | 'stale' | 'pending', string];
+---
+{records.length === 0 ? <p class="empty">{empty}</p> : (
+  <>
+    <div class="table-wrap wide table-risk" tabindex="0" role="region" aria-label="机场运营风险档案表">
+      <table>
+        <thead><tr><th>机场名称</th><th>历史官网</th><th>运营状态</th><th>事件日期</th><th>风险说明</th><th>核实状态</th><th>最后更新</th><th>查看档案</th></tr></thead>
+        <tbody>
+          {records.map((r) => (
+            <tr>
+              <th scope="row">{r.brandName}{r.englishName && <div class="meta">{r.englishName}</div>}</th>
+              <td>{r.previousDomains.length ? r.previousDomains.map((d) => <div><code>{d}</code></div>) : '—'}</td>
+              <td><span class={tone(r)}>{STATUS_META[r.operationalStatus].label}</span></td>
+              <td class="n">{r.firstReportedAt}</td>
+              <td>{r.summary}</td>
+              <td><Badge kind={vk(r.verificationStatus)[0]} label={vk(r.verificationStatus)[1]} /></td>
+              <td class="n">{r.lastVerifiedAt}</td>
+              <td>{hasDetailPage(r) ? <a href={`/airport-risk-list/${r.slug}/`}>查看档案</a> : '—'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <div class="cardlist">
+      {records.map((r) => (
+        <article class="rcard">
+          <h3 style="margin-top:0">{r.brandName}</h3>
+          <p><span class={tone(r)}>{STATUS_META[r.operationalStatus].label}</span> <Badge kind={vk(r.verificationStatus)[0]} label={vk(r.verificationStatus)[1]} /></p>
+          <p class="meta">历史官网：{r.previousDomains.length ? r.previousDomains.join('、') : '—'}<br />事件日期：{r.firstReportedAt} · 最后更新：{r.lastVerifiedAt}</p>
+          <p>{r.summary}</p>
+          {hasDetailPage(r) && <p><a href={`/airport-risk-list/${r.slug}/`}>查看档案</a></p>}
+        </article>
+      ))}
+    </div>
+  </>
+)}

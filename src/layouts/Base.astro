@@ -5,9 +5,9 @@ import { SITE } from '../site.config.mjs';
 interface Props {
   title: string; description: string; h1?: string; kicker?: string; dek?: string;
   crumbs?: [string, string?][]; schema?: object[]; noindex?: boolean; type?: 'website' | 'article';
-  modified?: string; plain?: boolean;
+  modified?: string; plain?: boolean; topic?: boolean;
 }
-const { title, description, h1, kicker, dek, crumbs = [], schema = [], noindex = false, type = 'website', modified = SITE.dateModified, plain = false } = Astro.props;
+const { title, description, h1, kicker, dek, crumbs = [], schema = [], noindex = false, type = 'website', modified = SITE.dateModified, plain = false, topic = false } = Astro.props;
 const path = Astro.url.pathname;
 const abs = (p: string) => (SITE.url ? SITE.url + p : '');
 const canonical = abs(path);
@@ -22,7 +22,7 @@ if (crumbs.length && SITE.url) {
 const ld = graph.length ? JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c') : '';
 
 const nav = [
-  ['/official-sites/', '官网目录'], ['/verification/', '真假辨别'], ['/domain-history/', '地址变更'], ['/brand-research/', '品牌研究'],
+  ['/official-sites/', '官网目录'], ['/verification/', '真假辨别'], ['/airport-risk-list/', '跑路机场名单'], ['/domain-history/', '地址变更'], ['/brand-research/', '品牌研究'],
   ['/compare/', '套餐比较'], ['/lab/', '测速档案'], ['/tools/', '核实工具'], ['/articles/', '研究文章'], ['/faq/', '常见问题'], ['/about/', '关于本站']
 ];
 ---
@@ -51,7 +51,7 @@ const nav = [
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {ld && <script type="application/ld+json" is:inline set:html={ld} />}
   </head>
-  <body>
+  <body class={topic ? 'topic' : undefined}>
     <a class="skip" href="#main">跳到正文</a>
     <header class="masthead">
       <div class="wrap mast-top"><span>独立研究与资料整理博客 · 不代表任何收录品牌</span><span>资料更新 {SITE.dateModified}</span></div>
@@ -84,7 +84,7 @@ const nav = [
     <footer class="foot">
       <div class="wrap">
         <div class="cols3">
-          <div><h2>读者路径</h2><ul><li><a href="/verification/">机场官网真假辨别</a></li><li><a href="/website-unreachable/">官网打不开怎么办</a></li><li><a href="/security/">账户与支付安全</a></li><li><a href="/registration-guide/">注册购买指南</a></li><li><a href="/backup-domains/">备用域名资料</a></li></ul></div>
+          <div><h2>读者路径</h2><ul><li><a href="/verification/">机场官网真假辨别</a></li><li><a href="/airport-risk-list/">跑路机场名单</a></li><li><a href="/website-unreachable/">官网打不开怎么办</a></li><li><a href="/security/">账户与支付安全</a></li><li><a href="/registration-guide/">注册购买指南</a></li><li><a href="/backup-domains/">备用域名资料</a></li></ul></div>
           <div><h2>研究标准</h2><ul><li><a href="/about/inclusion-standard/">官网资料收录标准</a></li><li><a href="/about/verification-method/">品牌身份核实方法</a></li><li><a href="/about/domain-history-policy/">域名变更记录原则</a></li><li><a href="/about/speedtest-policy/">测速资料说明</a></li><li><a href="/about/recommendation/">推荐排序标准</a></li></ul></div>
           <div><h2>本站</h2><ul><li><a href="/about/">关于机场官网博客</a></li><li><a href="/disclosure/">商业推广披露</a></li><li><a href="/privacy/">隐私政策</a></li><li><a href="/contact/">联系纠错</a></li><li><a href="/updates/">年度更新记录</a></li><li><a href="/about/annual-update/">年度更新说明</a></li></ul></div>
         </div>

@@ -6,7 +6,8 @@ const schema = SITE.url ? [{ '@type': 'FAQPage', mainEntity: faqGroups.flatMap((
 ---
 <Base title={`机场官网常见问题：${faqCount} 条读者问答｜机场官网`} description={`机场官网读者常见问题 ${faqCount} 条，覆盖基础知识、真假辨别、域名与备用地址、访问登录、支付安全、推广链接、测速资料和本站研究标准八个专题。`} h1="读者常见问题" kicker="FAQ" dek="八个专题，每组五问。" crumbs={[['常见问题']]} schema={schema}>
   <div class="wrap">
-    <p style="padding-top:16px">{faqGroups.map((g, i) => (<>{i > 0 && ' ｜ '}<a href={`#${g.id}`}>{g.title}</a></>))}</p>
+    <p class="meta" style="padding-top:16px">购买前的风险问题（跑路、官网失效、年付风险等）另见<a href="/airport-risk-list/#m17">机场购买安全指南与风险 FAQ</a>。</p>
+    <p style="padding-top:4px">{faqGroups.map((g, i) => (<>{i > 0 && ' ｜ '}<a href={`#${g.id}`}>{g.title}</a></>))}</p>
     {faqGroups.map((g, i) => (
       <section class="section split" id={g.id}>
         <header><span class="num">{String(i + 1).padStart(2, '0')}</span><h2>{g.title}</h2></header>

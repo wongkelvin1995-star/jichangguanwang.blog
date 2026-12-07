@@ -1,4 +1,4 @@
-export type CompareBrand = { slug: string; name: string; minMonthly: number | null; minYearly: number | null; plans: string[]; packs: string[]; protocols: string; support: string; sub: string; refund: string; payment: string; device: string; tests: string };
+export type CompareBrand = { slug: string; name: string; minMonthly: number | null; minYearly: number | null; plans: string[]; packs: string[]; protocols: string; support: string; sub: string; refund: string; payment: string; device: string; tests: string; verify: string };
 
 export function compareRows(data: CompareBrand[], slugs: string[]) {
   const chosen = slugs.map((s) => data.find((d) => d.slug === s)).filter((d): d is CompareBrand => !!d).slice(0, 4);
@@ -16,6 +16,7 @@ export function compareRows(data: CompareBrand[], slugs: string[]) {
       row('设备限制', (d) => d.device),
       row('退款说明', (d) => d.refund),
       row('支付方式', (d) => d.payment),
+      row('资料核实', (d) => d.verify),
       row('本站测速记录', (d) => d.tests)
     ]
   };

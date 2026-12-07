@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { counts } from '../lib/brands';
+import { VERIFICATION_NOTICE, VERIFICATION_NOTICE_2 } from '../data/verification';
 ---
 <Base title="机场官网真假辨别：来源、域名与付款核对方法｜机场官网" description="机场官网真假辨别指南：按来源链条、实际域名、跳转终点、客服与付款行为逐步核对，说明哪些现象不能单独作为证据，以及发现疑点后该怎么做。" h1="机场官网真假辨别指南" kicker="真假辨别" dek="辨别的目标不是给网站贴一个“真”或“假”的标签，而是判断：依据够不够让你在这里输入密码和付款。" crumbs={[['真假辨别']]}>
   <div class="wrap"><div class="section prose">
@@ -25,8 +26,11 @@ import { counts } from '../lib/brands';
     </tbody></table></div>
 
     <h2>本站如何使用“风险”一词</h2>
-    <p>只有在取得充分可信的证据时，本站才会公开标记某个网站存在仿冒或钓鱼风险。当前资料中没有任何地址达到这一标准，本站也没有对任何地址作此认定。当前状态分布：来源已核实 {counts.verified} 个，品牌资料提供 {counts.provided} 个，官网待核实 {counts.pending} 个。</p>
+    <p>只有在取得充分可信的证据时，本站才会公开标记某个网站存在仿冒或钓鱼风险。当前资料中没有任何地址达到这一标准，本站也没有对任何地址作此认定。当前状态分布：官网已核实 {counts.verified} 个，品牌资料提供 {counts.provided} 个，官网待核实 {counts.pending} 个。</p>
 
+    <h2>资料核实状态的含义</h2>
+    <p class="note">{VERIFICATION_NOTICE}{' '}{VERIFICATION_NOTICE_2}</p>
+    <p>官网能打开，并不代表品牌正在正常运营。想了解运营风险的整理方式，可以查看<a href="/airport-risk-list/">跑路机场名单</a>专题和<a href="/articles/runaway-warning-signs/">购买前的风险信号</a>。</p>
     <h2>有疑点时</h2>
     <ol><li>停止输入和付款，保存页面地址与截图（遮挡个人信息）。</li><li>换到你确认过的渠道询问客服。</li><li>如果已经提交了密码或支付信息，按<a href="/articles/after-visiting-suspicious-site/">账户保护步骤</a>处理。</li><li>把可核对的线索通过<a href="/contact/">联系纠错</a>告诉本站。</li></ol>
 

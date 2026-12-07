@@ -1,6 +1,7 @@
 ---
 import type { SpeedTest } from '../data/speedtests';
 import sizes from '../data/image-sizes.json';
+import Badge from './Badge.astro';
 const { test: t, showBrand = true } = Astro.props as { test: SpeedTest; showBrand?: boolean };
 const dim = t.image ? (sizes as Record<string, number[]>)[t.image.src.replace(/^\/lab\/|\.webp$/g, '')] : undefined;
 const facts: [string, string][] = [
@@ -10,6 +11,7 @@ const facts: [string, string][] = [
 ---
 <article class="test" id={t.id}>
   <h3>{showBrand ? `${t.brand} · ` : ''}{t.type}（{t.date}）</h3>
+  <p>{t.sourceType === '品牌方提供' ? <Badge kind="stale" label="品牌方提供 · 已记录" title="品牌方提供的测试，较早且本站未复测" /> : <Badge kind="speed" label="站长实测 · 已记录" title="站长提供或实测的记录；多为整理图，本站未独立复测" />}</p>
   <dl class="facts">{facts.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}</dl>
   {t.rows && t.rows.length > 0 && (
     <div class="table-wrap" tabindex="0" role="region" aria-label={`${t.brand}分项数据`}><table><thead><tr>{t.head!.map((h) => <th>{h}</th>)}</tr></thead><tbody>{t.rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody></table></div>

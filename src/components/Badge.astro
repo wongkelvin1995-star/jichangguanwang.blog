@@ -1,0 +1,15 @@
+---
+// 统一状态标签。kind 决定颜色与图标：ok 已核实 / official 官网已核实 / live 正常运营 / price 价格已核实 / speed 实测已记录 / stale 待更新 / pending 待核实
+interface Props { kind: 'ok' | 'official' | 'live' | 'price' | 'speed' | 'stale' | 'pending'; label: string; title?: string }
+const { kind, label, title } = Astro.props;
+---
+<span class={`vb vb-${kind}`} title={title}>
+  {kind === 'ok' && <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor" /><path d="M4.8 8.3l2.2 2.2 4.2-4.6" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>}
+  {kind === 'official' && <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l5.6 2v4.3c0 3.3-2.3 5.7-5.6 7.3-3.3-1.6-5.6-4-5.6-7.3V3.2z" fill="currentColor" /><path d="M5.3 8l1.9 1.9 3.5-3.9" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>}
+  {kind === 'live' && <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.4" fill="currentColor" /><circle cx="8" cy="8" r="6.4" fill="none" stroke="currentColor" stroke-opacity=".35" /></svg>}
+  {kind === 'price' && <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.8 8.6l3.4 3.4 7-7.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>}
+  {kind === 'speed' && <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 11.5a6 6 0 1112 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /><path d="M8 11l3-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /><circle cx="8" cy="11" r="1.2" fill="currentColor" /></svg>}
+  {kind === 'stale' && <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M8 4.6V8l2.2 1.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>}
+  {kind === 'pending' && <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.4 2" /></svg>}
+  <span>{label}</span>
+</span>

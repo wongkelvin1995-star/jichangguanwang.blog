@@ -19,6 +19,8 @@ sources:
 related: ["read-brand-from-official-info", "referral-link-vs-official", "why-domains-change"]
 updateHistory:
   - date: "2026-12-07"
+    note: "统一核实状态名称为“官网已核实”"
+  - date: "2026-12-07"
     note: "站长确认品牌官网地址，更新核实状态与相关表述"
   - date: "2026-12-05"
     note: "首次发布"
@@ -36,7 +38,7 @@ updateHistory:
 
 | 地址状态 | 品牌数 |
 | --- | --- |
-| 来源已核实（站长确认官网地址） | 20 |
+| 官网已核实（站长确认官网地址） | 20 |
 | 品牌资料提供 | 0 |
 | 官网待核实 | 0 |
 

@@ -5,6 +5,8 @@ import { brands, counts, STATUS, yuan, subLabel } from '../lib/brands';
 import { domainChanges } from '../data/domains';
 import { speedTests } from '../data/speedtests';
 import { faqGroups, faqCount } from '../data/faq';
+import VerifyBadges from '../components/VerifyBadges.astro';
+import { VERIFICATION_NOTICE } from '../data/verification';
 import { SITE } from '../site.config.mjs';
 
 const articles = (await getCollection('articles')).sort((a, b) => a.data.order - b.data.order);
@@ -36,7 +38,7 @@ const latestTests = speedTests.filter((t) => t.type !== '连通性检测').slice
           <li>准备付款：<a href="/registration-guide/">注册购买指南</a></li>
           <li>已经输错地方：<a href="/articles/after-visiting-suspicious-site/">账户补救步骤</a></li>
         </ul>
-        <p class="meta">本期状态：来源已核实 {counts.verified} ｜ 品牌资料提供 {counts.provided} ｜ 官网待核实 {counts.pending}</p>
+        <p class="meta">本期状态：官网已核实 {counts.verified} ｜ 品牌资料提供 {counts.provided} ｜ 官网待核实 {counts.pending}</p>
       </aside>
     </div>
 
@@ -81,10 +83,11 @@ const latestTests = speedTests.filter((t) => t.type !== '连通性检测').slice
     <section class="section">
       <span class="num">04 / 05</span>
       <h2>机场官网目录与来源核实状态</h2>
-      <p class="meta">顺序为资料推荐编号，非测评排名。完整筛选见<a href="/official-sites/">机场官网入口大全</a>。</p>
+      <p class="meta">顺序为资料推荐编号，非测评排名。完整筛选见<a href="/official-sites/">机场官网入口大全</a>；购买前可先看<a href="/airport-risk-list/">跑路机场名单</a>了解运营风险记录。</p>
+      <p class="note">{VERIFICATION_NOTICE}</p>
       <div class="table-wrap wide" tabindex="0" role="region" aria-label="机场官网目录节选">
         <table><thead><tr><th>品牌档案</th><th>核实状态</th><th>品牌官网</th><th>最低月付</th><th>订阅条件</th></tr></thead><tbody>
-          {brands.map((b) => (<tr><th scope="row"><a href={`/official-sites/${b.slug}/`}>{b.name}</a></th><td><span class={`status ${b.status}`}>{STATUS[b.status].label}</span></td><td>{b.officialHost ? <code>{b.officialHost}</code> : '未提供'}</td><td class="n">{yuan(b.minMonthly)}</td><td>{subLabel(b)}</td></tr>))}
+          {brands.map((b) => (<tr><th scope="row"><a href={`/official-sites/${b.slug}/`}>{b.name}</a></th><td><VerifyBadges slug={b.slug} count={false} /></td><td>{b.officialHost ? <code>{b.officialHost}</code> : '未提供'}</td><td class="n">{yuan(b.minMonthly)}</td><td>{subLabel(b)}</td></tr>))}
         </tbody></table>
       </div>
     </section>

@@ -1,0 +1,1428 @@
+{
+ "checkedAt": "2026-12-07T03:51:26.516Z",
+ "note": "仅记录匹配结果，不保存页面原文。SPA 页面无文本时全部为未匹配，不代表信息不存在。",
+ "brands": {
+  "lingdongyun": {
+   "host": "lingdongyun.site",
+   "pages": 2,
+   "textLength": 7137,
+   "trafficHits": [
+    {
+     "plan": "拂风",
+     "trafficGB": 100,
+     "found": true
+    },
+    {
+     "plan": "驭浪",
+     "trafficGB": 300,
+     "found": true
+    },
+    {
+     "plan": "破晓",
+     "trafficGB": 700,
+     "found": true
+    },
+    {
+     "plan": "凌霄",
+     "trafficGB": 1500,
+     "found": true
+    }
+   ],
+   "priceHits": [
+    {
+     "plan": "拂风",
+     "price": 20,
+     "found": true
+    },
+    {
+     "plan": "驭浪",
+     "price": 50,
+     "found": true
+    },
+    {
+     "plan": "破晓",
+     "price": 100,
+     "found": true
+    },
+    {
+     "plan": "凌霄",
+     "price": 180,
+     "found": true
+    }
+   ],
+   "otherPriceHits": 8,
+   "otherPriceTotal": 8,
+   "protocols": [
+    "Shadowsocks"
+   ],
+   "support": {
+    "telegram": false,
+    "crisp": false,
+    "ticket": true,
+    "onlineService": true
+   },
+   "payment": {
+    "alipay": false,
+    "wechat": false,
+    "usdt": false
+   },
+   "couponCodeShown": false,
+   "clients": [
+    "Windows",
+    "macOS",
+    "Android"
+   ],
+   "clash": true
+  },
+  "twilight": {
+   "host": "muguang.lol",
+   "pages": 5,
+   "textLength": 16090,
+   "trafficHits": [
+    {
+     "plan": "基础版",
+     "trafficGB": 120,
+     "found": true
+    },
+    {
+     "plan": "标准版",
+     "trafficGB": 300,
+     "found": true
+    },
+    {
+     "plan": "旗舰版",
+     "trafficGB": 700,
+     "found": true
+    },
+    {
+     "plan": "至尊版",
+     "trafficGB": 1500,
+     "found": true
+    }
+   ],
+   "priceHits": [
+    {
+     "plan": "基础版",
+     "price": 20,
+     "found": true
+    },
+    {
+     "plan": "标准版",
+     "price": 40,
+     "found": true
+    },
+    {
+     "plan": "旗舰版",
+     "price": 100,
+     "found": true
+    },
+    {
+     "plan": "至尊版",
+     "price": 180,
+     "found": true
+    }
+   ],
+   "otherPriceHits": 0,
+   "otherPriceTotal": 8,
+   "protocols": [
+    "Shadowsocks",
+    "VLESS",
+    "Trojan",
+    "Hysteria"
+   ],
+   "support": {
+    "telegram": false,
+    "crisp": false,
+    "ticket": true,
+    "onlineService": false
+   },
+   "payment": {
+    "alipay": false,
+    "wechat": false,
+    "usdt": false
+   },
+   "couponCodeShown": false,
+   "clients": [
+    "Windows",
+    "macOS",
+    "Android",
+    "iOS",
+    "Linux"
+   ],
+   "clash": true
+  },
+  "breezenet": {
+   "host": "breezenetwork.org",
+   "pages": 3,
+   "textLength": 7795,
+   "trafficHits": [
+    {
+     "plan": "乘风（Riding）",
+     "trafficGB": 200,
+     "found": true
+    },
+    {
+     "plan": "破风（Breaking）",
+     "trafficGB": 500,
+     "found": true
+    },
+    {
+     "plan": "御风（Mastery）",
+     "trafficGB": 1200,
+     "found": true
+    }
+   ],
+   "priceHits": [
+    {
+     "plan": "乘风（Riding）",
+     "price": 25,
+     "found": false
+    },
+    {
+     "plan": "破风（Breaking）",
+     "price": 55,
+     "found": false
+    },
+    {
+     "plan": "御风（Mastery）",
+     "price": 125,
+     "found": false
+    }
+   ],
+   "otherPriceHits": 0,
+   "otherPriceTotal": 7,
+   "protocols": [],
+   "support": {
+    "telegram": false,
+    "crisp": false,
+    "ticket": false,
+    "onlineService": true
+   },
+   "payment": {
+    "alipay": false,
+    "wechat": false,
+    "usdt": false
+   },
+   "couponCodeShown": false,
+   "clients": [
+    "Windows",
+    "macOS",
+    "Android",
+    "iOS"
+   ],
+   "clash": true
+  },
+  "flycat": {
+   "host": "flycat.lat",
+   "pages": 5,
+   "textLength": 15569,
+   "trafficHits": [
+    {
+     "plan": "星耀版",
+     "trafficGB": 150,
+     "found": true
+    },
+    {
+     "plan": "星环版",
+     "trafficGB": 300,
+     "found": true
+    },
+    {
+     "plan": "银河版",
+     "trafficGB": 600,
+     "found": true
+    },
+    {
+     "plan": "宇宙版",
+     "trafficGB": 1000,
+     "found": true
+    }
+   ],
+   "priceHits": [
+    {
+     "plan": "星耀版",
+     "price": 25,
+     "found": true
+    },
+    {
+     "plan": "星环版",
+     "price": 45,
+     "found": true
+    },
+    {
+     "plan": "银河版",
+     "price": 85,
+     "found": true
+    },
+    {
+     "plan": "宇宙版",
+     "price": 150,
+     "found": true
+    }
+   ],
+   "otherPriceHits": 2,
+   "otherPriceTotal": 6,
+   "protocols": [],
+   "support": {
+    "telegram": false,
+    "crisp": false,
+    "ticket": true,
+    "onlineService": true
+   },
+   "payment": {
+    "alipay": false,
+    "wechat": false,
+    "usdt": false
+   },
+   "couponCodeShown": true,
+   "clients": [
+    "Windows",
+    "macOS",
+    "Android",
+    "iOS"
+   ],
+   "clash": true
+  },
+  "dalaoyun": {
+   "host": "dalaoyungw.com",
+   "pages": 3,
+   "textLength": 20923,
+   "trafficHits": [
+    {
+     "plan": "初云·福利版",
+     "trafficGB": 120,
+     "found": false
+    },
+    {
+     "plan": "初云·进阶版",
+     "trafficGB": 150,
+     "found": true
+    },
+    {
+     "plan": "凌云·基础版",
+     "trafficGB": 300,
+     "found": true
+    },
+    {
+     "plan": "御云·高级版",
+     "trafficGB": 600,
+     "found": true
+    }
+   ],
+   "priceHits": [
+    {
+     "plan": "初云·福利版",
+     "price": 19.99,
+     "found": true
+    },
+    {
+     "plan": "初云·进阶版",
+     "price": 25,
+     "found": true
+    },
+    {
+     "plan": "凌云·基础版",
+     "price": 43,
+     "found": false
+    },
+    {
+     "plan": "御云·高级版",
+     "price": 73,
+     "found": false
+    }
+   ],
+   "otherPriceHits": 1,
+   "otherPriceTotal": 5,
+   "protocols": [
+    "VLESS",
+    "Trojan",
+    "Reality"
+   ],
+   "support": {
+    "telegram": false,
+    "crisp": false,
+    "ticket": true,
+    "onlineService": true
+   },
+   "payment": {
+    "alipay": false,
+    "wechat": false,
+    "usdt": true
+   },
+   "couponCodeShown": false,
+   "clients": [
+    "Windows",
+    "macOS",
+    "Android",
+    "iOS"
+   ],
+   "clash": true
+  },
+  "invisible": {
+   "host": "yinxingren.blog",
+   "pages": 5,
+   "textLength": 16196,
+   "trafficHits": [
+    {
+     "plan": "白银纪元",
+     "trafficGB": 144,
+     "found": true
+    },
+    {
+     "plan": "黄金序列",
+     "trafficGB": 360,
+     "found": true
+    },
+    {
+     "plan": "铂金至臻",
+     "trafficGB": 750,
+     "found": true
+    },
+    {
+     "plan": "钻石穹顶",
+     "trafficGB": 1600,
+     "found": false
+    }
+   ],
+   "priceHits": [
+    {
+     "plan": "白银纪元",
+     "price": 24,
+     "found": false
+    },
+    {
+     "plan": "黄金序列",
+     "price": 48,
+     "found": false
+    },
+    {
+     "plan": "铂金至臻",
+     "price": 105,
+     "found": false
+    },
+    {
+     "plan": "钻石穹顶",
+     "price": 185,
+     "found": false
+    }
+   ],
+   "otherPriceHits": 0,
+   "otherPriceTotal": 8,
+   "protocols": [],
+   "support": {
+    "telegram": true,
+    "crisp": false,
+    "ticket": true,
+    "onlineService": true
+   },
+   "payment": {
+    "alipay": false,
+    "wechat": false,
+    "usdt": false
+   },
+   "couponCodeShown": false,
+   "clients": [
+    "Windows",
+    "macOS",
+    "Android",
+    "iOS",
+    "Linux"
+   ],
+   "clash": true
+  },
+  "laddercloud": {
+   "host": "tiziyun.homes",
+   "pages": 1,
+   "textLength": 5676,
+   "trafficHits": [
+    {
+     "plan": "初阶网络·基础视界",
+     "trafficGB": 125,
+     "found": false
+    },
+    {
+     "plan": "中阶加速·极清多线",
+     "trafficGB": 350,
+     "found": false
+    },
+    {
+     "plan": "高阶专线·全球智联",
+     "trafficGB": 750,
+     "found": false
+    },
+    {
+     "plan": "顶阶商业·全球骨干",
+     "trafficGB": 1600,
+     "found": false
+    }
+   ],
+   "priceHits": [
+    {
+     "plan": "初阶网络·基础视界",
+     "price": 25,
+     "found": false
+    },
+    {
+     "plan": "中阶加速·极清多线",
+     "price": 60,
+     "found": false
+    },
+    {
+     "plan": "高阶专线·全球智联",
+     "price": 110,
+     "found": false
+    },
+    {
+     "plan": "顶阶商业·全球骨干",
+     "price": 190,
+     "found": false
+    }
+   ],
+   "otherPriceHits": 0,
+   "otherPriceTotal": 8,
+   "protocols": [],
+   "support": {
+    "telegram": false,
+    "crisp": false,
+    "ticket": true,
+    "onlineService": true
+   },
+   "payment": {
+    "alipay": false,
+    "wechat": false,
+    "usdt": false
+   },
+   "couponCodeShown": false,
+   "clients": [
+    "Windows",
+    "macOS",
+    "Android",
+    "iOS",
+    "Linux"
+   ],
+   "clash": true
+  },
+  "flyv": {
+   "host": "flyv.site",
+   "pages": 3,
+   "textLength": 10408,
+   "trafficHits": [
+    {
+     "plan": "入门方案",
+     "trafficGB": 150,
+     "found": true
+    },
+    {
+     "plan": "进阶方案",
+     "trafficGB": 380,
+     "found": true
+    },
+    {
+     "plan": "高端方案",
+     "trafficGB": 800,
+     "found": true
+    },
+    {
+     "plan": "商业方案",
+     "trafficGB": 1800,
+     "found": true
+    }
+   ],
+   "priceHits": [
+    {
+     "plan": "入门方案",
+     "price": 25,
+     "found": true
+    },
+    {
+     "plan": "进阶方案",
+     "price": 50,
+     "found": true
+    },
+    {
+     "plan": "高端方案",
+     "price": 110,
+     "found": true
+    },
+    {
+     "plan": "商业方案",
+     "price": 190,
+     "found": true
+    }
+   ],
+   "otherPriceHits": 4,
+   "otherPriceTotal": 4,
+   "protocols": [],
+   "support": {
+    "telegram": false,
+    "crisp": false,
+    "ticket": true,
+    "onlineService": true
+   },
+   "payment": {
+    "alipay": false,
+    "wechat": false,
+    "usdt": false
+   },
+   "couponCodeShown": true,
+   "clients": [
+    "Windows",
+    "macOS",
+    "Android",
+    "iOS"
+   ],
+   "clash": true
+  },
+  "wavenet": {
+   "host": "langwang.sbs",
+   "pages": 1,
+   "textLength": 5724,
+   "trafficHits": [
+    {
+     "plan": "入门",
+     "trafficGB": 150,
+     "found": true
+    },
+    {
+     "plan": "进阶",
+     "trafficGB": 400,
+     "found": true
+    },
+    {
+     "plan": "高端",
+     "trafficGB": 800,
+     "found": true
+    },
+    {
+     "plan": "商业",
+     "trafficGB": 2000,
+     "found": true
+    }
+   ],
+   "priceHits": [
+    {
+     "plan": "入门",
+     "price": 30,
+     "found": true
+    },
+    {
+     "plan": "进阶",
+     "price": 70,
+     "found": true
+    },
+    {
+     "plan": "高端",
+     "price": 120,
+     "found": true
+    },
+    {
+     "plan": "商业",
+     "price": 200,
+     "found": true
+    }
+   ],
+   "otherPriceHits": 1,
+   "otherPriceTotal": 8,
+   "protocols": [
+    "Shadowsocks",
+    "VLESS"
+   ],
+   "support": {
+    "telegram": false,
+    "crisp": false,
+    "ticket": true,
+    "onlineService": false
+   },
+   "payment": {
+    "alipay": false,
+    "wechat": false,
+    "usdt": false
+   },
+   "couponCodeShown": true,
+   "clients": [
+    "Windows",
+    "macOS",
+    "Android",
+    "iOS"
+   ],
+   "clash": true
+  },
+  "worryfree": {
+   "host": "wuyoulink.net",
+   "pages": 4,
+   "textLength": 10577,
+   "trafficHits": [
+    {
+     "plan": "舒心链接",
+     "trafficGB": 100,
+     "found": true
+    },
+    {
+     "plan": "省心链接",
+     "trafficGB": 200,
+     "found": true
+    },
+    {
+     "plan": "随心链接",
+     "trafficGB": 500,
+     "found": true
+    },
+    {
+     "plan": "忘忧链接",
+     "trafficGB": 1000,
+     "found": true
+    }
+   ],
+   "priceHits": [
+    {
+     "plan": "舒心链接",
+     "price": 19,
+     "found": true
+    },
+    {
+     "plan": "省心链接",
+     "price": 33,
+     "found": true
+    },
+    {
+     "plan": "随心链接",
+     "price": 77,
+     "found": true
+    },
+    {
+     "plan": "忘忧链接",
+     "price": 117,
+     "found": false
+    }
+   ],
+   "otherPriceHits": 1,
+   "otherPriceTotal": 7,
+   "protocols": [],
+   "support": {
+    "telegram": false,
+    "crisp": false,
+    "ticket": false,
+    "onlineService": true
+   },
+   "payment": {
+    "alipay": true,
+    "wechat": true,
+    "usdt": false
+   },
+   "couponCodeShown": false,
+   "clients": [
+    "Windows",
+    "macOS",
+    "Android",
+    "iOS"
+   ],
+   "clash": true
+  },
+  "firefly": {
+   "host": "fireflynet.homes",
+   "pages": 1,
+   "textLength": 26,
+   "trafficHits": [
+    {
+     "plan": "Lite",
+     "trafficGB": 150,
+     "found": false
+    },
+    {
+     "plan": "Plus",
+     "trafficGB": 300,
+     "found": false
+    },
+    {
+     "plan": "Blaze",
+     "trafficGB": 600,
+     "found": false
+    },
+    {
+     "plan": "Nova",
+     "trafficGB": 1000,
+     "found": false
+    }
+   ],
+   "priceHits": [
+    {
+     "plan": "Lite",
+     "price": 25,
+     "found": false
+    },
+    {
+     "plan": "Plus",
+     "price": 45,
+     "found": false
+    },
+    {
+     "plan": "Blaze",
+     "price": 85,
+     "found": false
+    },
+    {
+     "plan": "Nova",
+     "price": 150,
+     "found": false
+    }
+   ],
+   "otherPriceHits": 0,
+   "otherPriceTotal": 6,
+   "protocols": [],
+   "support": {
+    "telegram": false,
+    "crisp": false,
+    "ticket": false,
+    "onlineService": false
+   },
+   "payment": {
+    "alipay": false,
+    "wechat": false,
+    "usdt": false
+   },
+   "couponCodeShown": true,
+   "clients": [],
+   "clash": false
+  },
+  "onlyrabbit": {
+   "host": "weitucloud.org",
+   "pages": 1,
+   "textLength": 1312,
+   "trafficHits": [
+    {
+     "plan": "普通版",
+     "trafficGB": 150,
+     "found": false
+    },
+    {
+     "plan": "进阶版",
+     "trafficGB": 200,
+     "found": true
+    },
+    {
+     "plan": "专业版",
+     "trafficGB": 500,
+     "found": true
+    },
+    {
+     "plan": "至尊版",
+     "trafficGB": 1000,
+     "found": false
+    },
+    {
+     "plan": "节假日限时",
+     "trafficGB": 100,
+     "found": true
+    }
+   ],
+   "priceHits": [
+    {
+     "plan": "普通版",
+     "price": 19.9,
+     "found": false
+    },
+    {
+     "plan": "进阶版",
+     "price": 29.9,
+     "found": false
+    },
+    {
+     "plan": "专业版",
+     "price": 59.9,
+     "found": false
+    },
+    {
+     "plan": "至尊版",
+     "price": 119.9,
+     "found": false
+    },
+    {
+     "plan": "节假日限时",
+     "price": 14.9,
+     "found": false
+    }
+   ],
+   "otherPriceHits": 0,
+   "otherPriceTotal": 10,
+   "protocols": [],
+   "support": {
+    "telegram": false,
+    "crisp": false,
+    "ticket": false,
+    "onlineService": true
+   },
+   "payment": {
+    "alipay": false,
+    "wechat": false,
+    "usdt": false
+   },
+   "couponCodeShown": false,
+   "clients": [
+    "Windows",
+    "macOS",
+    "Android",
+    "iOS"
+   ],
+   "clash": false
+  },
+  "civet": {
+   "host": "lingmaonetwork.com",
+   "pages": 4,
+   "textLength": 12150,
+   "trafficHits": [
+    {
+     "plan": "Small",
+     "trafficGB": 150,
+     "found": true
+    },
+    {
+     "plan": "Big",
+     "trafficGB": 300,
+     "found": true
+    }
+   ],
+   "priceHits": [
+    {
+     "plan": "Small",
+     "price": 25,
+     "found": false
+    },
+    {
+     "plan": "Big",
+     "price": 45,
+     "found": false
+    }
+   ],
+   "otherPriceHits": 0,
+   "otherPriceTotal": 3,
+   "protocols": [
+    "Shadowsocks",
+    "VLESS",
+    "Trojan"
+   ],
+   "support": {
+    "telegram": false,
+    "crisp": false,
+    "ticket": true,
+    "onlineService": true
+   },
+   "payment": {
+    "alipay": false,
+    "wechat": false,
+    "usdt": false
+   },
+   "couponCodeShown": true,
+   "clients": [
+    "Windows",
+    "macOS",
+    "Android",
+    "iOS",
+    "Linux"
+   ],
+   "clash": true
+  },
+  "quanqiuyun": {
+   "host": "quanqiuyun.bid",
+   "pages": 1,
+   "textLength": 2151,
+   "trafficHits": [
+    {
+     "plan": "入门方案",
+     "trafficGB": 120,
+     "found": true
+    },
+    {
+     "plan": "进阶方案",
+     "trafficGB": 300,
+     "found": true
+    },
+    {
+     "plan": "高端方案",
+     "trafficGB": 700,
+     "found": true
+    },
+    {
+     "plan": "商业方案",
+     "trafficGB": 1500,
+     "found": true
+    }
+   ],
+   "priceHits": [
+    {
+     "plan": "入门方案",
+     "price": 20,
+     "found": true
+    },
+    {
+     "plan": "进阶方案",
+     "price": 40,
+     "found": true
+    },
+    {
+     "plan": "高端方案",
+     "price": 100,
+     "found": true
+    },
+    {
+     "plan": "商业方案",
+     "price": 180,
+     "found": true
+    }
+   ],
+   "otherPriceHits": 1,
+   "otherPriceTotal": 8,
+   "protocols": [
+    "Shadowsocks",
+    "Trojan"
+   ],
+   "support": {
+    "telegram": false,
+    "crisp": false,
+    "ticket": true,
+    "onlineService": false
+   },
+   "payment": {
+    "alipay": false,
+    "wechat": false,
+    "usdt": false
+   },
+   "couponCodeShown": true,
+   "clients": [
+    "Windows",
+    "macOS",
+    "Android",
+    "iOS"
+   ],
+   "clash": true
+  },
+  "kuajie": {
+   "host": "kuajieyun.blog",
+   "pages": 4,
+   "textLength": 5306,
+   "trafficHits": [
+    {
+     "plan": "轻云 Lite",
+     "trafficGB": 120,
+     "found": true
+    },
+    {
+     "plan": "跃云 Leap",
+     "trafficGB": 330,
+     "found": true
+    },
+    {
+     "plan": "凌云 Soar",
+     "trafficGB": 830,
+     "found": true
+    },
+    {
+     "plan": "无界 Infinity",
+     "trafficGB": 1800,
+     "found": true
+    }
+   ],
+   "priceHits": [
+    {
+     "plan": "轻云 Lite",
+     "price": 20,
+     "found": true
+    },
+    {
+     "plan": "跃云 Leap",
+     "price": 40,
+     "found": true
+    },
+    {
+     "plan": "凌云 Soar",
+     "price": 90,
+     "found": true
+    },
+    {
+     "plan": "无界 Infinity",
+     "price": 130,
+     "found": true
+    }
+   ],
+   "otherPriceHits": 0,
+   "otherPriceTotal": 5,
+   "protocols": [],
+   "support": {
+    "telegram": false,
+    "crisp": false,
+    "ticket": false,
+    "onlineService": true
+   },
+   "payment": {
+    "alipay": false,
+    "wechat": false,
+    "usdt": false
+   },
+   "couponCodeShown": true,
+   "clients": [
+    "Windows",
+    "macOS",
+    "Android",
+    "iOS",
+    "Linux"
+   ],
+   "clash": true
+  },
+  "flashleap": {
+   "host": "shanyue.biz",
+   "pages": 1,
+   "textLength": 2351,
+   "trafficHits": [
+    {
+     "plan": "闪动 Flicker",
+     "trafficGB": 150,
+     "found": true
+    },
+    {
+     "plan": "飞跃 Leap",
+     "trafficGB": 300,
+     "found": true
+    },
+    {
+     "plan": "瞬移 Teleport",
+     "trafficGB": 600,
+     "found": true
+    },
+    {
+     "plan": "跃迁 Warp",
+     "trafficGB": 1000,
+     "found": true
+    }
+   ],
+   "priceHits": [
+    {
+     "plan": "闪动 Flicker",
+     "price": 24,
+     "found": true
+    },
+    {
+     "plan": "飞跃 Leap",
+     "price": 44,
+     "found": true
+    },
+    {
+     "plan": "瞬移 Teleport",
+     "price": 84,
+     "found": true
+    },
+    {
+     "plan": "跃迁 Warp",
+     "price": 134,
+     "found": true
+    }
+   ],
+   "otherPriceHits": 1,
+   "otherPriceTotal": 5,
+   "protocols": [],
+   "support": {
+    "telegram": false,
+    "crisp": false,
+    "ticket": false,
+    "onlineService": true
+   },
+   "payment": {
+    "alipay": false,
+    "wechat": false,
+    "usdt": false
+   },
+   "couponCodeShown": true,
+   "clients": [],
+   "clash": false
+  },
+  "sogocloud": {
+   "host": "sogocloud.org",
+   "pages": 1,
+   "textLength": 1671,
+   "trafficHits": [
+    {
+     "plan": "基础版",
+     "trafficGB": 150,
+     "found": false
+    },
+    {
+     "plan": "优选版",
+     "trafficGB": 350,
+     "found": false
+    },
+    {
+     "plan": "强化版",
+     "trafficGB": 550,
+     "found": false
+    },
+    {
+     "plan": "顶配版",
+     "trafficGB": 1100,
+     "found": false
+    }
+   ],
+   "priceHits": [
+    {
+     "plan": "基础版",
+     "price": 25,
+     "found": false
+    },
+    {
+     "plan": "优选版",
+     "price": 45,
+     "found": false
+    },
+    {
+     "plan": "强化版",
+     "price": 80,
+     "found": false
+    },
+    {
+     "plan": "顶配版",
+     "price": 150,
+     "found": false
+    }
+   ],
+   "otherPriceHits": 0,
+   "otherPriceTotal": 9,
+   "protocols": [],
+   "support": {
+    "telegram": false,
+    "crisp": false,
+    "ticket": false,
+    "onlineService": true
+   },
+   "payment": {
+    "alipay": false,
+    "wechat": false,
+    "usdt": false
+   },
+   "couponCodeShown": false,
+   "clients": [
+    "Windows",
+    "macOS",
+    "Android",
+    "iOS",
+    "Linux"
+   ],
+   "clash": false
+  },
+  "stardream": {
+   "host": "starislanddream.com",
+   "pages": 4,
+   "textLength": 6158,
+   "trafficHits": [
+    {
+     "plan": "超量150G",
+     "trafficGB": 150,
+     "found": true
+    },
+    {
+     "plan": "进阶300G",
+     "trafficGB": 300,
+     "found": true
+    },
+    {
+     "plan": "闪光500G",
+     "trafficGB": 500,
+     "found": true
+    },
+    {
+     "plan": "旗舰1T版",
+     "trafficGB": 1000,
+     "found": true
+    }
+   ],
+   "priceHits": [
+    {
+     "plan": "超量150G",
+     "price": 25,
+     "found": true
+    },
+    {
+     "plan": "进阶300G",
+     "price": 50,
+     "found": true
+    },
+    {
+     "plan": "闪光500G",
+     "price": 70,
+     "found": true
+    },
+    {
+     "plan": "旗舰1T版",
+     "price": 130,
+     "found": true
+    }
+   ],
+   "otherPriceHits": 4,
+   "otherPriceTotal": 8,
+   "protocols": [
+    "Shadowsocks",
+    "Trojan"
+   ],
+   "support": {
+    "telegram": false,
+    "crisp": false,
+    "ticket": true,
+    "onlineService": true
+   },
+   "payment": {
+    "alipay": true,
+    "wechat": false,
+    "usdt": true
+   },
+   "couponCodeShown": true,
+   "clients": [
+    "Windows",
+    "macOS",
+    "Android",
+    "iOS"
+   ],
+   "clash": true
+  },
+  "lightspeed": {
+   "host": "guangsu.blog",
+   "pages": 5,
+   "textLength": 9136,
+   "trafficHits": [
+    {
+     "plan": "极速版",
+     "trafficGB": 138,
+     "found": false
+    },
+    {
+     "plan": "流光版",
+     "trafficGB": 220,
+     "found": true
+    },
+    {
+     "plan": "量子版",
+     "trafficGB": 450,
+     "found": false
+    },
+    {
+     "plan": "无界版",
+     "trafficGB": 900,
+     "found": false
+    }
+   ],
+   "priceHits": [
+    {
+     "plan": "极速版",
+     "price": 23,
+     "found": false
+    },
+    {
+     "plan": "流光版",
+     "price": 34,
+     "found": true
+    },
+    {
+     "plan": "量子版",
+     "price": 68,
+     "found": false
+    },
+    {
+     "plan": "无界版",
+     "price": 130,
+     "found": false
+    }
+   ],
+   "otherPriceHits": 1,
+   "otherPriceTotal": 2,
+   "protocols": [],
+   "support": {
+    "telegram": false,
+    "crisp": false,
+    "ticket": true,
+    "onlineService": true
+   },
+   "payment": {
+    "alipay": false,
+    "wechat": false,
+    "usdt": false
+   },
+   "couponCodeShown": false,
+   "clients": [
+    "Windows",
+    "macOS",
+    "Android",
+    "iOS",
+    "Linux"
+   ],
+   "clash": true
+  },
+  "u1s1": {
+   "host": "u1s1.cloud",
+   "pages": 1,
+   "textLength": 2303,
+   "trafficHits": [
+    {
+     "plan": "普通人真够了包",
+     "trafficGB": 120,
+     "found": true
+    },
+    {
+     "plan": "你以为用不到包",
+     "trafficGB": 300,
+     "found": true
+    },
+    {
+     "plan": "瘾大就拉满包",
+     "trafficGB": 700,
+     "found": true
+    },
+    {
+     "plan": "我全都要包",
+     "trafficGB": 1500,
+     "found": true
+    }
+   ],
+   "priceHits": [
+    {
+     "plan": "普通人真够了包",
+     "price": 20,
+     "found": true
+    },
+    {
+     "plan": "你以为用不到包",
+     "price": 40,
+     "found": true
+    },
+    {
+     "plan": "瘾大就拉满包",
+     "price": 100,
+     "found": true
+    },
+    {
+     "plan": "我全都要包",
+     "price": 180,
+     "found": true
+    }
+   ],
+   "otherPriceHits": 1,
+   "otherPriceTotal": 5,
+   "protocols": [
+    "Trojan"
+   ],
+   "support": {
+    "telegram": false,
+    "crisp": false,
+    "ticket": true,
+    "onlineService": true
+   },
+   "payment": {
+    "alipay": true,
+    "wechat": true,
+    "usdt": true
+   },
+   "couponCodeShown": true,
+   "clients": [
+    "Windows",
+    "macOS",
+    "Android",
+    "iOS"
+   ],
+   "clash": true
+  }
+ }
+}

@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import { brands, yuan, subLabel } from '../lib/brands';
+import VerifyBadges from '../components/VerifyBadges.astro';
+import { verifyFor, VERIFICATION_NOTICE } from '../data/verification';
 const data = brands.map((b) => ({
   slug: b.slug, name: b.name, minMonthly: b.minMonthly, minYearly: b.minYearlyPack,
   plans: b.plans.filter((p) => p.kind === 'cycle').map((p) => `${p.name} ${p.trafficLabel}/月 ${p.prices.month != null ? '¥' + p.prices.month : ''}`),
@@ -8,7 +10,8 @@ const data = brands.map((b) => ({
   protocols: b.protocols.join('、') || '资料未提供',
   support: [b.supportChannel, b.supportHours].filter(Boolean).join('；') || '资料未提供',
   sub: subLabel(b), refund: b.refund || '资料未说明', payment: b.payment || '资料未说明',
-  device: b.deviceLimit || '资料未说明', tests: b.tests.length ? `${b.tests.length} 条` : '暂无'
+  device: b.deviceLimit || '资料未说明', tests: b.tests.length ? `${b.tests.length} 条` : '暂无',
+  verify: (() => { const v = verifyFor(b.slug); const st = (k: string) => v.items.find((i) => i.key === k)!.status; return [`官网${v.officialWebsiteVerified ? '已核实' : '待核实'}`, `价格${st('pricing') === 'verified' ? '已核实' : st('pricing') === 'partial' ? '待更新' : '待核实'}`, v.operationalStatus === 'normal' ? '正常运营' : v.operationalStatus === 'stale' ? '运营待更新' : '运营待核实', `${v.verifiedCount}/14 项已核实`].join(' · '); })()
 }));
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 ---
@@ -23,9 +26,10 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
     </section>
     <section class="section">
       <h2>全部品牌入门档对照</h2>
-      <div class="table-wrap wide" tabindex="0" role="region" aria-label="全部品牌入门档对照"><table><thead><tr><th>品牌</th><th>入门周期套餐</th><th>月流量</th><th>月付</th><th>年付小包</th><th>协议</th><th>客服渠道</th></tr></thead><tbody>
-        {brands.map((b) => { const p = b.plans.filter((x) => x.kind === 'cycle' && x.prices.month != null).sort((a, c) => a.prices.month! - c.prices.month!)[0]; const y = b.plans.find((x) => x.kind === 'yearly'); return (<tr><th scope="row"><a href={`/official-sites/${b.slug}/`}>{b.name}</a></th><td>{p.name}</td><td class="n">{p.trafficLabel}</td><td class="n">{yuan(p.prices.month)}</td><td class="n">{y ? `${y.trafficLabel}/月 ${yuan(y.prices.year)}/年` : '—'}</td><td>{b.protocols.join('、')}</td><td>{b.supportChannel || '资料未列渠道'}</td></tr>); })}
+      <div class="table-wrap wide" tabindex="0" role="region" aria-label="全部品牌入门档对照"><table><thead><tr><th>品牌</th><th>资料核实</th><th>入门周期套餐</th><th>月流量</th><th>月付</th><th>年付小包</th><th>协议</th><th>客服渠道</th></tr></thead><tbody>
+        {brands.map((b) => { const p = b.plans.filter((x) => x.kind === 'cycle' && x.prices.month != null).sort((a, c) => a.prices.month! - c.prices.month!)[0]; const y = b.plans.find((x) => x.kind === 'yearly'); return (<tr><th scope="row"><a href={`/official-sites/${b.slug}/`}>{b.name}</a></th><td><VerifyBadges slug={b.slug} count={false} /></td><td>{p.name}</td><td class="n">{p.trafficLabel}</td><td class="n">{yuan(p.prices.month)}</td><td class="n">{y ? `${y.trafficLabel}/月 ${yuan(y.prices.year)}/年` : '—'}</td><td>{b.protocols.join('、')}</td><td>{b.supportChannel || '资料未列渠道'}</td></tr>); })}
       </tbody></table></div>
+      <p class="note">{VERIFICATION_NOTICE}</p>
       <p><a href="/articles/compare-package-prices/">如何正确比较套餐价格</a> ｜ <a href="/registration-guide/">下单前核对</a> ｜ <a href="/disclosure/">推广披露</a></p>
     </section>
   </div>

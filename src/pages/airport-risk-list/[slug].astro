@@ -1,0 +1,25 @@
+---
+// 风险事件独立档案页。仅为通过 hasDetailPage 校验（内容充分）的记录生成；当前资料库为空，因此不会生成任何页面。
+import Base from '../../layouts/Base.astro';
+import { detailRecords, STATUS_META } from '../../data/airport-risk-records';
+
+export function getStaticPaths() {
+  return detailRecords.map((r) => ({ params: { slug: r.slug! }, props: { r } }));
+}
+const { r } = Astro.props;
+const meta = STATUS_META[r.operationalStatus as keyof typeof STATUS_META];
+---
+<Base title={`${r.brandName}运营风险档案｜机场官网`} description={r.summary.slice(0, 110)} h1={`${r.brandName}运营风险档案`} kicker="跑路机场名单 · 风险档案" crumbs={[['跑路机场名单', '/airport-risk-list/'], [r.brandName]]} modified={r.lastVerifiedAt} topic>
+  <div class="wrap"><div class="section prose">
+    <p><span class={`rs rs-${meta.tone}`}>{meta.label}</span></p>
+    <h2>事件说明</h2><p>{r.summary}</p>
+    <h2>历史官网地址（仅作研究，不提供链接）</h2><ul>{r.previousDomains.map((d: string) => <li><code>{d}</code></li>)}</ul>
+    {r.currentDomain && <p>已核实的当前官网：<code>{r.currentDomain}</code></p>}
+    <h2>已知运营时间线</h2><ul>{(r.timeline ?? []).map((t: { date: string; event: string }) => <li>{t.date}：{t.event}</li>)}</ul>
+    <h2>支持证据与资料来源</h2><ul>{r.evidence.map((e: { description: string; date?: string }) => <li>{e.description}{e.date && `（${e.date}）`}</li>)}</ul>
+    <ul>{r.sources.map((s: { label: string; date?: string }) => <li>{s.label}{s.date && `（${s.date}）`}</li>)}</ul>
+    <h2>当前核实结论</h2><p>核实状态：{r.verificationStatus}；最后核实：{r.lastVerifiedAt}；恢复运营情况：{r.recoveryStatus}。</p>
+    <h2>更新记录</h2><ul>{r.updateHistory.map((u: { date: string; note: string }) => <li>{u.date}：{u.note}</li>)}</ul>
+    <h2>资料纠错</h2><p>如有补充证据或需要更正，请通过<a href="/contact/">联系纠错</a>提交。</p>
+  </div></div>
+</Base>

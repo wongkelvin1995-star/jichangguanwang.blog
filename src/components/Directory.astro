@@ -1,6 +1,8 @@
 ---
 import { brands, STATUS, subLabel, yuan, SOURCE_DATE } from '../lib/brands';
 import { accessFor } from '../data/domains';
+import VerifyBadges from './VerifyBadges.astro';
+import { verifyFor } from '../data/verification';
 const rows = brands.map((b) => ({
   b,
   hosts: [b.officialHost, b.promoHost, b.finalPromoHost, ...b.changes.map((c) => c.oldHost), ...b.changes.map((c) => accessFor(c.oldHost)?.finalUrl && new URL(accessFor(c.oldHost)!.finalUrl!).hostname)].filter(Boolean),
@@ -10,7 +12,8 @@ const rows = brands.map((b) => ({
 <div class="directory" data-directory>
   <div class="filters" role="search" aria-label="官网目录筛选">
     <label>品牌名称或域名<input type="search" data-f="q" placeholder="如：灵动云 / FlyV / flyv.site" autocomplete="off" /></label>
-    <label>官网核实状态<select data-f="status"><option value="">全部</option><option value="verified">来源已核实</option><option value="provided">品牌资料提供</option><option value="pending">官网待核实</option></select></label>
+    <label>官网核实状态<select data-f="status"><option value="">全部</option><option value="verified">官网已核实</option><option value="provided">品牌资料提供</option><option value="pending">官网待核实</option></select></label>
+    <label>运营状态<select data-f="ops"><option value="">全部</option><option value="normal">正常运营</option><option value="stale">运营待更新</option><option value="unknown">运营待核实</option></select></label>
     <label>最低月付不高于<select data-f="price"><option value="">不限</option><option value="20">¥20</option><option value="25">¥25</option><option value="30">¥30</option></select></label>
     <label>支持协议<select data-f="proto"><option value="">全部</option><option>Shadowsocks</option><option>VLESS</option><option>Trojan</option><option>Hysteria2</option></select></label>
     <label>订阅条件<select data-f="sub"><option value="">全部</option><option value="after-purchase">购买后联系客服开通</option><option value="ask-support">需联系客服获取</option></select></label>
@@ -21,12 +24,12 @@ const rows = brands.map((b) => ({
   <p class="meta" aria-live="polite" data-count>共 {rows.length} 个品牌</p>
   <div class="table-wrap wide" tabindex="0" role="region" aria-label="机场官网目录表">
     <table>
-      <thead><tr><th>品牌</th><th>官网核实状态</th><th>已记录域名</th><th>最低月付</th><th>协议</th><th>订阅条件</th><th>测速资料</th><th>资料更新</th></tr></thead>
+      <thead><tr><th>品牌</th><th>资料核实</th><th>已记录域名</th><th>最低月付</th><th>协议</th><th>订阅条件</th><th>测速资料</th><th>资料更新</th></tr></thead>
       <tbody>
         {rows.map(({ b, hosts, latest }) => (
-          <tr data-row data-q={[...b.names, ...hosts].join(' ').toLowerCase()} data-status={b.status} data-price={b.minMonthly} data-proto={b.protocols.join(' ')} data-sub={b.subscriptionMode} data-test={b.tests.length ? 'yes' : 'no'} data-latest={latest} data-order={b.order}>
+          <tr data-row data-q={[...b.names, ...hosts].join(' ').toLowerCase()} data-status={b.status} data-ops={verifyFor(b.slug).operationalStatus} data-price={b.minMonthly} data-proto={b.protocols.join(' ')} data-sub={b.subscriptionMode} data-test={b.tests.length ? 'yes' : 'no'} data-latest={latest} data-order={b.order}>
             <th scope="row"><a href={`/official-sites/${b.slug}/`}>{b.name}</a><div class="meta">{b.nameEn || b.alias || ''}</div></th>
-            <td><span class={`status ${b.status}`}>{STATUS[b.status].label}</span></td>
+            <td><VerifyBadges slug={b.slug} /></td>
             <td>{b.officialHost && <div>官网<br /><code>{b.officialHost}</code></div>}<div class="meta">推广入口<br /><code>{b.promoHost}</code></div></td>
             <td class="n">{yuan(b.minMonthly)}</td>
             <td>{b.protocols.join('、')}</td>
@@ -52,7 +55,7 @@ const rows = brands.map((b) => ({
       let n = 0;
       for (const r of rows) {
         const d = r.dataset;
-        const ok = (!q || d.q!.includes(q)) && (!v.status || d.status === v.status) && (!v.price || Number(d.price) <= Number(v.price))
+        const ok = (!q || d.q!.includes(q)) && (!v.status || d.status === v.status) && (!v.ops || d.ops === v.ops) && (!v.price || Number(d.price) <= Number(v.price))
           && (!v.proto || d.proto!.split(' ').includes(v.proto)) && (!v.sub || d.sub === v.sub) && (!v.test || d.test === v.test) && (!v.since || (d.latest || '') >= v.since);
         r.hidden = !ok; if (ok) n++;
       }

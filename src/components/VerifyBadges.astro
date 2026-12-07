@@ -1,0 +1,16 @@
+---
+// 品牌核实摘要标签行。所有页面共用，数据来自 src/data/verification.ts。
+import Badge from './Badge.astro';
+import { verifyFor } from '../data/verification';
+const { slug, count = true } = Astro.props as { slug: string; count?: boolean };
+const v = verifyFor(slug);
+const st = (k: string) => v.items.find((i) => i.key === k)!.status;
+const price = st('pricing');
+---
+<span class="vbs" data-v={`${slug}|${v.verificationStatus}|${v.officialWebsiteVerified ? 1 : 0}|${price}|${v.operationalStatus}|${v.speedTestVerified}|${v.verifiedCount}`}>
+  {v.officialWebsiteVerified ? <Badge kind="official" label="官网已核实" /> : <Badge kind="pending" label="官网待核实" />}
+  {price === 'verified' ? <Badge kind="price" label="价格已核实" /> : price === 'partial' ? <Badge kind="stale" label="价格待更新" /> : <Badge kind="pending" label="价格待核实" />}
+  {v.operationalStatus === 'normal' ? <Badge kind="live" label="正常运营" /> : v.operationalStatus === 'stale' ? <Badge kind="stale" label="运营待更新" /> : <Badge kind="pending" label="运营待核实" />}
+  {v.speedTestVerified === 'verified' ? <Badge kind="speed" label="站长实测 · 已记录" /> : v.speedTestVerified === 'partial' ? <Badge kind="stale" label="测速待更新" /> : null}
+  {count && <span class="vb-count" title="14 项资料中已核实的项目数">{v.verifiedCount}/14 项已核实</span>}
+</span>

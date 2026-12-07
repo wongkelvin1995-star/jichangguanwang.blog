@@ -7,11 +7,11 @@
   "scripts": {
     "data": "node scripts/parse-md.mjs",
     "dev": "npm run data && astro dev",
-    "build": "npm run data && astro build && node scripts/postbuild.mjs && pagefind --site dist",
+    "build": "npm run data && node scripts/import-risk-records.mjs && astro build && node scripts/postbuild.mjs && pagefind --site dist",
     "preview": "astro preview",
     "docs": "node scripts/make-docs.mjs",
     "qa": "node scripts/qa.mjs",
-    "test": "node --test tests/tools.test.mjs",
+    "test": "node --test tests/tools.test.mjs tests/risk.test.mjs","risk": "node scripts/import-risk-records.mjs",
     "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
