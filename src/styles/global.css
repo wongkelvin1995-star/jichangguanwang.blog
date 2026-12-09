@@ -198,3 +198,8 @@ body.topic .page-head h1 { font-size: 38px; line-height: 1.35; }
   .cardlist { display: block; }
   .rcard { background: var(--card); border: 1px solid var(--line); border-top: 2px solid var(--ink); padding: 12px 14px; margin: 0 0 12px; }
 }
+
+/* 域名链接 */
+a.hostlink { text-decoration: none; }
+a.hostlink code { text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 3px; }
+a.hostlink:hover code { color: var(--red); }

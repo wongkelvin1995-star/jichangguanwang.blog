@@ -2,6 +2,7 @@
 import { brands, STATUS, subLabel, yuan, SOURCE_DATE } from '../lib/brands';
 import { accessFor } from '../data/domains';
 import VerifyBadges from './VerifyBadges.astro';
+import HostLink from './HostLink.astro';
 import { verifyFor } from '../data/verification';
 const rows = brands.map((b) => ({
   b,
@@ -30,7 +31,7 @@ const rows = brands.map((b) => ({
           <tr data-row data-q={[...b.names, ...hosts].join(' ').toLowerCase()} data-status={b.status} data-ops={verifyFor(b.slug).operationalStatus} data-price={b.minMonthly} data-proto={b.protocols.join(' ')} data-sub={b.subscriptionMode} data-test={b.tests.length ? 'yes' : 'no'} data-latest={latest} data-order={b.order}>
             <th scope="row"><a href={`/official-sites/${b.slug}/`}>{b.name}</a><div class="meta">{b.nameEn || b.alias || ''}</div></th>
             <td><VerifyBadges slug={b.slug} /></td>
-            <td>{b.officialHost && <div>官网<br /><code>{b.officialHost}</code></div>}<div class="meta">推广入口<br /><code>{b.promoHost}</code></div></td>
+            <td>{b.officialHost && <div>官网<br /><HostLink slug={b.slug} kind="official" /></div>}<div class="meta">推广入口<br /><HostLink slug={b.slug} kind="promo" /></div></td>
             <td class="n">{yuan(b.minMonthly)}</td>
             <td>{b.protocols.join('、')}</td>
             <td>{subLabel(b)}</td>
@@ -41,6 +42,7 @@ const rows = brands.map((b) => ({
       </tbody>
     </table>
   </div>
+  <p class="meta">表中“官网”链接直达品牌官网；“推广入口”链接带邀请参数，会进入推广注册页，本站可能从中获益。历史地址只作文字展示，不提供链接。</p>
   <p data-empty hidden>没有匹配的品牌。本站只收录资料中的 20 个品牌；查不到不代表对方是真或假。</p>
 </div>
 <script>

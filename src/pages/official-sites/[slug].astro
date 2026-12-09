@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import OutLinks from '../../components/OutLinks.astro';
 import PlanTable from '../../components/PlanTable.astro';
 import VerifyPanel from '../../components/VerifyPanel.astro';
+import HostLink from '../../components/HostLink.astro';
 import SpeedTestEntry from '../../components/SpeedTestEntry.astro';
 import { brands, STATUS, SOURCE_DATE, subLabel, initial, type Brand } from '../../lib/brands';
 import { describeAccess } from '../../data/domains';
@@ -47,9 +48,9 @@ const schema = SITE.url ? [{ '@type': 'Article', headline: title, description, i
       <h2 id="s2">官网地址与入口来源</h2>
       <dl class="facts">
         <dt>原始入口来源</dt><dd>{b.record.origin}</dd>
-        <dt>品牌官网（站长确认）</dt><dd>{b.officialHost ? <code>{b.officialHost}</code> : b.record.claimed}</dd>
-        <dt>推广入口域名</dt><dd><code>{b.promoHost}</code></dd>
-        <dt>实际访问的域名</dt><dd>{b.officialHost && <><code>{b.officialHost}</code>、</>}<code>{b.promoHost}</code></dd>
+        <dt>品牌官网（站长确认）</dt><dd>{b.officialHost ? <HostLink slug={b.slug} kind="official" /> : b.record.claimed}</dd>
+        <dt>推广入口域名</dt><dd><HostLink slug={b.slug} kind="promo" />（推广链接，本站可能获益）</dd>
+        <dt>实际访问的域名</dt><dd>{b.officialHost && <><HostLink slug={b.slug} kind="official" />、</>}<HostLink slug={b.slug} kind="promo" /></dd>
         {b.officialHost && (<><dt>官网地址访问结果</dt><dd>{b.record.officialAccess}</dd></>)}
         <dt>推广入口访问结果</dt><dd>{b.record.promoAccess}</dd>
         <dt>推广入口最终域名</dt><dd>{b.finalPromoHost ? <code>{b.finalPromoHost}</code> : '本次未取得'}</dd>
@@ -70,7 +71,7 @@ const schema = SITE.url ? [{ '@type': 'Article', headline: title, description, i
       {b.changes.map((c) => (
         <div class="note">
           <p><strong>推广入口域名发生过变化</strong></p>
-          <p>旧：<code>{c.oldHost}</code>（{c.oldSource}，不提供链接）<br />新：<code>{c.newHost}</code>（{c.newSource}）</p>
+          <p>旧：<code>{c.oldHost}</code>（{c.oldSource}，不提供链接）<br />新：<HostLink slug={c.slug} kind="promo" />（现行推广入口，{c.newSource}）</p>
           <p>变更时间：{c.changeDate}。依据：两版资料对照；{c.announcement}。<br />旧地址 {c.checked} 检查：{describeAccess(c.oldHost)}。</p>
         </div>
       ))}

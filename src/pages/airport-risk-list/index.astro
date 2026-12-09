@@ -139,7 +139,7 @@ const rsTone = (k: keyof typeof STATUS_META) => `rs rs-${STATUS_META[k].tone}`;
           <tbody>{domainChanges.map((c) => (<tr><th scope="row"><a href={`/official-sites/${c.slug}/`}>{c.brand}</a></th><td><code>{c.oldHost}</code></td><td><code>{c.newHost}</code></td><td>{ACCESS_DATE}：{describeAccess(c.oldHost)}</td></tr>))}</tbody>
         </table>
       </div>
-      <p class="meta">完整记录见<a href="/domain-history/">官网地址变更档案</a>。</p>
+      <p class="meta">风险名单中的域名一律只作文字展示，不提供注册或购买链接；各品牌的官网与注册入口见<a href="/official-sites/">官网目录</a>。完整记录见<a href="/domain-history/">官网地址变更档案</a>。</p>
     </section>
 
     <section class="section" id="m12">

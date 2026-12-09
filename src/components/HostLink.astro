@@ -1,0 +1,11 @@
+---
+// 域名链接：kind="official" 直达品牌官网；kind="promo" 进入推广注册入口（带邀请参数，sponsored）。历史域名不使用本组件，只做文字展示。
+import { bySlug } from '../lib/brands';
+const { slug, kind } = Astro.props as { slug: string; kind: 'official' | 'promo' };
+const b = bySlug(slug);
+const href = kind === 'official' ? b.officialUrl : b.promoUrl;
+const host = kind === 'official' ? b.officialHost : b.promoHost;
+---
+{href && host ? (
+  <a class="hostlink" href={href} target="_blank" rel={kind === 'promo' ? 'sponsored nofollow noopener noreferrer' : 'noopener noreferrer'} title={kind === 'promo' ? `推广入口：前往 ${host}（链接带邀请参数，本站可能获益）` : `品牌官网：前往 ${host}`} aria-label={kind === 'promo' ? `前往推广入口 ${host}` : `前往品牌官网 ${host}`}><code>{host}</code></a>
+) : (host ? <code>{host}</code> : null)}

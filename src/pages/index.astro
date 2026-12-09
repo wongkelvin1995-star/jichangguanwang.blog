@@ -6,6 +6,7 @@ import { domainChanges } from '../data/domains';
 import { speedTests } from '../data/speedtests';
 import { faqGroups, faqCount } from '../data/faq';
 import VerifyBadges from '../components/VerifyBadges.astro';
+import HostLink from '../components/HostLink.astro';
 import { VERIFICATION_NOTICE } from '../data/verification';
 import { SITE } from '../site.config.mjs';
 
@@ -87,7 +88,7 @@ const latestTests = speedTests.filter((t) => t.type !== '连通性检测').slice
       <p class="note">{VERIFICATION_NOTICE}</p>
       <div class="table-wrap wide" tabindex="0" role="region" aria-label="机场官网目录节选">
         <table><thead><tr><th>品牌档案</th><th>核实状态</th><th>品牌官网</th><th>最低月付</th><th>订阅条件</th></tr></thead><tbody>
-          {brands.map((b) => (<tr><th scope="row"><a href={`/official-sites/${b.slug}/`}>{b.name}</a></th><td><VerifyBadges slug={b.slug} count={false} /></td><td>{b.officialHost ? <code>{b.officialHost}</code> : '未提供'}</td><td class="n">{yuan(b.minMonthly)}</td><td>{subLabel(b)}</td></tr>))}
+          {brands.map((b) => (<tr><th scope="row"><a href={`/official-sites/${b.slug}/`}>{b.name}</a></th><td><VerifyBadges slug={b.slug} count={false} /></td><td>{b.officialHost ? <HostLink slug={b.slug} kind="official" /> : '未提供'}</td><td class="n">{yuan(b.minMonthly)}</td><td>{subLabel(b)}</td></tr>))}
         </tbody></table>
       </div>
     </section>
@@ -120,8 +121,9 @@ const latestTests = speedTests.filter((t) => t.type !== '连通性检测').slice
       <header><span class="num">08</span><h2>官网地址变更与备用域名</h2></header>
       <div>
         <div class="table-wrap wide"><table><thead><tr><th>品牌</th><th>旧推广入口（不可点击）</th><th>现行资料入口域名</th><th>依据</th></tr></thead><tbody>
-          {domainChanges.map((c) => (<tr><th scope="row">{c.brand}</th><td><code>{c.oldHost}</code></td><td><code>{c.newHost}</code></td><td>两版站长资料对照，未见品牌公告</td></tr>))}
+          {domainChanges.map((c) => (<tr><th scope="row">{c.brand}</th><td><code>{c.oldHost}</code></td><td><HostLink slug={c.slug} kind="promo" /></td><td>两版站长资料对照，未见品牌公告</td></tr>))}
         </tbody></table></div>
+        <p class="meta">现行入口域名为推广入口，链接带邀请参数，本站可能从中获益；历史入口只作文字展示，不提供链接。官网链接见上方目录。</p>
         <p>现有资料没有品牌声明的备用域名。<a href="/domain-history/">变更档案</a> ｜ <a href="/backup-domains/">备用网址怎么评估</a></p>
       </div>
     </section>

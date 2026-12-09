@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { domainChanges, describeAccess, serviceChanges, ACCESS_DATE, accessResults } from '../data/domains';
 import { brands, STATUS } from '../lib/brands';
+import HostLink from '../components/HostLink.astro';
 ---
 <Base title="机场官网地址变更记录与域名档案｜机场官网" description={`机场官网地址变更档案：记录 ${domainChanges.length} 个品牌推广入口域名在资料版本间的更换、旧地址访问情况，以及 ${ACCESS_DATE} 对各入口的访问与跳转检查。`} h1="机场官网地址变更与域名档案" kicker="域名档案" dek="只记录有资料可对照的变化。以下变更是推广入口域名的更换，现有资料中没有品牌公告确认的官网主域名变更。" crumbs={[['地址变更']]} modified={ACCESS_DATE}>
   <div class="wrap">
@@ -14,7 +15,7 @@ import { brands, STATUS } from '../lib/brands';
           <dl class="facts">
             <dt>记录类型</dt><dd>{c.kind}</dd>
             <dt>历史域名</dt><dd><code>{c.oldHost}</code></dd>
-            <dt>新域名</dt><dd><code>{c.newHost}</code></dd>
+            <dt>新域名</dt><dd><HostLink slug={c.slug} kind="promo" />（现行推广入口）</dd>
             <dt>变更日期</dt><dd>{c.changeDate}</dd>
             <dt>变更依据</dt><dd>{c.oldSource}与{c.newSource}对照</dd>
             <dt>品牌公告来源</dt><dd>{c.announcement}</dd>
@@ -30,10 +31,11 @@ import { brands, STATUS } from '../lib/brands';
       <p class="meta">共检查 {accessResults.length} 个域名的根路径，未登录、未提交任何信息。结果受检查时网络环境影响，不能作为身份证明。</p>
       <div class="table-wrap wide" tabindex="0" role="region" aria-label="现行地址访问记录"><table><thead><tr><th>品牌</th><th>地址性质</th><th>域名</th><th>访问结果</th><th>核实状态</th></tr></thead><tbody>
         {brands.flatMap((b) => [
-          ...(b.officialHost ? [{ b, kind: '品牌官网', host: b.officialHost }] : []),
-          { b, kind: '推广入口', host: b.promoHost! }
-        ]).map((r) => (<tr><th scope="row"><a href={`/official-sites/${r.b.slug}/`}>{r.b.name}</a></th><td>{r.kind}</td><td><code>{r.host}</code></td><td>{describeAccess(r.host)}</td><td>{STATUS[r.b.status].label}</td></tr>))}
+          ...(b.officialHost ? [{ b, kind: '品牌官网', host: b.officialHost, link: 'official' as const }] : []),
+          { b, kind: '推广入口', host: b.promoHost!, link: 'promo' as const }
+        ]).map((r) => (<tr><th scope="row"><a href={`/official-sites/${r.b.slug}/`}>{r.b.name}</a></th><td>{r.kind}</td><td><HostLink slug={r.b.slug} kind={r.link} /></td><td>{describeAccess(r.host)}</td><td>{STATUS[r.b.status].label}</td></tr>))}
       </tbody></table></div>
+      <p class="meta">表中“官网”链接直达品牌官网；“推广入口”链接带邀请参数，会进入推广注册页，本站可能从中获益。历史地址只作文字展示，不提供链接。</p>
     </section>
     <section class="section prose">
       <h2>服务政策与收录范围变更</h2>
